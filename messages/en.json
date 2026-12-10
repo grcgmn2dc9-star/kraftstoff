@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "Kraftstoff",
+    "tagline": "Nutrition & training in one place"
+  },
+  "nav": {
+    "home": "Home",
+    "nutrition": "Nutrition",
+    "training": "Training",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "newPassword": "New password",
+    "displayName": "Your name",
+    "loginTitle": "Welcome back",
+    "loginSubmit": "Sign in",
+    "noAccount": "No account yet?",
+    "toRegister": "Sign up",
+    "registerTitle": "Create account",
+    "registerSubmit": "Sign up",
+    "hasAccount": "Already have an account?",
+    "toLogin": "Sign in",
+    "forgotLink": "Forgot password?",
+    "forgotTitle": "Reset password",
+    "forgotText": "We'll send you a link to set a new password.",
+    "forgotSubmit": "Send link",
+    "forgotSent": "If an account exists for this address, the link is on its way. Check your spam folder too.",
+    "resetTitle": "Set a new password",
+    "resetSubmit": "Save password",
+    "checkMailTitle": "Almost there!",
+    "checkMail": "We've sent you an email. Click the link inside to confirm your account.",
+    "logout": "Sign out",
+    "errors": {
+      "invalid_credentials": "Email or password is incorrect.",
+      "email_not_confirmed": "Please confirm your email address first.",
+      "user_already_exists": "An account with this email already exists.",
+      "weak_password": "Password is too weak. Use at least 8 characters.",
+      "over_email_send_rate_limit": "Too many emails in a short time. Please wait a few minutes.",
+      "over_request_rate_limit": "Too many attempts. Please wait a moment.",
+      "same_password": "The new password must differ from the old one.",
+      "invalid_input": "Please check your input.",
+      "link": "The link is invalid or has expired. Please request a new one.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "home": {
+    "greeting": "Hi {name}!",
+    "greetingAnon": "Hi!",
+    "nutritionToday": "Nutrition today",
+    "nextWorkout": "Next workout",
+    "comingStage": "Coming in stage {stage}"
+  },
+  "placeholder": {
+    "title": "Under construction",
+    "text": "This section will be built in stage {stage}."
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "displayName": "Display name",
+    "save": "Save",
+    "saved": "Saved",
+    "appearance": "Appearance",
+    "theme": "Color theme",
+    "mode": "Mode",
+    "modes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "themes": {
+      "kraftstoff": "Kraftstoff",
+      "ozean": "Ocean",
+      "wald": "Forest",
+      "beere": "Berry",
+      "lavendel": "Lavender",
+      "sonne": "Sun",
+      "koralle": "Coral",
+      "graphit": "Graphite"
+    },
+    "general": "General",
+    "language": "Language",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "weightUnit": "Weight unit",
+    "account": "Account",
+    "signedInAs": "Signed in as {email}"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "Kraftstoff",
+    "tagline": "Ernährung & Training an einem Ort"
+  },
+  "nav": {
+    "home": "Start",
+    "nutrition": "Ernährung",
+    "training": "Training",
+    "stats": "Statistik",
+    "settings": "Einstellungen"
+  },
+  "auth": {
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen",
+    "newPassword": "Neues Passwort",
+    "displayName": "Dein Name",
+    "loginTitle": "Willkommen zurück",
+    "loginSubmit": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "toRegister": "Registrieren",
+    "registerTitle": "Konto erstellen",
+    "registerSubmit": "Registrieren",
+    "hasAccount": "Schon ein Konto?",
+    "toLogin": "Anmelden",
+    "forgotLink": "Passwort vergessen?",
+    "forgotTitle": "Passwort zurücksetzen",
+    "forgotText": "Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.",
+    "forgotSubmit": "Link senden",
+    "forgotSent": "Falls ein Konto mit dieser Adresse existiert, ist der Link unterwegs. Schau auch im Spam-Ordner nach.",
+    "resetTitle": "Neues Passwort festlegen",
+    "resetSubmit": "Passwort speichern",
+    "checkMailTitle": "Fast geschafft!",
+    "checkMail": "Wir haben dir eine E-Mail geschickt. Klicke auf den Link darin, um dein Konto zu bestätigen.",
+    "logout": "Abmelden",
+    "errors": {
+      "invalid_credentials": "E-Mail oder Passwort ist falsch.",
+      "email_not_confirmed": "Bitte bestätige zuerst deine E-Mail-Adresse.",
+      "user_already_exists": "Mit dieser E-Mail gibt es bereits ein Konto.",
+      "weak_password": "Das Passwort ist zu schwach. Nutze mindestens 8 Zeichen.",
+      "over_email_send_rate_limit": "Zu viele E-Mails in kurzer Zeit. Bitte warte ein paar Minuten.",
+      "over_request_rate_limit": "Zu viele Versuche. Bitte warte kurz.",
+      "same_password": "Das neue Passwort muss sich vom alten unterscheiden.",
+      "invalid_input": "Bitte prüfe deine Eingaben.",
+      "link": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    }
+  },
+  "home": {
+    "greeting": "Hallo {name}!",
+    "greetingAnon": "Hallo!",
+    "nutritionToday": "Ernährung heute",
+    "nextWorkout": "Nächstes Training",
+    "comingStage": "Kommt in Etappe {stage}"
+  },
+  "placeholder": {
+    "title": "Hier entsteht etwas",
+    "text": "Dieser Bereich wird in Etappe {stage} gebaut."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profile": "Profil",
+    "displayName": "Anzeigename",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "appearance": "Darstellung",
+    "theme": "Farbthema",
+    "mode": "Modus",
+    "modes": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "themes": {
+      "kraftstoff": "Kraftstoff",
+      "ozean": "Ozean",
+      "wald": "Wald",
+      "beere": "Beere",
+      "lavendel": "Lavendel",
+      "sonne": "Sonne",
+      "koralle": "Koralle",
+      "graphit": "Graphit"
+    },
+    "general": "Allgemein",
+    "language": "Sprache",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "weightUnit": "Gewichtseinheit",
+    "account": "Konto",
+    "signedInAs": "Angemeldet als {email}"
+  }
+}

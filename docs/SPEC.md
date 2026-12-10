@@ -1,0 +1,128 @@
+# Kraftstoff – Spezifikation V1
+
+> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0 umgesetzt
+
+## 1. Rahmen
+
+| Punkt | Entscheidung |
+|---|---|
+| Nutzerkreis | Kleiner Kreis (Freunde/Familie), Registrierung per E-Mail + Passwort |
+| Geräte | Mobile-first, als PWA installierbar; Desktop funktioniert mit |
+| Offline | Nicht in V1 (später als eigene Etappe denkbar) |
+| Sprache | Deutsch; Übersetzungsstruktur von Anfang an, Englisch in Etappe 4 |
+| Design | Clean & minimal, große Touch-Flächen, 6–8 Themes, je hell + dunkel |
+| Hosting | Hostinger Node.js-Webhosting |
+| Datenbank / Auth | Supabase, Region Frankfurt (eu-central-1) |
+
+## 2. Tech-Stack
+
+- **Next.js 16** (App Router, TypeScript). `cacheComponents` vorerst aus: fast alle Seiten sind nutzerbezogen, klassisches Rendering pro Request ist hier einfacher
+- **Supabase**: Postgres, Auth, Row Level Security (jeder sieht nur eigene Daten)
+- **@supabase/ssr** für Login-Sessions in Next.js
+- **Tailwind CSS 4** mit eigenen, schlanken UI-Komponenten (im Stil von shadcn/ui, ohne Zusatzpakete); Themes über CSS-Variablen, Icons von **lucide-react**
+- **next-intl** für Übersetzungen
+- **Barcode-Scan**: native `BarcodeDetector`-API, Fallback **ZXing** (iOS/Safari)
+- **Open Food Facts** als Produktdatenquelle (Lizenz ODbL → Quellenhinweis in der App)
+- **Recharts** für Diagramme, **Zod** für Validierung
+- Datenbankschema als **SQL-Migrationen im Repo** (versioniert, reproduzierbar)
+
+## 3. Funktionsumfang
+
+### 3.1 Konto & Einstellungen
+- Registrieren, Einloggen, Passwort vergessen, E-Mail-Bestätigung
+- Profil: Name, Geschlecht, Geburtsdatum, Größe, Aktivitätslevel, Ziel (Diät / Halten / Aufbau)
+- Ziele: Berechnung nach Mifflin-St Jeor × Aktivitätsfaktor ± Zielanpassung; Makro-Vorschlag (z. B. Protein 2 g/kg); alles manuell überschreibbar
+- Theme-Auswahl (6–8 Themes) + Modus hell / dunkel / System
+- Einheiten kg / lbs (intern immer kg gespeichert)
+- Sprache DE / EN (EN-Texte ab Etappe 4)
+- Datenexport (CSV/JSON) und Account löschen (Etappe 4)
+
+### 3.2 Ernährung
+- Tagesansicht mit Mahlzeiten Frühstück, Mittag, Abend, Snacks
+- Fortschrittsringe/-balken: Kalorien, Protein, Kohlenhydrate, Fett vs. Ziel
+- Lebensmittel hinzufügen über: **Barcode-Scan**, Suche, zuletzt verwendet, Favoriten
+- Gescannte Produkte werden in der eigenen DB zwischengespeichert (schneller, weniger API-Last)
+- Fehlende/falsche Produktdaten: manuell anlegen bzw. als eigene Version korrigieren
+- Mengen in Gramm oder Portionen
+- Einträge speichern eine **Nährwert-Kopie** → spätere Produktänderungen verfälschen alte Tage nicht
+- Rezepte/Vorlagen: aus Zutaten zusammenstellen, Portionen festlegen, mit einem Klick eintragen
+- Körpergewicht mit Verlaufsgraph; Körpermaße (Bauch, Brust, Hüfte, Arm, Oberschenkel, …)
+
+### 3.3 Training
+- Übungsdatenbank: ca. 60 Standardübungen (Name, Muskelgruppe primär/sekundär, Equipment, Typ Kraft/Cardio) + eigene Übungen
+- Trainingspläne: Plan → Einheiten (z. B. Push/Pull/Legs oder A/B/C), optional Wochentag zugeordnet → Übungen mit Zielsätzen, Wiederholungsbereich, Pausenzeit, Supersatz-Gruppe
+- Pläne anlegen, bearbeiten, duplizieren, aktiv setzen
+- Training starten (aus Plan-Einheit oder frei), Übungen unterwegs hinzufügen/tauschen
+- Pro Satz: Wiederholungen, Gewicht, RPE/RIR, Satztyp (Aufwärm, normal, Drop, bis Versagen), abhaken
+- Cardio: Dauer, Distanz, optional Kalorien
+- **Anzeige der letzten Werte** pro Übung beim Training
+- Pausen-Timer startet automatisch nach abgehaktem Satz
+- Notizen pro Übung und Training
+- Trainingshistorie
+
+### 3.4 Statistik
+- Fortschrittsgraph pro Übung (max. Gewicht, geschätztes 1RM)
+- Persönliche Rekorde automatisch erkennen und markieren
+- Wochenvolumen pro Muskelgruppe
+
+## 4. Seitenstruktur
+
+```
+/login, /registrieren, /passwort-vergessen
+/                      Dashboard (heute: Kalorien, nächstes Training)
+/ernaehrung            Tagebuch (Datumsauswahl)
+/ernaehrung/hinzufuegen  Suche / Scan / Favoriten
+/ernaehrung/scan       Kamera-Scanner
+/ernaehrung/lebensmittel   eigene Lebensmittel
+/ernaehrung/rezepte    Rezepte & Vorlagen
+/koerper               Gewicht & Maße
+/training              Übersicht, aktiver Plan, Historie
+/training/plaene/[id]  Plan bearbeiten
+/training/session/[id] laufendes Training
+/training/uebungen     Übungsdatenbank
+/statistik             Fortschritt, Rekorde, Volumen
+/einstellungen         Profil, Ziele, Theme, Einheiten, Sprache, Daten
+```
+Navigation am Handy: untere Tab-Leiste (Dashboard · Ernährung · Training · Statistik · Einstellungen).
+
+## 5. Datenmodell (Supabase / Postgres)
+
+Alle Tabellen mit `user_id` haben RLS: Zugriff nur, wenn `user_id = auth.uid()`.
+Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für alle lesbar, aber nicht schreibbar.
+
+| Tabelle | Wichtige Felder |
+|---|---|
+| `profiles` | id (= auth user), display_name, sex, birth_date, height_cm, activity_level, goal, weight_unit, locale, theme, color_mode |
+| `nutrition_goals` | user_id, kcal, protein_g, carbs_g, fat_g, valid_from |
+| `foods` | id, owner_id (null = global), barcode, name, brand, source (off/custom), kcal/protein/carbs/fat/sugar/fiber/salt je 100 g, serving_g |
+| `user_food_favorites` | user_id, food_id |
+| `recipes` | id, user_id, name, servings |
+| `recipe_items` | recipe_id, food_id, amount_g |
+| `diary_entries` | id, user_id, date, meal, food_id / recipe_id, amount_g bzw. servings, **Snapshot**: name, kcal, protein, carbs, fat |
+| `body_weights` | user_id, date, weight_kg |
+| `body_measurements` | user_id, date, waist_cm, chest_cm, hips_cm, arm_cm, thigh_cm, … |
+| `exercises` | id, owner_id (null = Standard), name, type (strength/cardio), muscle_primary, muscles_secondary[], equipment |
+| `plans` | id, user_id, name, is_active |
+| `plan_days` | id, plan_id, name, weekday (optional), position |
+| `plan_exercises` | id, plan_day_id, exercise_id, position, superset_group, target_sets, reps_min, reps_max, rest_seconds, notes |
+| `workouts` | id, user_id, plan_day_id (optional), started_at, finished_at, notes |
+| `workout_exercises` | id, workout_id, exercise_id, position, superset_group, notes |
+| `workout_sets` | id, workout_exercise_id, position, set_type, reps, weight_kg, rpe, rir, duration_s, distance_m, completed |
+
+## 6. Etappen
+
+| Etappe | Inhalt | Fertig, wenn … |
+|---|---|---|
+| **0 – Fundament** | Projekt-Setup, Supabase-Anbindung, Migrationen, Auth, Layout, Tab-Navigation, Theme-System, i18n-Struktur, Deployment-Test bei Hostinger | Login funktioniert live auf Hostinger, Theme umschaltbar |
+| **1 – Ernährung** | Profil + Zielberechnung, Tagebuch, Suche, Barcode-Scan, eigene Lebensmittel, Favoriten | Produkt scannen → steht mit Makros im Tagebuch |
+| **2 – Training** | Übungsdatenbank, Pläne, Trainingslog, letzte Werte, Pausen-Timer, Supersätze, Cardio | Komplettes Training aus Plan dokumentierbar |
+| **3 – Auswertung & Körper** | Rezepte/Vorlagen, Gewicht, Körpermaße, Fortschrittsgraph, PRs, Volumen | Graphen zeigen echte Daten |
+| **4 – Abrundung** | Englisch, Datenexport, Account löschen, PWA-Feinschliff | App vollständig zweisprachig, DSGVO-Funktionen da |
+
+## 7. Hinweise & Risiken
+
+- **E-Mail-Versand**: Der eingebaute Mailversand von Supabase ist stark limitiert (wenige Mails/Stunde). Für den Echtbetrieb eigenes SMTP hinterlegen (z. B. Hostinger-Mailpostfach).
+- **Hostinger-Tarif**: Node.js-Apps gibt es nur in bestimmten Tarifen (Business / Cloud). Vor Etappe 0 prüfen.
+- **Kamera** funktioniert nur über HTTPS – lokal und auf Hostinger mit SSL.
+- **Open-Food-Facts-Daten** sind nicht immer vollständig → Korrekturfunktion ist eingeplant.
+- **Kein medizinischer Rat**: Zielberechnung ist eine Schätzung, Hinweis in der App.

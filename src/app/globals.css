@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Theme-System
+   - data-theme  auf <html>: Farbton der Akzentfarbe (8 Themes)
+   - data-mode   auf <html>: light | dark | system
+   Neutrale Flächen sind leicht im Theme-Farbton getönt.
+   ------------------------------------------------------------------ */
+
+:root {
+  --h: 45;       /* Farbton  */
+  --c: 0.19;     /* Sättigung */
+  --pl: 0.66;    /* Helligkeit Akzent (hell) */
+  --pd: 0.74;    /* Helligkeit Akzent (dunkel) */
+  --pfg-light: oklch(0.99 0 0);
+  --pfg-dark: oklch(0.18 0.02 var(--h));
+}
+
+[data-theme="ozean"]    { --h: 245; --c: 0.15; --pl: 0.58; --pd: 0.72; }
+[data-theme="wald"]     { --h: 155; --c: 0.14; --pl: 0.56; --pd: 0.72; }
+[data-theme="beere"]    { --h: 350; --c: 0.19; --pl: 0.57; --pd: 0.72; }
+[data-theme="lavendel"] { --h: 290; --c: 0.16; --pl: 0.57; --pd: 0.74; }
+[data-theme="sonne"]    { --h: 85;  --c: 0.16; --pl: 0.8;  --pd: 0.82; --pfg-light: oklch(0.22 0.03 85); }
+[data-theme="koralle"]  { --h: 28;  --c: 0.18; --pl: 0.62; --pd: 0.72; }
+[data-theme="graphit"]  { --h: 260; --c: 0.03; --pl: 0.35; --pd: 0.85; }
+
+/* Hell (Standard) */
+:root {
+  color-scheme: light;
+  --bg: oklch(0.982 0.005 var(--h));
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.009 var(--h));
+  --border: oklch(0.915 0.01 var(--h));
+  --text: oklch(0.21 0.012 var(--h));
+  --muted: oklch(0.5 0.015 var(--h));
+  --primary: oklch(var(--pl) var(--c) var(--h));
+  --primary-fg: var(--pfg-light);
+  --primary-soft: oklch(0.94 calc(var(--c) * 0.35) var(--h));
+  --danger: oklch(0.58 0.2 27);
+  --danger-soft: oklch(0.95 0.03 27);
+  --success: oklch(0.6 0.15 150);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 16px oklch(0 0 0 / 0.04);
+}
+
+/* Dunkel: explizit gewählt … */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.16 0.008 var(--h));
+  --surface: oklch(0.205 0.01 var(--h));
+  --surface-2: oklch(0.25 0.012 var(--h));
+  --border: oklch(0.3 0.012 var(--h));
+  --text: oklch(0.96 0.005 var(--h));
+  --muted: oklch(0.7 0.012 var(--h));
+  --primary: oklch(var(--pd) var(--c) var(--h));
+  --primary-fg: var(--pfg-dark);
+  --primary-soft: oklch(0.3 calc(var(--c) * 0.4) var(--h));
+  --danger: oklch(0.7 0.17 27);
+  --danger-soft: oklch(0.3 0.06 27);
+  --success: oklch(0.72 0.14 150);
+  --shadow: none;
+}
+
+/* … oder über die Systemeinstellung */
+@media (prefers-color-scheme: dark) {
+  :root[data-mode="system"] {
+    color-scheme: dark;
+    --bg: oklch(0.16 0.008 var(--h));
+    --surface: oklch(0.205 0.01 var(--h));
+    --surface-2: oklch(0.25 0.012 var(--h));
+    --border: oklch(0.3 0.012 var(--h));
+    --text: oklch(0.96 0.005 var(--h));
+    --muted: oklch(0.7 0.012 var(--h));
+    --primary: oklch(var(--pd) var(--c) var(--h));
+    --primary-fg: var(--pfg-dark);
+    --primary-soft: oklch(0.3 calc(var(--c) * 0.4) var(--h));
+    --danger: oklch(0.7 0.17 27);
+    --danger-soft: oklch(0.3 0.06 27);
+    --success: oklch(0.72 0.14 150);
+    --shadow: none;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --shadow-card: var(--shadow);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Zahlen in Tabellen/Statistiken gleich breit */
+.tabular { font-variant-numeric: tabular-nums; }
