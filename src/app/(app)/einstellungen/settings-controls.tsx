@@ -127,6 +127,12 @@ export function UnitPicker({ current }: { current: string }) {
   return <Segmented options={WEIGHT_UNITS} value={value} onChange={set} label={(u) => u} />;
 }
 
+export function EffortScalePicker({ current }: { current: string }) {
+  const t = useTranslations("settings.effortScales");
+  const [value, set] = usePreference("effort_scale", current);
+  return <Segmented options={["rir", "rpe"] as const} value={value} onChange={set} label={(v) => t(v)} />;
+}
+
 export function DisplayNameForm({ current }: { current: string }) {
   const t = useTranslations("settings");
   const [state, action, pending] = useActionState(updateDisplayName, {});

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { ChevronRight, LogOut, Target } from "lucide-react";
+import { ChevronRight, Dumbbell, LogOut, Target } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { signOut } from "../../(auth)/actions";
 import {
   DisplayNameForm,
+  EffortScalePicker,
   LocalePicker,
   ModePicker,
   ThemePicker,
@@ -60,6 +61,23 @@ export default async function SettingsPage() {
           <span className="min-w-0 flex-1">
             <span className="block font-medium">{t("goalsLink")}</span>
             <span className="block text-xs text-muted">{t("goalsLinkHint")}</span>
+          </span>
+          <ChevronRight size={18} className="text-muted" aria-hidden />
+        </Link>
+      </Section>
+
+      <Section title={t("training")}>
+        <Row label={t("effortScale")}>
+          <EffortScalePicker current={profile?.effort_scale ?? "rir"} />
+          <p className="text-xs text-muted">{t("effortScaleHint")}</p>
+        </Row>
+        <Link href="/training/uebungen" className="-m-1 flex items-center gap-3 rounded-xl p-1">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+            <Dumbbell size={20} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t("exercisesLink")}</span>
+            <span className="block text-xs text-muted">{t("exercisesLinkHint")}</span>
           </span>
           <ChevronRight size={18} className="text-muted" aria-hidden />
         </Link>

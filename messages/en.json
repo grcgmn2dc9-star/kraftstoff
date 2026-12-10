@@ -51,8 +51,7 @@
     "greeting": "Hi {name}!",
     "greetingAnon": "Hi!",
     "nutritionToday": "Nutrition today",
-    "nextWorkout": "Next workout",
-    "comingStage": "Coming in stage {stage}"
+    "nextWorkout": "Next workout"
   },
   "placeholder": {
     "title": "Under construction",

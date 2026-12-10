@@ -1,6 +1,6 @@
 # Kraftstoff – Spezifikation V1
 
-> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0 und 1 umgesetzt
+> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0, 1 und 2 umgesetzt
 
 ## 1. Rahmen
 
@@ -116,7 +116,7 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 |---|---|---|
 | **0 – Fundament** ✅ | Projekt-Setup, Supabase-Anbindung, Migrationen, Auth, Layout, Tab-Navigation, Theme-System, i18n-Struktur, Deployment-Test bei Hostinger | Login funktioniert live auf Hostinger, Theme umschaltbar |
 | **1 – Ernährung** ✅ | Profil + Zielberechnung, Tagebuch, Suche, Barcode-Scan, eigene Lebensmittel, Favoriten (Körpergewicht-Tabelle vorgezogen, da für die Zielberechnung nötig) | Produkt scannen → steht mit Makros im Tagebuch |
-| **2 – Training** | Übungsdatenbank, Pläne, Trainingslog, letzte Werte, Pausen-Timer, Supersätze, Cardio | Komplettes Training aus Plan dokumentierbar |
+| **2 – Training** ✅ | Übungsdatenbank, Pläne, Trainingslog, letzte Werte, Pausen-Timer, Supersätze, Cardio | Komplettes Training aus Plan dokumentierbar |
 | **3 – Auswertung & Körper** | Rezepte/Vorlagen, Gewicht, Körpermaße, Fortschrittsgraph, PRs, Volumen | Graphen zeigen echte Daten |
 | **4 – Abrundung** | Englisch, Datenexport, Account löschen, PWA-Feinschliff | App vollständig zweisprachig, DSGVO-Funktionen da |
 
@@ -127,3 +127,18 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - **Kamera** funktioniert nur über HTTPS – lokal und auf Hostinger mit SSL.
 - **Open-Food-Facts-Daten** sind nicht immer vollständig → Korrekturfunktion ist eingeplant.
 - **Kein medizinischer Rat**: Zielberechnung ist eine Schätzung, Hinweis in der App.
+
+
+## Umsetzungsnotizen Etappe 2 (Training)
+
+- **Start:** Vorschlag der nächsten Einheit (Wochentage: heute bzw. nächste; Rotation: nach der zuletzt trainierten). Andere Einheit oder freies Training jederzeit möglich. Nur ein laufendes Training pro Person.
+- **Vorbelegung:** Werte vom letzten Mal (inkl. Satzart), sonst Planziele. „Zuletzt“-Spalte grau daneben.
+- **Speichern:** jeder Satz sofort (beim Verlassen eines Feldes und beim Abhaken) – Training überlebt Neuladen/App-Schließen.
+- **Pause:** startet beim Abhaken automatisch, ±15 s, Vibration + Ton, Bildschirm bleibt wach (Wake Lock). Zustand in localStorage.
+- **Supersätze:** im Plan per Ketten-Symbol verbinden. Beim Abhaken Sprung zur nächsten Übung der Gruppe; Pause erst nach der letzten.
+- **Satzarten:** Normal (Standard), Aufwärmen (A), Drop (D), Bis Versagen (V) – per Tipp auf die Satznummer, dort auch Satz löschen.
+- **Anstrengung:** gespeichert als RIR, Anzeige RIR oder RPE (= 10 − RIR) laut Einstellung.
+- **Volumen:** ohne Aufwärmsätze; Kurzhantel ×2; Körpergewicht-Übungen = letztes Körpergewicht + Zusatz.
+- **Beenden:** nicht abgehakte Sätze und leere Übungen werden entfernt; Zusammenfassung mit Dauer, Sätzen, Volumen und neuen Bestwerten (höchstes Gewicht bzw. geschätztes 1RM nach Epley, nur ≤ 12 Wdh., erst ab dem zweiten Training einer Übung).
+- **Übungen:** 70 Standardübungen + eigene. Eigene Übungen, die schon trainiert wurden, sind gegen Löschen geschützt (Verlauf bleibt).
+- **Pläne:** mehrere, einer aktiv; duplizieren; Einheiten/Übungen sortieren; Ziele Sätze, Wdh.-Bereich, Pause.

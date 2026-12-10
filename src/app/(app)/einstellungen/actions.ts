@@ -18,7 +18,8 @@ type Pref =
   | { key: "theme"; value: string }
   | { key: "color_mode"; value: string }
   | { key: "locale"; value: string }
-  | { key: "weight_unit"; value: string };
+  | { key: "weight_unit"; value: string }
+  | { key: "effort_scale"; value: string };
 
 const COOKIE_FOR = { theme: COOKIE.theme, color_mode: COOKIE.mode, locale: COOKIE.locale } as const;
 
@@ -27,7 +28,8 @@ export async function updatePreference(pref: Pref): Promise<{ ok: boolean }> {
     (pref.key === "theme" && isThemeId(pref.value)) ||
     (pref.key === "color_mode" && isColorMode(pref.value)) ||
     (pref.key === "locale" && isLocale(pref.value)) ||
-    (pref.key === "weight_unit" && isWeightUnit(pref.value));
+    (pref.key === "weight_unit" && isWeightUnit(pref.value)) ||
+    (pref.key === "effort_scale" && (pref.value === "rir" || pref.value === "rpe"));
   if (!valid) return { ok: false };
 
   const { id } = await getCurrentUser();
