@@ -242,6 +242,26 @@ export async function getNextSuggestion(): Promise<{ plan: Plan & { days: PlanDa
 /* Trainings                                                           */
 /* ------------------------------------------------------------------ */
 
+/** Abgeschlossene Trainings seit Montag dieser Woche (Europe/Berlin). */
+export async function getWorkoutsThisWeek(today: string): Promise<number> {
+  const { id } = await getCurrentUser();
+  const supabase = await createClient();
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - (isoWeekdayBerlin() - 1));
+  const monday = d.toISOString().slice(0, 10);
+  // Einen Tag Puffer für die Zeitzone, danach exakt nach Berliner Datum filtern
+  const from = new Date(`${monday}T00:00:00Z`);
+  from.setUTCDate(from.getUTCDate() - 1);
+  const { data } = await supabase
+    .from("workouts")
+    .select("started_at")
+    .eq("user_id", id)
+    .not("finished_at", "is", null)
+    .gte("started_at", from.toISOString());
+  const berlin = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" });
+  return (data ?? []).filter((w) => berlin.format(new Date(w.started_at)) >= monday).length;
+}
+
 export async function getRunningWorkout(): Promise<{ id: string; name: string; started_at: string } | null> {
   const { id } = await getCurrentUser();
   const supabase = await createClient();

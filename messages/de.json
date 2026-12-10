@@ -65,7 +65,14 @@
     "kcalTodayNoGoal": "{eaten} kcal gegessen",
     "setGoals": "Ziele festlegen",
     "noPlan": "Noch kein aktiver Plan – jetzt anlegen",
-    "runningWorkout": "Training läuft – fortsetzen"
+    "runningWorkout": "Training läuft – fortsetzen",
+    "quoteTitle": "Spruch des Tages",
+    "workoutsThisWeek": "{count, plural, =0 {Diese Woche noch kein Training} one {Diese Woche: # Training} other {Diese Woche: # Trainings}}",
+    "body": "Körper",
+    "weightNow": "{weight} {unit}",
+    "weightSame": "unverändert seit 7 Tagen",
+    "weightDiff": "{diff} {unit} in 7 Tagen",
+    "weightEmpty": "Gewicht eintragen"
   },
   "placeholder": {
     "title": "Hier entsteht etwas",
@@ -127,7 +134,8 @@
     "deleteConfirm": "Löschen",
     "deleteWrongPassword": "Das Passwort ist falsch.",
     "deleteFailed": "Löschen fehlgeschlagen. Bitte versuch es erneut.",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "waterGoal": "Trinkziel pro Tag"
   },
   "common": {
     "back": "Zurück"
@@ -721,5 +729,16 @@
     "newFood": "Neues Lebensmittel",
     "scan": "Barcode scannen",
     "add": "Hinzufügen"
+  },
+  "water": {
+    "title": "Wasser",
+    "progress": "{amount} von {goal} l",
+    "reached": "{amount} l – Ziel erreicht!",
+    "addGlass": "Glas (250 ml)",
+    "remove": "Ein Glas abziehen",
+    "error": "Nicht gespeichert – bitte erneut versuchen.",
+    "goalLess": "Trinkziel verringern",
+    "goalMore": "Trinkziel erhöhen",
+    "glasses": "{count, plural, one {# Glas} other {# Gläser}} à 250 ml"
   }
 }

@@ -14,6 +14,7 @@ import {
   ModePicker,
   ThemePicker,
   UnitPicker,
+  WaterGoalPicker,
 } from "./settings-controls";
 import { pageTitle } from "@/lib/page-title";
 
@@ -65,6 +66,9 @@ export default async function SettingsPage() {
           </span>
           <ChevronRight size={18} className="text-muted" aria-hidden />
         </Link>
+        <Row label={t("waterGoal")}>
+          <WaterGoalPicker current={profile?.water_goal_ml ?? 2500} />
+        </Row>
       </Section>
 
       <Section title={t("training")}>

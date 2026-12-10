@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useOptimistic, useRef, useTransition } from "react";
-import { useTranslations } from "next-intl";
-import { Check, Monitor, Moon, Sun, Trash2, type LucideIcon } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Check, Minus, Monitor, Moon, Plus, Sun, Trash2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -189,5 +189,31 @@ export function DeleteAccountButton() {
         </form>
       </dialog>
     </>
+  );
+}
+
+/** Trinkziel in 250-ml-Schritten (0,5–8 l). */
+export function WaterGoalPicker({ current }: { current: number }) {
+  const t = useTranslations("water");
+  const L = useLocale();
+  const [value, set] = usePreference("water_goal_ml", String(current));
+  const ml = Number(value);
+  const liters = (ml / 1000).toLocaleString(L === "de" ? "de-DE" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  const btn = "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-text disabled:opacity-40";
+  return (
+    <div className="flex items-center gap-3">
+      <button type="button" className={btn} aria-label={t("goalLess")} disabled={ml <= 500}
+        onClick={() => set(String(ml - 250))}>
+        <Minus size={18} aria-hidden />
+      </button>
+      <p className="flex-1 text-center" aria-live="polite">
+        <span className="tabular text-xl font-semibold">{liters} l</span>
+        <span className="block text-xs text-muted">{t("glasses", { count: ml / 250 })}</span>
+      </p>
+      <button type="button" className={btn} aria-label={t("goalMore")} disabled={ml >= 8000}
+        onClick={() => set(String(ml + 250))}>
+        <Plus size={18} aria-hidden />
+      </button>
+    </div>
   );
 }

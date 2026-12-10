@@ -20,7 +20,8 @@ type Pref =
   | { key: "color_mode"; value: string }
   | { key: "locale"; value: string }
   | { key: "weight_unit"; value: string }
-  | { key: "effort_scale"; value: string };
+  | { key: "effort_scale"; value: string }
+  | { key: "water_goal_ml"; value: string };
 
 const COOKIE_FOR = { theme: COOKIE.theme, color_mode: COOKIE.mode, locale: COOKIE.locale } as const;
 
@@ -30,14 +31,16 @@ export async function updatePreference(pref: Pref): Promise<{ ok: boolean }> {
     (pref.key === "color_mode" && isColorMode(pref.value)) ||
     (pref.key === "locale" && isLocale(pref.value)) ||
     (pref.key === "weight_unit" && isWeightUnit(pref.value)) ||
-    (pref.key === "effort_scale" && (pref.value === "rir" || pref.value === "rpe"));
+    (pref.key === "effort_scale" && (pref.value === "rir" || pref.value === "rpe")) ||
+    (pref.key === "water_goal_ml" && /^\d{3,4}$/.test(pref.value) &&
+      Number(pref.value) >= 500 && Number(pref.value) <= 8000 && Number(pref.value) % 250 === 0);
   if (!valid) return { ok: false };
 
   const { id } = await getCurrentUser();
   const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
-    .update({ [pref.key]: pref.value })
+    .update({ [pref.key]: pref.key === "water_goal_ml" ? Number(pref.value) : pref.value })
     .eq("id", id);
   if (error) return { ok: false };
 

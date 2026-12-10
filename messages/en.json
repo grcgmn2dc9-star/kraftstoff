@@ -65,7 +65,14 @@
     "kcalTodayNoGoal": "{eaten} kcal eaten",
     "setGoals": "Set goals",
     "noPlan": "No active plan yet – create one",
-    "runningWorkout": "Workout in progress – resume"
+    "runningWorkout": "Workout in progress – resume",
+    "quoteTitle": "Quote of the day",
+    "workoutsThisWeek": "{count, plural, =0 {No workout yet this week} one {This week: # workout} other {This week: # workouts}}",
+    "body": "Body",
+    "weightNow": "{weight} {unit}",
+    "weightSame": "unchanged over 7 days",
+    "weightDiff": "{diff} {unit} in 7 days",
+    "weightEmpty": "Log your weight"
   },
   "placeholder": {
     "title": "Coming soon",
@@ -127,7 +134,8 @@
     "deleteConfirm": "Delete",
     "deleteWrongPassword": "The password is incorrect.",
     "deleteFailed": "Deleting failed. Please try again.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "waterGoal": "Daily water goal"
   },
   "common": {
     "back": "Back"
@@ -721,5 +729,16 @@
     "newFood": "New food",
     "scan": "Scan barcode",
     "add": "Add"
+  },
+  "water": {
+    "title": "Water",
+    "progress": "{amount} of {goal} l",
+    "reached": "{amount} l – goal reached!",
+    "addGlass": "Glass (250 ml)",
+    "remove": "Remove one glass",
+    "error": "Not saved – please try again.",
+    "goalLess": "Decrease water goal",
+    "goalMore": "Increase water goal",
+    "glasses": "{count, plural, one {# glass} other {# glasses}} of 250 ml"
   }
 }

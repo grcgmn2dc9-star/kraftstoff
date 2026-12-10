@@ -171,3 +171,9 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - Automatisch: Kalorien und Makros werden live aus Geschlecht, Alter, Größe, Gewicht, Aktivität und Ziel berechnet (Mifflin-St Jeor, siehe `suggestGoals`) und beim Speichern serverseitig neu gerechnet – Eingaben im Browser werden nicht übernommen.
 - Neues Gewicht unter „Körper“: Im Modus Automatisch fragt die App, ob die neu berechneten Ziele ab heute gelten sollen („Übernehmen“ / „Nicht jetzt“). Nachgefragt wird nur bei merklicher Änderung (≥ 50 kcal oder ≥ 5 g Protein), damit normale Tagesschwankungen nicht nerven.
 - Selbst festlegen: eigene Werte, der berechnete Vorschlag bleibt als Hilfe sichtbar; keine Nachfrage bei neuem Gewicht.
+
+## Startseite & Wasser
+
+- **Startseite:** Datum + Begrüßung, Spruch des Tages (40 eigene Sprüche DE/EN, für alle gleich, täglich wechselnd – `src/lib/quotes.ts`), Ernährung heute mit Kalorien- und Makrobalken, Wasser, nächstes Training + Trainings diese Woche, Gewicht mit Veränderung zum Eintrag vor ≥ 7 Tagen.
+- **Wasser:** Tabelle `water_intake` (eine Zeile pro Tag), atomares Zählen über `add_water(date, delta)` (security invoker, RLS). Karte auf der Startseite und im Ernährungstagebuch (dort auch für vergangene Tage, nicht für zukünftige). „+ Glas (250 ml)“ und „−“; schnelle Tipps werden 0,5 s gesammelt und gebündelt gespeichert.
+- **Trinkziel:** `profiles.water_goal_ml` (Standard 2,5 l, 0,5–8 l in 250-ml-Schritten), einstellbar unter Einstellungen → Ernährung.

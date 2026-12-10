@@ -8,6 +8,9 @@ import { MacroSummary } from "@/components/nutrition/macro-summary";
 import { EntryRow } from "@/components/nutrition/entry-row";
 import { MEALS, parseISODate, sumMacros, todayISO, type Meal } from "@/lib/nutrition/calc";
 import { getDiary, getGoalsFor } from "@/lib/nutrition/data";
+import { getWaterMl } from "@/lib/water";
+import { getCurrentUser } from "@/lib/auth/session";
+import { WaterCard } from "@/components/nutrition/water-card";
 import { pageTitle } from "@/lib/page-title";
 
 export const generateMetadata = pageTitle("nutrition");
@@ -24,11 +27,13 @@ function mealForNow(): Meal {
 export default async function NutritionPage({ searchParams }: PageProps<"/ernaehrung">) {
   const { datum } = await searchParams;
   const date = parseISODate(datum) ?? todayISO();
-  const [entries, goals, t, tm] = await Promise.all([
+  const [entries, goals, t, tm, water, { profile }] = await Promise.all([
     getDiary(date),
     getGoalsFor(date),
     getTranslations("nutrition"),
     getTranslations("meals"),
+    getWaterMl(date),
+    getCurrentUser(),
   ]);
   const totals = sumMacros(entries);
   const addHref = (meal: Meal) => `/ernaehrung/hinzufuegen?mahlzeit=${meal}&datum=${date}`;
@@ -74,6 +79,8 @@ export default async function NutritionPage({ searchParams }: PageProps<"/ernaeh
           </Card>
         );
       })}
+
+      {date <= todayISO() && <WaterCard key={date} date={date} ml={water} goal={profile?.water_goal_ml ?? 2500} />}
     </div>
   );
 }
