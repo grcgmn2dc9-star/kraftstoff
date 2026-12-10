@@ -1,6 +1,6 @@
 # Kraftstoff – Spezifikation V1
 
-> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0 umgesetzt
+> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0 und 1 umgesetzt
 
 ## 1. Rahmen
 
@@ -41,7 +41,8 @@
 - Tagesansicht mit Mahlzeiten Frühstück, Mittag, Abend, Snacks
 - Fortschrittsringe/-balken: Kalorien, Protein, Kohlenhydrate, Fett vs. Ziel
 - Lebensmittel hinzufügen über: **Barcode-Scan**, Suche, zuletzt verwendet, Favoriten
-- Gescannte Produkte werden in der eigenen DB zwischengespeichert (schneller, weniger API-Last)
+- Gescannte Produkte werden beim jeweiligen Nutzer gespeichert (kein globaler Cache – so kann niemand Daten für andere schreiben)
+- Die Textsuche durchsucht eigene und bereits gescannte Lebensmittel. Die Online-Textsuche von Open Food Facts verlangt inzwischen ein Konto und ist daher (noch) nicht angebunden
 - Fehlende/falsche Produktdaten: manuell anlegen bzw. als eigene Version korrigieren
 - Mengen in Gramm oder Portionen
 - Einträge speichern eine **Nährwert-Kopie** → spätere Produktänderungen verfälschen alte Tage nicht
@@ -95,7 +96,7 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 | `profiles` | id (= auth user), display_name, sex, birth_date, height_cm, activity_level, goal, weight_unit, locale, theme, color_mode |
 | `nutrition_goals` | user_id, kcal, protein_g, carbs_g, fat_g, valid_from |
 | `foods` | id, owner_id (null = global), barcode, name, brand, source (off/custom), kcal/protein/carbs/fat/sugar/fiber/salt je 100 g, serving_g |
-| `user_food_favorites` | user_id, food_id |
+| `food_favorites` | user_id, food_id |
 | `recipes` | id, user_id, name, servings |
 | `recipe_items` | recipe_id, food_id, amount_g |
 | `diary_entries` | id, user_id, date, meal, food_id / recipe_id, amount_g bzw. servings, **Snapshot**: name, kcal, protein, carbs, fat |
@@ -113,8 +114,8 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 
 | Etappe | Inhalt | Fertig, wenn … |
 |---|---|---|
-| **0 – Fundament** | Projekt-Setup, Supabase-Anbindung, Migrationen, Auth, Layout, Tab-Navigation, Theme-System, i18n-Struktur, Deployment-Test bei Hostinger | Login funktioniert live auf Hostinger, Theme umschaltbar |
-| **1 – Ernährung** | Profil + Zielberechnung, Tagebuch, Suche, Barcode-Scan, eigene Lebensmittel, Favoriten | Produkt scannen → steht mit Makros im Tagebuch |
+| **0 – Fundament** ✅ | Projekt-Setup, Supabase-Anbindung, Migrationen, Auth, Layout, Tab-Navigation, Theme-System, i18n-Struktur, Deployment-Test bei Hostinger | Login funktioniert live auf Hostinger, Theme umschaltbar |
+| **1 – Ernährung** ✅ | Profil + Zielberechnung, Tagebuch, Suche, Barcode-Scan, eigene Lebensmittel, Favoriten (Körpergewicht-Tabelle vorgezogen, da für die Zielberechnung nötig) | Produkt scannen → steht mit Makros im Tagebuch |
 | **2 – Training** | Übungsdatenbank, Pläne, Trainingslog, letzte Werte, Pausen-Timer, Supersätze, Cardio | Komplettes Training aus Plan dokumentierbar |
 | **3 – Auswertung & Körper** | Rezepte/Vorlagen, Gewicht, Körpermaße, Fortschrittsgraph, PRs, Volumen | Graphen zeigen echte Daten |
 | **4 – Abrundung** | Englisch, Datenexport, Account löschen, PWA-Feinschliff | App vollständig zweisprachig, DSGVO-Funktionen da |

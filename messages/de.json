@@ -52,7 +52,10 @@
     "greetingAnon": "Hallo!",
     "nutritionToday": "Ernährung heute",
     "nextWorkout": "Nächstes Training",
-    "comingStage": "Kommt in Etappe {stage}"
+    "comingStage": "Kommt in Etappe {stage}",
+    "kcalToday": "{eaten} von {goal} kcal",
+    "kcalTodayNoGoal": "{eaten} kcal gegessen",
+    "setGoals": "Ziele festlegen"
   },
   "placeholder": {
     "title": "Hier entsteht etwas",
@@ -90,6 +93,185 @@
     },
     "weightUnit": "Gewichtseinheit",
     "account": "Konto",
-    "signedInAs": "Angemeldet als {email}"
+    "signedInAs": "Angemeldet als {email}",
+    "nutrition": "Ernährung",
+    "goalsLink": "Körperdaten & Tagesziele",
+    "goalsLinkHint": "Kalorien und Makros berechnen oder selbst festlegen"
+  },
+  "common": {
+    "back": "Zurück"
+  },
+  "meals": {
+    "breakfast": "Frühstück",
+    "lunch": "Mittagessen",
+    "dinner": "Abendessen",
+    "snack": "Snacks"
+  },
+  "goals": {
+    "title": "Körperdaten & Ziele",
+    "body": "Körperdaten",
+    "sex": "Geschlecht",
+    "sexes": {
+      "male": "Männlich",
+      "female": "Weiblich",
+      "diverse": "Divers"
+    },
+    "birthDate": "Geburtsdatum",
+    "height": "Größe (cm)",
+    "weight": "Gewicht ({unit})",
+    "activity": "Aktivität im Alltag (inkl. Training)",
+    "activities": {
+      "sedentary": "Kaum aktiv (Büro, kein Sport)",
+      "light": "Leicht aktiv (1–3× Sport/Woche)",
+      "moderate": "Mäßig aktiv (3–5× Sport/Woche)",
+      "active": "Sehr aktiv (6–7× Sport/Woche)",
+      "very_active": "Extrem aktiv (körperliche Arbeit + Sport)"
+    },
+    "goal": "Ziel",
+    "goalTypes": {
+      "lose": "Abnehmen",
+      "maintain": "Gewicht halten",
+      "gain": "Muskelaufbau"
+    },
+    "targets": "Tagesziele",
+    "suggestion": "Vorschlag: {kcal} kcal · {protein} g Protein · {carbs} g Kohlenhydrate · {fat} g Fett",
+    "applySuggestion": "Vorschlag übernehmen",
+    "suggestionHint": "Fülle alle Körperdaten aus, dann berechnen wir dir einen Vorschlag.",
+    "kcal": "Kalorien (kcal)",
+    "protein": "Protein (g)",
+    "carbs": "Kohlenhydrate (g)",
+    "fat": "Fett (g)",
+    "macroCheck": "Deine Makros ergeben zusammen {kcal} kcal.",
+    "disclaimer": "Die Berechnung (Mifflin-St Jeor) ist eine Schätzung und ersetzt keine ärztliche oder ernährungswissenschaftliche Beratung.",
+    "save": "Speichern",
+    "saved": "Gespeichert. Die neuen Ziele gelten ab heute.",
+    "errors": {
+      "sex": "Bitte prüfe das Geschlecht.",
+      "birth_date": "Bitte prüfe das Geburtsdatum.",
+      "height_cm": "Bitte gib eine Größe zwischen 50 und 260 cm an.",
+      "weight": "Bitte prüfe das Gewicht.",
+      "activity_level": "Bitte prüfe die Aktivität.",
+      "goal": "Bitte prüfe das Ziel.",
+      "kcal": "Kalorien müssen zwischen 800 und 8000 liegen.",
+      "protein_g": "Bitte prüfe das Protein-Ziel.",
+      "carbs_g": "Bitte prüfe das Kohlenhydrat-Ziel.",
+      "fat_g": "Bitte prüfe das Fett-Ziel.",
+      "save": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "invalid": "Bitte prüfe deine Eingaben."
+    }
+  },
+  "nutrition": {
+    "title": "Ernährung",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen",
+    "prevDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "remaining": "kcal übrig",
+    "over": "kcal zu viel",
+    "eaten": "Gegessen",
+    "goal": "Ziel",
+    "protein": "Protein",
+    "carbs": "Kohlenh.",
+    "fat": "Fett",
+    "proteinShort": "P",
+    "carbsShort": "KH",
+    "fatShort": "F",
+    "noGoals": "Noch keine Tagesziele festgelegt.",
+    "setGoals": "Jetzt festlegen",
+    "scan": "Barcode scannen",
+    "addTo": "Zu {meal} hinzufügen",
+    "amount": "Menge",
+    "amountG": "Menge (g)",
+    "unit": "Einheit",
+    "serving": "1 Portion",
+    "servingShort": "Portion",
+    "meal": "Mahlzeit",
+    "add": "Hinzufügen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "saveError": "Speichern fehlgeschlagen.",
+    "favorite": "Zu Favoriten",
+    "unfavorite": "Aus Favoriten entfernen",
+    "errors": {
+      "amount": "Bitte gib eine gültige Menge an.",
+      "notFound": "Lebensmittel nicht gefunden.",
+      "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
+    }
+  },
+  "add": {
+    "title": "{meal} hinzufügen",
+    "scan": "Scannen",
+    "create": "Neu anlegen",
+    "searchPlaceholder": "Lebensmittel suchen …",
+    "results": "Ergebnisse für „{q}“",
+    "lists": "Listen",
+    "tabs": {
+      "zuletzt": "Zuletzt",
+      "favoriten": "Favoriten",
+      "meine": "Meine"
+    },
+    "noResults": "Nichts gefunden. Scanne den Barcode oder lege das Lebensmittel neu an.",
+    "empty": {
+      "zuletzt": "Hier erscheinen Lebensmittel, die du schon einmal eingetragen hast.",
+      "favoriten": "Markiere Lebensmittel mit dem Stern, um sie hier schnell zu finden.",
+      "meine": "Gescannte und selbst angelegte Lebensmittel erscheinen hier."
+    },
+    "searchHint": "Die Suche durchsucht deine gescannten und selbst angelegten Lebensmittel."
+  },
+  "food": {
+    "per100": "Nährwerte pro 100 g",
+    "kcal": "Energie",
+    "protein": "Protein",
+    "carbs": "Kohlenhydrate",
+    "sugar": "davon Zucker",
+    "fat": "Fett",
+    "fiber": "Ballaststoffe",
+    "salt": "Salz",
+    "proteinG": "Protein (g)",
+    "carbsG": "Kohlenhydrate (g)",
+    "fatG": "Fett (g)",
+    "sugarG": "Zucker (g)",
+    "fiberG": "Ballaststoffe (g)",
+    "saltG": "Salz (g)",
+    "name": "Name",
+    "brand": "Marke",
+    "barcode": "Barcode (optional)",
+    "serving": "Portion (optional)",
+    "servingG": "Portionsgröße (g)",
+    "servingLabel": "Bezeichnung",
+    "servingLabelPlaceholder": "z. B. 1 Riegel",
+    "save": "Speichern",
+    "edit": "Bearbeiten",
+    "correct": "Werte korrigieren",
+    "delete": "Lebensmittel löschen",
+    "deleteConfirm": "Lebensmittel wirklich löschen? Bereits eingetragene Mahlzeiten bleiben erhalten.",
+    "newTitle": "Neues Lebensmittel",
+    "editTitle": "Lebensmittel bearbeiten",
+    "correctHint": "Die Daten stammen von Open Food Facts. Deine Korrektur gilt nur für dich.",
+    "incompleteHint": "Das Produkt ist bei Open Food Facts nur unvollständig erfasst. Bitte ergänze die fehlenden Werte von der Verpackung.",
+    "unknownHint": "Barcode {barcode} ist noch nicht bekannt. Lege das Produkt mit den Werten von der Verpackung an.",
+    "offAttribution": "Produktdaten von <link>Open Food Facts</link> (Lizenz ODbL). Angaben ohne Gewähr.",
+    "errors": {
+      "invalid": "Bitte prüfe deine Eingaben.",
+      "macrosOver100": "Protein, Kohlenhydrate und Fett ergeben zusammen mehr als 100 g pro 100 g.",
+      "barcodeExists": "Du hast bereits ein Lebensmittel mit diesem Barcode.",
+      "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
+    }
+  },
+  "scan": {
+    "title": "Scannen für {meal}",
+    "starting": "Kamera wird gestartet …",
+    "lookingUp": "Produkt wird gesucht …",
+    "hint": "Halte den Barcode in den Rahmen.",
+    "status": {
+      "denied": "Kein Kamerazugriff. Erlaube den Zugriff in den Browser-Einstellungen oder gib den Barcode unten ein.",
+      "unavailable": "Keine Kamera verfügbar. Gib den Barcode unten ein.",
+      "error": "Die Kamera konnte nicht gestartet werden. Gib den Barcode unten ein."
+    },
+    "lookupError": "Open Food Facts ist gerade nicht erreichbar. Versuche es gleich noch einmal oder lege das Produkt manuell an.",
+    "manualPlaceholder": "Barcode eingeben",
+    "manualSubmit": "Suchen"
   }
 }
