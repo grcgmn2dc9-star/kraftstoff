@@ -26,6 +26,7 @@ export default async function GoalsPage() {
       <GoalsForm
         unit={unit}
         goals={goals}
+        mode={profile?.goals_mode ?? "auto"}
         initial={{
           sex: body?.sex ?? "",
           birth_date: body?.birth_date ?? "",

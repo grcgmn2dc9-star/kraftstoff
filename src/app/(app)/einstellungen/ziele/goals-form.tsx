@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
+import { Segmented } from "../settings-controls";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -11,11 +12,11 @@ import {
   ACTIVITY_LEVELS,
   BODY_GOALS,
   SEXES,
-  ageFrom,
+  goalsFromBody,
   parseDecimal,
-  suggestGoals,
   unitToKg,
   type Goals,
+  type GoalsMode,
 } from "@/lib/nutrition/calc";
 import { saveGoals, type GoalsFormState } from "./actions";
 
@@ -30,12 +31,15 @@ type Props = {
     goal: string;
   };
   goals: Goals | null;
+  mode: GoalsMode;
 };
 
 const fmt = (n: number | undefined) => (n == null ? "" : String(n));
 
-export function GoalsForm({ unit, initial, goals }: Props) {
+export function GoalsForm({ unit, initial, goals, mode: initialMode }: Props) {
   const t = useTranslations("goals");
+  const L = useLocale();
+  const [mode, setMode] = useState<GoalsMode>(initialMode);
   const [state, action, pending] = useActionState<GoalsFormState, FormData>(saveGoals, {});
   const [body, setBody] = useState(initial);
   const [targets, setTargets] = useState({
@@ -46,21 +50,11 @@ export function GoalsForm({ unit, initial, goals }: Props) {
   });
 
   const suggestion = useMemo(() => {
-    const height = parseDecimal(body.height_cm);
     const weight = parseDecimal(body.weight);
-    if (!body.sex || !body.birth_date || !height || !weight || !body.activity_level || !body.goal) {
-      return null;
-    }
-    const age = ageFrom(body.birth_date);
-    if (age < 14 || age > 110) return null;
-    return suggestGoals({
-      sex: body.sex as (typeof SEXES)[number],
-      age,
-      heightCm: height,
-      weightKg: unitToKg(weight, unit),
-      activity: body.activity_level as (typeof ACTIVITY_LEVELS)[number],
-      goal: body.goal as (typeof BODY_GOALS)[number],
-    });
+    return goalsFromBody(
+      { ...body, height_cm: parseDecimal(body.height_cm) },
+      weight ? unitToKg(weight, unit) : null,
+    );
   }, [body, unit]);
 
   const onBody = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -119,48 +113,90 @@ export function GoalsForm({ unit, initial, goals }: Props) {
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-muted">{t("targets")}</h2>
         <Card className="flex flex-col gap-4">
-          {suggestion ? (
-            <div className="flex flex-col gap-3 rounded-xl bg-primary-soft p-4">
-              <p className="text-sm">
-                {t("suggestion", {
-                  kcal: suggestion.kcal,
-                  protein: suggestion.protein_g,
-                  carbs: suggestion.carbs_g,
-                  fat: suggestion.fat_g,
-                })}
-              </p>
-              <Button type="button" variant="secondary" className="h-10 text-sm"
-                onClick={() => setTargets({
+          <input type="hidden" name="goals_mode" value={mode} />
+          <Segmented
+            options={["auto", "manual"] as const}
+            value={mode}
+            label={(m) => t(`modes.${m}`)}
+            onChange={(m) => {
+              // Beim Wechsel auf „selbst“ mit den berechneten Werten starten
+              if (m === "manual" && suggestion && !targets.kcal) {
+                setTargets({
                   kcal: String(suggestion.kcal),
                   protein_g: String(suggestion.protein_g),
                   carbs_g: String(suggestion.carbs_g),
                   fat_g: String(suggestion.fat_g),
-                })}>
-                <Sparkles size={16} aria-hidden /> {t("applySuggestion")}
-              </Button>
-            </div>
-          ) : (
-            <p className="text-sm text-muted">{t("suggestionHint")}</p>
-          )}
+                });
+              }
+              setMode(m);
+            }}
+          />
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
-              <Field label={t("kcal")} htmlFor="kcal">
-                <Input id="kcal" name="kcal" inputMode="numeric" required value={targets.kcal} onChange={onTarget} />
-              </Field>
-            </div>
-            <Field label={t("protein")} htmlFor="protein_g">
-              <Input id="protein_g" name="protein_g" inputMode="numeric" required value={targets.protein_g} onChange={onTarget} />
-            </Field>
-            <Field label={t("carbs")} htmlFor="carbs_g">
-              <Input id="carbs_g" name="carbs_g" inputMode="numeric" required value={targets.carbs_g} onChange={onTarget} />
-            </Field>
-            <Field label={t("fat")} htmlFor="fat_g">
-              <Input id="fat_g" name="fat_g" inputMode="numeric" required value={targets.fat_g} onChange={onTarget} />
-            </Field>
-          </div>
-          {macroKcal > 0 && (
-            <p className="text-xs text-muted">{t("macroCheck", { kcal: Math.round(macroKcal) })}</p>
+          {mode === "auto" ? (
+            suggestion ? (
+              <div className="flex flex-col gap-4 rounded-xl bg-primary-soft p-4" aria-live="polite">
+                <div>
+                  <p className="text-sm text-muted">{t("kcalPerDay")}</p>
+                  <p className="text-3xl font-bold tabular-nums">
+                    {suggestion.kcal.toLocaleString(L === "de" ? "de-DE" : "en-US")} <span className="text-base font-medium">kcal</span>
+                  </p>
+                </div>
+                <dl className="grid grid-cols-3 gap-2 text-center">
+                  {(["protein_g", "carbs_g", "fat_g"] as const).map((k) => (
+                    <div key={k} className="rounded-lg bg-surface px-2 py-2">
+                      <dt className="text-xs text-muted">{t(`short.${k}`)}</dt>
+                      <dd className="font-semibold tabular-nums">{suggestion[k]} g</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-xs text-muted">{t("autoHint")}</p>
+              </div>
+            ) : (
+              <p className="text-sm text-muted">{t("autoIncomplete")}</p>
+            )
+          ) : (
+            <>
+              {suggestion && (
+                <div className="flex flex-col gap-3 rounded-xl bg-primary-soft p-4">
+                  <p className="text-sm">
+                    {t("suggestion", {
+                      kcal: suggestion.kcal,
+                      protein: suggestion.protein_g,
+                      carbs: suggestion.carbs_g,
+                      fat: suggestion.fat_g,
+                    })}
+                  </p>
+                  <Button type="button" variant="secondary" className="h-10 text-sm"
+                    onClick={() => setTargets({
+                      kcal: String(suggestion.kcal),
+                      protein_g: String(suggestion.protein_g),
+                      carbs_g: String(suggestion.carbs_g),
+                      fat_g: String(suggestion.fat_g),
+                    })}>
+                    <Sparkles size={16} aria-hidden /> {t("applySuggestion")}
+                  </Button>
+                </div>
+              )}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="col-span-2">
+                  <Field label={t("kcal")} htmlFor="kcal">
+                    <Input id="kcal" name="kcal" inputMode="numeric" required value={targets.kcal} onChange={onTarget} />
+                  </Field>
+                </div>
+                <Field label={t("protein")} htmlFor="protein_g">
+                  <Input id="protein_g" name="protein_g" inputMode="numeric" required value={targets.protein_g} onChange={onTarget} />
+                </Field>
+                <Field label={t("carbs")} htmlFor="carbs_g">
+                  <Input id="carbs_g" name="carbs_g" inputMode="numeric" required value={targets.carbs_g} onChange={onTarget} />
+                </Field>
+                <Field label={t("fat")} htmlFor="fat_g">
+                  <Input id="fat_g" name="fat_g" inputMode="numeric" required value={targets.fat_g} onChange={onTarget} />
+                </Field>
+              </div>
+              {macroKcal > 0 && (
+                <p className="text-xs text-muted">{t("macroCheck", { kcal: Math.round(macroKcal) })}</p>
+              )}
+            </>
           )}
           <p className="text-xs text-muted">{t("disclaimer")}</p>
         </Card>

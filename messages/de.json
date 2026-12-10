@@ -188,8 +188,21 @@
       "carbs_g": "Bitte prüfe das Kohlenhydrat-Ziel.",
       "fat_g": "Bitte prüfe das Fett-Ziel.",
       "save": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
-      "invalid": "Bitte prüfe deine Eingaben."
-    }
+      "invalid": "Bitte prüfe deine Eingaben.",
+      "incomplete": "Für die automatische Berechnung bitte alle Körperdaten ausfüllen."
+    },
+    "modes": {
+      "auto": "Automatisch",
+      "manual": "Selbst festlegen"
+    },
+    "kcalPerDay": "Dein Tagesbedarf",
+    "short": {
+      "protein_g": "Protein",
+      "carbs_g": "Kohlenh.",
+      "fat_g": "Fett"
+    },
+    "autoHint": "Berechnet aus deinen Körperdaten, deiner Aktivität und deinem Ziel. Trägst du später ein neues Gewicht ein, fragen wir nach, ob die Ziele angepasst werden sollen.",
+    "autoIncomplete": "Fülle oben alle Körperdaten aus – dann berechnen wir Kalorien und Makros automatisch."
   },
   "nutrition": {
     "title": "Ernährung",
@@ -615,6 +628,18 @@
       "range": "Ein Wert liegt außerhalb des realistischen Bereichs.",
       "empty": "Bitte mindestens einen Wert eintragen.",
       "save": "Speichern fehlgeschlagen."
+    },
+    "goalsPrompt": {
+      "title": "Dein Tagesbedarf hat sich geändert",
+      "text": "Mit deinem neuen Gewicht ergeben sich neue Tagesziele. Übernehmen? Sie gelten dann ab heute.",
+      "kcal": "Kalorien",
+      "protein": "Protein",
+      "carbs": "Kohlenhydrate",
+      "fat": "Fett",
+      "apply": "Übernehmen",
+      "dismiss": "Nicht jetzt",
+      "applied": "Neue Tagesziele gelten ab heute.",
+      "error": "Übernehmen fehlgeschlagen. Bitte erneut versuchen."
     }
   },
   "stats": {

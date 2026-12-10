@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
+import { getLatestWeightKg } from "@/lib/nutrition/data";
 import {
   ACTIVITY_LEVELS,
   BODY_GOALS,
   SEXES,
+  goalsFromBody,
   parseDecimal,
   round,
   todayISO,
@@ -16,8 +18,6 @@ import {
 
 export type GoalsFormState = { ok?: boolean; error?: string };
 
-const decimal = (min: number, max: number) =>
-  z.preprocess((v) => parseDecimal(v as string), z.number().min(min).max(max));
 const optionalDecimal = (min: number, max: number) =>
   z.preprocess((v) => parseDecimal(v as string) ?? undefined, z.number().min(min).max(max).optional());
 const optionalEnum = <T extends readonly [string, ...string[]]>(values: T) =>
@@ -33,10 +33,12 @@ const schema = z.object({
   weight: optionalDecimal(20, 900),
   activity_level: optionalEnum(ACTIVITY_LEVELS),
   goal: optionalEnum(BODY_GOALS),
-  kcal: decimal(800, 8000),
-  protein_g: decimal(0, 600),
-  carbs_g: decimal(0, 1200),
-  fat_g: decimal(0, 400),
+  goals_mode: z.enum(["auto", "manual"]).default("auto"),
+  // Bei „auto“ ignoriert – dann rechnet der Server selbst
+  kcal: optionalDecimal(800, 8000),
+  protein_g: optionalDecimal(0, 600),
+  carbs_g: optionalDecimal(0, 1200),
+  fat_g: optionalDecimal(0, 400),
 });
 
 export async function saveGoals(_prev: GoalsFormState, formData: FormData): Promise<GoalsFormState> {
@@ -49,6 +51,20 @@ export async function saveGoals(_prev: GoalsFormState, formData: FormData): Prom
   const supabase = await createClient();
   const today = todayISO();
 
+  // Ziele bestimmen, bevor irgendetwas gespeichert wird
+  let targets: { kcal: number; protein_g: number; carbs_g: number; fat_g: number } | null = null;
+  if (d.goals_mode === "auto") {
+    const weightKg = d.weight != null ? unitToKg(d.weight, profile?.weight_unit ?? "kg") : await getLatestWeightKg();
+    targets = goalsFromBody(d, weightKg);
+    if (!targets) return { error: "incomplete" };
+  } else {
+    if (d.kcal == null) return { error: "kcal" };
+    if (d.protein_g == null) return { error: "protein_g" };
+    if (d.carbs_g == null) return { error: "carbs_g" };
+    if (d.fat_g == null) return { error: "fat_g" };
+    targets = { kcal: d.kcal, protein_g: d.protein_g, carbs_g: d.carbs_g, fat_g: d.fat_g };
+  }
+
   const { error: profileError } = await supabase
     .from("profiles")
     .update({
@@ -57,6 +73,7 @@ export async function saveGoals(_prev: GoalsFormState, formData: FormData): Prom
       height_cm: d.height_cm ?? null,
       activity_level: d.activity_level ?? null,
       goal: d.goal ?? null,
+      goals_mode: d.goals_mode,
     })
     .eq("id", id);
   if (profileError) return { error: "save" };
@@ -73,10 +90,10 @@ export async function saveGoals(_prev: GoalsFormState, formData: FormData): Prom
   const { error: goalError } = await supabase.from("nutrition_goals").upsert({
     user_id: id,
     valid_from: today,
-    kcal: Math.round(d.kcal),
-    protein_g: Math.round(d.protein_g),
-    carbs_g: Math.round(d.carbs_g),
-    fat_g: Math.round(d.fat_g),
+    kcal: Math.round(targets.kcal),
+    protein_g: Math.round(targets.protein_g),
+    carbs_g: Math.round(targets.carbs_g),
+    fat_g: Math.round(targets.fat_g),
   });
   if (goalError) return { error: "save" };
 

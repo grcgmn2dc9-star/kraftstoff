@@ -146,3 +146,41 @@ export function addDays(iso: string, days: number): string {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+
+/* ------------------------------------------------------------------ */
+/* Automatische Tagesziele                                             */
+/* ------------------------------------------------------------------ */
+
+export type GoalsMode = "auto" | "manual";
+
+export type BodyInput = {
+  sex?: string | null;
+  birth_date?: string | null;
+  height_cm?: number | null;
+  activity_level?: string | null;
+  goal?: string | null;
+};
+
+/** Tagesziele aus Körperdaten – `null`, solange etwas fehlt oder unplausibel ist. */
+export function goalsFromBody(b: BodyInput | null | undefined, weightKg: number | null | undefined): Goals | null {
+  if (!b || !weightKg || !b.height_cm || !b.birth_date) return null;
+  if (!(SEXES as readonly string[]).includes(b.sex ?? "")) return null;
+  if (!(ACTIVITY_LEVELS as readonly string[]).includes(b.activity_level ?? "")) return null;
+  if (!(BODY_GOALS as readonly string[]).includes(b.goal ?? "")) return null;
+  const age = ageFrom(b.birth_date);
+  if (!(age >= 14 && age <= 110)) return null;
+  return suggestGoals({
+    sex: b.sex as Sex,
+    age,
+    heightCm: b.height_cm,
+    weightKg,
+    activity: b.activity_level as ActivityLevel,
+    goal: b.goal as BodyGoal,
+  });
+}
+
+/** Lohnt sich eine Nachfrage? Kleine Schwankungen (z. B. ±0,5 kg) lösen keine aus. */
+export function goalsChangedNoticeably(current: Goals | null, next: Goals): boolean {
+  if (!current) return true;
+  return Math.abs(current.kcal - next.kcal) >= 50 || Math.abs(current.protein_g - next.protein_g) >= 5;
+}

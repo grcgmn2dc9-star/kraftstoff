@@ -11,6 +11,7 @@ export type Profile = {
   theme: string;
   color_mode: "light" | "dark" | "system";
   effort_scale: "rir" | "rpe";
+  goals_mode: "auto" | "manual";
 };
 
 /** Aktueller Nutzer + Profil. Pro Request nur einmal geladen.
@@ -23,7 +24,7 @@ export const getCurrentUser = cache(async () => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, display_name, weight_unit, locale, theme, color_mode, effort_scale")
+    .select("id, display_name, weight_unit, locale, theme, color_mode, effort_scale, goals_mode")
     .eq("id", claims.sub)
     .single<Profile>();
 

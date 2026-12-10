@@ -4,14 +4,35 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
-import { parseDecimal, parseISODate, round, todayISO, unitToKg } from "@/lib/nutrition/calc";
+import {
+  goalsChangedNoticeably,
+  goalsFromBody,
+  parseDecimal,
+  parseISODate,
+  round,
+  todayISO,
+  unitToKg,
+  type Goals,
+} from "@/lib/nutrition/calc";
+import { getBodyProfile, getGoalsFor, getLatestWeightKg } from "@/lib/nutrition/data";
 import { MEASURES } from "@/lib/body";
 
 export type FormState = { ok?: boolean; error?: string };
+export type WeightState = FormState & { proposal?: { current: Goals | null; next: Goals } };
+
+/** Neue automatische Tagesziele, falls sie sich merklich von den aktuellen unterscheiden. */
+async function autoGoalsProposal(): Promise<{ current: Goals | null; next: Goals } | null> {
+  const { profile } = await getCurrentUser();
+  if (profile?.goals_mode !== "auto") return null;
+  const [body, weightKg, current] = await Promise.all([getBodyProfile(), getLatestWeightKg(), getGoalsFor(todayISO())]);
+  const next = goalsFromBody(body, weightKg);
+  if (!next || !goalsChangedNoticeably(current, next)) return null;
+  return { current, next };
+}
 
 const date = z.preprocess((v) => parseISODate(v), z.string()).refine((d) => d <= todayISO(), "future");
 
-export async function saveWeight(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function saveWeight(_prev: WeightState, formData: FormData): Promise<WeightState> {
   const { id, profile } = await getCurrentUser();
   const unit = profile?.weight_unit ?? "kg";
   const parsedDate = date.safeParse(formData.get("date"));
@@ -25,7 +46,23 @@ export async function saveWeight(_prev: FormState, formData: FormData): Promise<
     .upsert({ user_id: id, date: parsedDate.data, weight_kg: round(kg, 2) }, { onConflict: "user_id,date" });
   if (error) return { error: "save" };
   revalidatePath("/", "layout");
-  return { ok: true };
+  // Nachfragen, ob die Tagesziele zum neuen (aktuellsten) Gewicht passen sollen
+  const proposal = await autoGoalsProposal();
+  return proposal ? { ok: true, proposal } : { ok: true };
+}
+
+/** Automatische Tagesziele ab heute übernehmen (rechnet serverseitig neu). */
+export async function applyAutoGoals(): Promise<{ ok: boolean }> {
+  const { id } = await getCurrentUser();
+  const [body, weightKg] = await Promise.all([getBodyProfile(), getLatestWeightKg()]);
+  const next = goalsFromBody(body, weightKg);
+  if (!next) return { ok: false };
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("nutrition_goals")
+    .upsert({ user_id: id, valid_from: todayISO(), ...next }, { onConflict: "user_id,valid_from" });
+  revalidatePath("/", "layout");
+  return { ok: !error };
 }
 
 export async function deleteWeight(day: string): Promise<{ ok: boolean }> {

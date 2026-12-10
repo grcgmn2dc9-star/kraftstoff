@@ -164,3 +164,10 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - Registrierung geschlossen (`SIGNUP_OPEN = false`); `/registrieren` zeigt „Nur auf Einladung“, die Login-Seite hat keinen Registrieren-Link mehr.
 - Einladung über das Supabase-Dashboard; der Link führt über `/auth/confirm` auf `/passwort-neu?willkommen=1`, wo Name und Passwort festgelegt werden.
 - Einrichtung und Mailvorlagen: `docs/EINLADUNGEN.md`.
+
+## Automatische Tagesziele
+
+- Zielrechner (`/einstellungen/ziele`) mit Schalter **Automatisch** (Standard) / **Selbst festlegen** (`profiles.goals_mode`).
+- Automatisch: Kalorien und Makros werden live aus Geschlecht, Alter, Größe, Gewicht, Aktivität und Ziel berechnet (Mifflin-St Jeor, siehe `suggestGoals`) und beim Speichern serverseitig neu gerechnet – Eingaben im Browser werden nicht übernommen.
+- Neues Gewicht unter „Körper“: Im Modus Automatisch fragt die App, ob die neu berechneten Ziele ab heute gelten sollen („Übernehmen“ / „Nicht jetzt“). Nachgefragt wird nur bei merklicher Änderung (≥ 50 kcal oder ≥ 5 g Protein), damit normale Tagesschwankungen nicht nerven.
+- Selbst festlegen: eigene Werte, der berechnete Vorschlag bleibt als Hilfe sichtbar; keine Nachfrage bei neuem Gewicht.

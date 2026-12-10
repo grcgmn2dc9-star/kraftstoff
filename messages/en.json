@@ -188,8 +188,21 @@
       "carbs_g": "Please check your carbohydrate goal.",
       "fat_g": "Please check your fat goal.",
       "save": "Saving failed. Please try again.",
-      "invalid": "Please check your input."
-    }
+      "invalid": "Please check your input.",
+      "incomplete": "Please fill in all body data for the automatic calculation."
+    },
+    "modes": {
+      "auto": "Automatic",
+      "manual": "Set myself"
+    },
+    "kcalPerDay": "Your daily needs",
+    "short": {
+      "protein_g": "Protein",
+      "carbs_g": "Carbs",
+      "fat_g": "Fat"
+    },
+    "autoHint": "Calculated from your body data, activity and goal. When you log a new weight later, we'll ask whether to update your goals.",
+    "autoIncomplete": "Fill in all body data above and we'll calculate calories and macros automatically."
   },
   "nutrition": {
     "title": "Nutrition",
@@ -615,6 +628,18 @@
       "range": "A value is outside the realistic range.",
       "empty": "Please enter at least one value.",
       "save": "Saving failed."
+    },
+    "goalsPrompt": {
+      "title": "Your daily needs have changed",
+      "text": "Your new weight results in new daily goals. Apply them? They'll take effect today.",
+      "kcal": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbohydrates",
+      "fat": "Fat",
+      "apply": "Apply",
+      "dismiss": "Not now",
+      "applied": "New daily goals apply from today.",
+      "error": "Applying failed. Please try again."
     }
   },
   "stats": {
