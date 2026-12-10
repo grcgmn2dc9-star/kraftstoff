@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { toInput } from "@/lib/num";
 import { X } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ export function WeightForm({ today, unit, last }: { today: string; unit: string;
 
 export function MeasurementForm({ today, latest }: { today: string; latest: Record<string, number | null> | null }) {
   const t = useTranslations("body");
+  const L = useLocale();
   const [state, action, pending] = useActionState<FormState, FormData>(saveMeasurement, {});
   return (
     <form action={action} className="flex flex-col gap-3">
@@ -46,7 +48,7 @@ export function MeasurementForm({ today, latest }: { today: string; latest: Reco
         {MEASURE_KEYS.map((k) => (
           <Field key={k} label={t(`measures.${k}`)} htmlFor={`m-${k}`}>
             <Input id={`m-${k}`} name={k} inputMode="decimal" className="text-center"
-              placeholder={latest?.[k] != null ? String(latest[k]).replace(".", ",") : "–"} />
+              placeholder={latest?.[k] != null ? toInput(latest[k], L, 1) : "–"} />
           </Field>
         ))}
       </div>

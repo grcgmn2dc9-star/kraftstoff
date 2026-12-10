@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { fmtNum, toInput } from "@/lib/num";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
@@ -12,10 +13,11 @@ import type { DiaryEntry } from "@/lib/nutrition/data";
 export function EntryRow({ entry }: { entry: DiaryEntry }) {
   const t = useTranslations("nutrition");
   const tm = useTranslations("meals");
+  const L = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const isRecipe = entry.servings != null;
   const base = isRecipe ? entry.servings! : entry.amount_g;
-  const [amount, setAmount] = useState(String(base).replace(".", ","));
+  const [amount, setAmount] = useState(toInput(base, L, 2));
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
 
@@ -38,7 +40,7 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
               entry.brand,
               isRecipe
                 ? t("servingsCount", { count: entry.servings! })
-                : `${entry.amount_g.toLocaleString("de-DE")} g`,
+                : `${fmtNum(entry.amount_g, L, 1)} g`,
             ].filter(Boolean).join(" · ")}
           </span>
         </span>

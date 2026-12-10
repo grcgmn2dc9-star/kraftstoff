@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
@@ -7,8 +6,9 @@ import { DeleteFoodButton } from "@/components/nutrition/delete-food-button";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getFood } from "@/lib/nutrition/data";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Lebensmittel bearbeiten" };
+export const generateMetadata = pageTitle("editFood");
 
 export default async function EditFoodPage({
   params,

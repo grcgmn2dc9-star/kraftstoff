@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
+import { getLocale } from "next-intl/server";
 import {
   isoWeekdayBerlin,
   setVolumeKg,
@@ -20,6 +21,8 @@ export type Exercise = {
   equipment: Equipment;
   muscle_primary: Muscle;
   muscles_secondary: Muscle[];
+  /** Englischer Name (nur Standardübungen); `name` ist bereits lokalisiert. */
+  name_en?: string | null;
 };
 
 export type Plan = {
@@ -98,7 +101,12 @@ export type LastSet = {
   distance_m: number | null;
 };
 
-const EXERCISE_COLS = "id, owner_id, name, type, equipment, muscle_primary, muscles_secondary";
+const EXERCISE_COLS = "id, owner_id, name, name_en, type, equipment, muscle_primary, muscles_secondary";
+
+/** Ersetzt `name` durch den englischen Namen, wenn die Oberfläche Englisch ist. */
+export function localizeExercise<T extends { name: string; name_en?: string | null }>(ex: T, locale: string): T {
+  return locale === "en" && ex.name_en ? { ...ex, name: ex.name_en } : ex;
+}
 const SET_COLS =
   "id, workout_exercise_id, position, set_type, reps, weight_kg, rir, duration_s, distance_m, completed";
 
@@ -114,18 +122,24 @@ function normalizeSet(s: WorkoutSet): WorkoutSet {
 
 export async function listExercises(opts: { q?: string; muscle?: Muscle } = {}): Promise<Exercise[]> {
   const supabase = await createClient();
+  const locale = await getLocale();
   let query = supabase.from("exercises").select(EXERCISE_COLS).order("name").limit(300);
-  const q = opts.q?.trim().replace(/[%_,()*\\]/g, " ").trim();
-  if (q) query = query.ilike("name", `%${q}%`);
+  const q = opts.q?.trim().replace(/[%_,()*\\.]/g, " ").trim();
+  if (q) query = query.or(`name.ilike.%${q}%,name_en.ilike.%${q}%`);
   if (opts.muscle) query = query.eq("muscle_primary", opts.muscle);
   const { data } = await query;
-  return (data ?? []) as Exercise[];
+  return ((data ?? []) as Exercise[])
+    .map((e) => localizeExercise(e, locale))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
 }
 
 export async function getExercise(id: string): Promise<Exercise | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("exercises").select(EXERCISE_COLS).eq("id", id).maybeSingle();
-  return (data as Exercise | null) ?? null;
+  const [{ data }, locale] = await Promise.all([
+    supabase.from("exercises").select(EXERCISE_COLS).eq("id", id).maybeSingle(),
+    getLocale(),
+  ]);
+  return data ? localizeExercise(data as Exercise, locale) : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -152,6 +166,7 @@ export async function getPlans(): Promise<Array<Plan & { day_count: number }>> {
 
 export async function getPlanFull(planId: string): Promise<(Plan & { days: PlanDay[] }) | null> {
   const supabase = await createClient();
+  const locale = await getLocale();
   const { data } = await supabase
     .from("plans")
     .select(
@@ -166,7 +181,9 @@ export async function getPlanFull(planId: string): Promise<(Plan & { days: PlanD
   const days = ((data.plan_days ?? []) as unknown as Array<PlanDay & { plan_exercises: PlanExercise[] }>)
     .map(({ plan_exercises, ...d }) => ({
       ...d,
-      exercises: [...(plan_exercises ?? [])].sort((a, b) => a.position - b.position),
+      exercises: [...(plan_exercises ?? [])]
+        .map((pe) => ({ ...pe, exercise: localizeExercise(pe.exercise, locale) }))
+        .sort((a, b) => a.position - b.position),
     }))
     .sort((a, b) => a.position - b.position);
   return {
@@ -239,6 +256,7 @@ export async function getRunningWorkout(): Promise<{ id: string; name: string; s
 
 export async function getWorkoutFull(workoutId: string): Promise<Workout | null> {
   const supabase = await createClient();
+  const locale = await getLocale();
   const { data } = await supabase
     .from("workouts")
     .select(
@@ -255,6 +273,7 @@ export async function getWorkoutFull(workoutId: string): Promise<Workout | null>
   >)
     .map(({ workout_sets, ...we }) => ({
       ...we,
+      exercise: localizeExercise(we.exercise, locale),
       sets: (workout_sets ?? []).map(normalizeSet).sort((a, b) => a.position - b.position),
     }))
     .sort((a, b) => a.position - b.position);

@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { toInput } from "@/lib/num";
 import { Plus, Search, Trash2, X } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -22,6 +23,7 @@ import {
 export function RecipeEditor({ recipe, query }: { recipe: Recipe; query: string }) {
   const t = useTranslations("recipes");
   const tn = useTranslations("nutrition");
+  const L = useLocale();
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
   const run = (fn: () => Promise<{ ok: boolean }>) => start(async () => setError(!(await fn()).ok));
@@ -43,7 +45,7 @@ export function RecipeEditor({ recipe, query }: { recipe: Recipe; query: string 
         <label className="flex items-center justify-between gap-3">
           <span className="font-medium">{t("servingsTotal")}</span>
           <div className="w-24 shrink-0">
-            <Input inputMode="decimal" defaultValue={String(recipe.servings).replace(".", ",")} className="text-center"
+            <Input inputMode="decimal" defaultValue={toInput(recipe.servings, L)} className="text-center"
               aria-label={t("servingsTotal")}
               onBlur={(e) => {
                 const v = parseDecimal(e.target.value);
@@ -74,7 +76,7 @@ export function RecipeEditor({ recipe, query }: { recipe: Recipe; query: string 
                     <span className="tabular block text-xs text-muted">{Math.round(i.macros.kcal)} kcal</span>
                   </span>
                   <div className="relative w-24 shrink-0">
-                    <Input inputMode="decimal" defaultValue={String(i.amount_g).replace(".", ",")}
+                    <Input inputMode="decimal" defaultValue={toInput(i.amount_g, L, 1)}
                       aria-label={`${i.food.name}: ${tn("amountG")}`} className="h-10 pr-7 text-right"
                       onBlur={(e) => {
                         const v = parseDecimal(e.target.value);
@@ -121,6 +123,7 @@ export function RecipeEditor({ recipe, query }: { recipe: Recipe; query: string 
 
 function IngredientSearch({ recipeId, onError }: { recipeId: string; onError: () => void }) {
   const t = useTranslations("recipes");
+  const L = useLocale();
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<FoodHit[] | null>(null);
   const [selected, setSelected] = useState<FoodHit | null>(null);
@@ -190,7 +193,7 @@ function IngredientSearch({ recipeId, onError }: { recipeId: string; onError: ()
             <ul className="-mx-1 flex max-h-72 flex-col overflow-y-auto">
               {hits.map((f) => (
                 <li key={f.id}>
-                  <button type="button" onClick={() => { setSelected(f); setAmount(String(f.serving_g ?? 100).replace(".", ",")); }}
+                  <button type="button" onClick={() => { setSelected(f); setAmount(toInput(f.serving_g ?? 100, L, 1)); }}
                     className="flex w-full items-center gap-3 rounded-lg px-1 py-2 text-left hover:bg-surface-2">
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">{f.name}</span>

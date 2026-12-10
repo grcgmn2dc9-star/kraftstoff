@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -11,8 +10,9 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { kgToUnit } from "@/lib/nutrition/calc";
 import { getExercise } from "@/lib/training/data";
 import { getExerciseProgress, type ProgressPoint } from "@/lib/stats";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Fortschritt" };
+export const generateMetadata = pageTitle("progress");
 
 const METRICS = ["e1rm", "weight", "reps", "volume"] as const;
 type Metric = (typeof METRICS)[number];

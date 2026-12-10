@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { WorkoutSession } from "@/components/training/workout-session";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getLastSets, getWorkoutFull } from "@/lib/training/data";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Training läuft" };
+export const generateMetadata = pageTitle("session");
 
 export default async function SessionPage({ params }: PageProps<"/training/session/[id]">) {
   const { id } = await params;

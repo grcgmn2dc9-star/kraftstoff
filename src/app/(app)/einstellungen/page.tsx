@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { ChevronRight, Dumbbell, LogOut, Target } from "lucide-react";
+import { ChevronRight, Download, Dumbbell, LogOut, Target } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/session";
 import { signOut } from "../../(auth)/actions";
 import {
+  DeleteAccountButton,
   DisplayNameForm,
   EffortScalePicker,
   LocalePicker,
@@ -15,8 +15,9 @@ import {
   ThemePicker,
   UnitPicker,
 } from "./settings-controls";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Einstellungen" };
+export const generateMetadata = pageTitle("settings");
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -109,6 +110,21 @@ export default async function SettingsPage() {
             {tAuth("logout")}
           </Button>
         </form>
+      </Section>
+
+      <Section title={t("data")}>
+        <div className="flex flex-col gap-2">
+          {/* Route-Handler liefert eine Datei – bewusst kein <Link> (kein Client-Routing) */}
+          <a href="/einstellungen/export" download className={buttonClasses("secondary", "w-full")}>
+            <Download size={18} aria-hidden />
+            {t("export")}
+          </a>
+          <p className="text-xs text-muted">{t("exportHint")}</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <DeleteAccountButton />
+          <p className="text-xs text-muted">{t("deleteHint")}</p>
+        </div>
       </Section>
     </div>
   );

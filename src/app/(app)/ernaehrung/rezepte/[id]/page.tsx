@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Pencil } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { RecipeLogForm } from "@/components/nutrition/recipe-log-form";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { getRecipe } from "@/lib/nutrition/recipes";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Rezept" };
+export const generateMetadata = pageTitle("recipe");
 
 export default async function RecipePage({ params, searchParams }: PageProps<"/ernaehrung/rezepte/[id]">) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const ctx = parseAddContext(await searchParams);
-  const [t, recipe] = await Promise.all([getTranslations("recipes"), getRecipe(id)]);
+  const [t, recipe, format] = await Promise.all([getTranslations("recipes"), getRecipe(id), getFormatter()]);
   if (!recipe) notFound();
 
   return (
@@ -46,7 +46,7 @@ export default async function RecipePage({ params, searchParams }: PageProps<"/e
                 <li key={i.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{i.food.name}</span>
-                    <span className="tabular block text-xs text-muted">{i.amount_g.toLocaleString("de-DE")} g</span>
+                    <span className="tabular block text-xs text-muted">{format.number(i.amount_g)} g</span>
                   </span>
                   <span className="tabular shrink-0 text-muted">{Math.round(i.macros.kcal)} kcal</span>
                 </li>

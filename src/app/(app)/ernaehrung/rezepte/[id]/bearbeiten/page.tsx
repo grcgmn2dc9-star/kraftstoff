@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { RecipeEditor } from "@/components/nutrition/recipe-editor";
 import { getRecipe } from "@/lib/nutrition/recipes";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Rezept bearbeiten" };
+export const generateMetadata = pageTitle("editRecipe");
 
 export default async function EditRecipePage({ params, searchParams }: PageProps<"/ernaehrung/rezepte/[id]/bearbeiten">) {
   const { id } = await params;

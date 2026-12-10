@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Pencil } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
@@ -12,13 +11,15 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getFood, isFavorite } from "@/lib/nutrition/data";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { parseDecimal } from "@/lib/nutrition/calc";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Lebensmittel" };
+export const generateMetadata = pageTitle("food");
 
 export default async function FoodPage({ params, searchParams }: PageProps<"/ernaehrung/lebensmittel/[id]">) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const ctx = parseAddContext(sp);
+  const format = await getFormatter();
   const [food, fav, user, t] = await Promise.all([
     getFood(id),
     isFavorite(id),
@@ -77,7 +78,7 @@ export default async function FoodPage({ params, searchParams }: PageProps<"/ern
             {rows.map(([label, v, unit]) => (
               <div key={label} className="flex justify-between py-2.5 text-sm">
                 <dt className={label === t("sugar") ? "pl-4 text-muted" : ""}>{label}</dt>
-                <dd className="tabular font-medium">{v == null ? "–" : `${v.toLocaleString("de-DE")} ${unit}`}</dd>
+                <dd className="tabular font-medium">{v == null ? "–" : `${format.number(v, { maximumFractionDigits: 2 })} ${unit}`}</dd>
               </div>
             ))}
           </dl>

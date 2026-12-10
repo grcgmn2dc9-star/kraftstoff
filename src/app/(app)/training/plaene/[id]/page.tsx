@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { PlanEditor } from "@/components/training/plan-editor";
 import { getPlanFull } from "@/lib/training/data";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Plan" };
+export const generateMetadata = pageTitle("plan");
 
 export default async function PlanPage({ params }: PageProps<"/training/plaene/[id]">) {
   const { id } = await params;

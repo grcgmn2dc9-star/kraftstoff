@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { ForgotPasswordForm } from "../auth-forms";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Passwort vergessen" };
+export const generateMetadata = pageTitle("forgotPassword");
 
 export default function ForgotPasswordPage() {
   return <ForgotPasswordForm />;

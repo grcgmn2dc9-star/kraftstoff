@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { toInput } from "@/lib/num";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
@@ -15,6 +16,7 @@ export function RecipeLogForm({ recipeId, perServing, ctx }: { recipeId: string;
   const t = useTranslations("recipes");
   const tn = useTranslations("nutrition");
   const tm = useTranslations("meals");
+  const L = useLocale();
   const [state, action, pending] = useActionState(logRecipe, {});
   const [servings, setServings] = useState("1");
   const n = parseDecimal(servings);
@@ -38,9 +40,9 @@ export function RecipeLogForm({ recipeId, perServing, ctx }: { recipeId: string;
       </div>
       <div className="flex gap-2">
         {QUICK.map((q) => (
-          <button key={q} type="button" onClick={() => setServings(String(q).replace(".", ","))}
+          <button key={q} type="button" onClick={() => setServings(toInput(q, L))}
             className="h-9 flex-1 rounded-lg bg-surface-2 text-sm font-medium">
-            {String(q).replace(".", ",")}
+            {toInput(q, L)}
           </button>
         ))}
       </div>

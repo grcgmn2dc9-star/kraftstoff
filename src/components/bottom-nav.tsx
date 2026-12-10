@@ -20,7 +20,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Hauptnavigation"
+      aria-label={t("main")}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/90 backdrop-blur-lg
                  pb-[env(safe-area-inset-bottom)]"
     >

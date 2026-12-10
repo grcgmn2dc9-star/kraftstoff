@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -63,4 +64,28 @@ export async function updateDisplayName(
   if (error) return { error: true };
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/**
+ * Konto endgültig löschen. Verlangt das Passwort: Die erneute Anmeldung erzeugt ein
+ * frisches Token, das `delete_my_account()` in der Datenbank prüft (≤ 5 Minuten alt).
+ */
+export async function deleteAccount(
+  _prev: { error?: "password" | "failed" },
+  formData: FormData,
+): Promise<{ error?: "password" | "failed" }> {
+  const password = z.string().min(1).max(72).safeParse(formData.get("password"));
+  if (!password.success) return { error: "password" };
+
+  const { email } = await getCurrentUser();
+  if (!email) return { error: "failed" };
+  const supabase = await createClient();
+  const { error: authError } = await supabase.auth.signInWithPassword({ email, password: password.data });
+  if (authError) return { error: authError.code === "invalid_credentials" ? "password" : "failed" };
+
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) return { error: "failed" };
+
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/login?geloescht=1");
 }

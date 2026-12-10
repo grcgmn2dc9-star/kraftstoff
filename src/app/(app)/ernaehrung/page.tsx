@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Plus, ScanBarcode } from "lucide-react";
@@ -9,8 +8,9 @@ import { MacroSummary } from "@/components/nutrition/macro-summary";
 import { EntryRow } from "@/components/nutrition/entry-row";
 import { MEALS, parseISODate, sumMacros, todayISO, type Meal } from "@/lib/nutrition/calc";
 import { getDiary, getGoalsFor } from "@/lib/nutrition/data";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Ernährung" };
+export const generateMetadata = pageTitle("nutrition");
 
 /** Mahlzeit je nach Uhrzeit vorschlagen (für den Scan-Button oben). */
 function mealForNow(): Meal {

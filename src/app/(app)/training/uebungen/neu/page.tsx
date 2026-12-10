@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { ExerciseForm } from "@/components/training/exercise-form";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Eigene Übung" };
+export const generateMetadata = pageTitle("newExercise");
 
 export default async function NewExercisePage({ searchParams }: PageProps<"/training/uebungen/neu">) {
   const { zurueck } = await searchParams;

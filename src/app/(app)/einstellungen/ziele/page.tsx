@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { PageHeader } from "@/components/page-header";
@@ -6,8 +5,9 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getBodyProfile, getGoalsFor, getLatestWeightKg } from "@/lib/nutrition/data";
 import { kgToUnit, round, todayISO } from "@/lib/nutrition/calc";
 import { GoalsForm } from "./goals-form";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Ziele" };
+export const generateMetadata = pageTitle("goals");
 
 export default async function GoalsPage() {
   const [{ profile }, body, weightKg, goals, t] = await Promise.all([

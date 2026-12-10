@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { RegisterForm } from "../auth-forms";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Registrieren" };
+export const generateMetadata = pageTitle("register");
 
 export default function RegisterPage() {
   return <RegisterForm />;

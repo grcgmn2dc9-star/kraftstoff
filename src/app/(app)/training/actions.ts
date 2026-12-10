@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import {
@@ -78,7 +79,7 @@ export async function duplicatePlan(planId: string) {
   const supabase = await createClient();
   const { data: copy } = await supabase
     .from("plans")
-    .insert({ user_id: userId, name: `${plan.name} (Kopie)`.slice(0, 60), schedule_mode: plan.schedule_mode })
+    .insert({ user_id: userId, name: `${plan.name} ${(await getTranslations("training"))("copySuffix")}`.slice(0, 60), schedule_mode: plan.schedule_mode })
     .select("id")
     .single();
   if (!copy) return;
@@ -412,7 +413,7 @@ export async function startWorkout(formData: FormData) {
   if (running) redirect(sessionUrl(running.id));
 
   let planId: string | null = null;
-  let name = "Freies Training";
+  let name = (await getTranslations("training"))("freeWorkoutName");
   let planExercises: Array<{
     exercise_id: string; superset_group: number | null; target_sets: number;
     reps_min: number | null; rest_seconds: number; position: number;

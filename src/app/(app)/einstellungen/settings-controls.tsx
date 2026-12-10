@@ -1,13 +1,13 @@
 "use client";
 
-import { useActionState, useOptimistic, useTransition } from "react";
+import { useActionState, useOptimistic, useRef, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Check, Monitor, Moon, Sun, Trash2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { COLOR_MODES, COOKIE, COOKIE_OPTIONS, LOCALES, THEMES, WEIGHT_UNITS } from "@/lib/preferences";
-import { updateDisplayName, updatePreference } from "./actions";
+import { deleteAccount, updateDisplayName, updatePreference } from "./actions";
 
 const COOKIE_FOR: Record<string, string> = {
   theme: COOKIE.theme,
@@ -144,5 +144,50 @@ export function DisplayNameForm({ current }: { current: string }) {
         {state.ok && !pending ? <Check size={18} aria-label={t("saved")} /> : t("save")}
       </Button>
     </form>
+  );
+}
+
+/** „Konto löschen“ mit Dialog und Passwortabfrage. */
+export function DeleteAccountButton() {
+  const t = useTranslations("settings");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [state, action, pending] = useActionState(deleteAccount, {});
+  return (
+    <>
+      <Button type="button" variant="danger" className="w-full" onClick={() => dialog.current?.showModal()}>
+        <Trash2 size={18} aria-hidden />
+        {t("deleteAccount")}
+      </Button>
+      <dialog
+        ref={dialog}
+        aria-labelledby="delete-account-title"
+        className="m-auto w-[min(92vw,24rem)] rounded-2xl border border-border bg-surface p-0 text-text shadow-xl backdrop:bg-black/40"
+        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
+      >
+        <form action={action} className="flex flex-col gap-4 p-5">
+          <p id="delete-account-title" className="text-lg font-semibold">{t("deleteTitle")}</p>
+          <p className="text-sm text-muted">{t("deleteText")}</p>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="delete-password" className="text-sm font-medium">{t("deletePassword")}</label>
+            <Input id="delete-password" name="password" type="password" autoComplete="current-password" required
+              aria-invalid={state.error === "password" || undefined}
+              aria-describedby={state.error ? "delete-error" : undefined} />
+          </div>
+          {state.error && (
+            <p id="delete-error" role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+              {t(state.error === "password" ? "deleteWrongPassword" : "deleteFailed")}
+            </p>
+          )}
+          <div className="flex gap-2">
+            <Button type="button" variant="secondary" className="flex-1" onClick={() => dialog.current?.close()}>
+              {t("cancel")}
+            </Button>
+            <Button type="submit" variant="danger" className="flex-1" disabled={pending}>
+              {t("deleteConfirm")}
+            </Button>
+          </div>
+        </form>
+      </dialog>
+    </>
   );
 }

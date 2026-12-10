@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { toInput } from "@/lib/num";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/input";
@@ -23,8 +24,8 @@ export type FoodFormValues = {
   serving_label?: string | null;
 };
 
-const s = (v: number | string | null | undefined) =>
-  v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : v;
+const s = (v: number | string | null | undefined, L: string) =>
+  v == null ? "" : typeof v === "number" ? toInput(v, L, 3) : v;
 
 export function FoodForm({
   foodId,
@@ -38,11 +39,12 @@ export function FoodForm({
   date: string;
 }) {
   const t = useTranslations("food");
+  const L = useLocale();
   const [state, action, pending] = useActionState<FoodFormState, FormData>(saveFood, {});
 
   const num = (name: keyof FoodFormValues, label: string, required = false) => (
     <Field label={label} htmlFor={name}>
-      <Input id={name} name={name} inputMode="decimal" defaultValue={s(values[name])} required={required}
+      <Input id={name} name={name} inputMode="decimal" defaultValue={s(values[name], L)} required={required}
         aria-invalid={state.field === name || undefined} />
     </Field>
   );
@@ -55,13 +57,13 @@ export function FoodForm({
 
       <Card className="flex flex-col gap-4">
         <Field label={t("name")} htmlFor="name">
-          <Input id="name" name="name" defaultValue={s(values.name)} required maxLength={200} />
+          <Input id="name" name="name" defaultValue={s(values.name, L)} required maxLength={200} />
         </Field>
         <Field label={t("brand")} htmlFor="brand">
-          <Input id="brand" name="brand" defaultValue={s(values.brand)} maxLength={120} />
+          <Input id="brand" name="brand" defaultValue={s(values.brand, L)} maxLength={120} />
         </Field>
         <Field label={t("barcode")} htmlFor="barcode">
-          <Input id="barcode" name="barcode" inputMode="numeric" defaultValue={s(values.barcode)}
+          <Input id="barcode" name="barcode" inputMode="numeric" defaultValue={s(values.barcode, L)}
             aria-invalid={state.field === "barcode" || undefined} />
         </Field>
       </Card>
@@ -84,7 +86,7 @@ export function FoodForm({
         <Card className="grid grid-cols-2 gap-4">
           {num("serving_g", t("servingG"))}
           <Field label={t("servingLabel")} htmlFor="serving_label">
-            <Input id="serving_label" name="serving_label" defaultValue={s(values.serving_label)}
+            <Input id="serving_label" name="serving_label" defaultValue={s(values.serving_label, L)}
               placeholder={t("servingLabelPlaceholder")} maxLength={60} />
           </Field>
         </Card>

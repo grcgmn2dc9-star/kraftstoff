@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ChevronRight, Plus, Search, User } from "lucide-react";
@@ -11,8 +10,9 @@ import { listExercises } from "@/lib/training/data";
 import { createClient } from "@/lib/supabase/server";
 import { addExerciseToDay, addExerciseToWorkout } from "../actions";
 import { parsePick } from "./pick";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Übungen" };
+export const generateMetadata = pageTitle("exercises");
 
 export default async function ExercisesPage({ searchParams }: PageProps<"/training/uebungen">) {
   const params = await searchParams;

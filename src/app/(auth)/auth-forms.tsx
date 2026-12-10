@@ -22,13 +22,14 @@ function ErrorMessage({ code }: { code?: string }) {
   return code ? <Alert>{t(code)}</Alert> : null;
 }
 
-export function LoginForm({ initialError }: { initialError?: string }) {
+export function LoginForm({ initialError, deleted }: { initialError?: string; deleted?: boolean }) {
   const t = useTranslations("auth");
   const [state, action, pending] = useActionState(signIn, initial);
   return (
     <Card className="flex flex-col gap-5">
       <h1 className="text-xl font-semibold">{t("loginTitle")}</h1>
       <form action={action} className="flex flex-col gap-4">
+        {deleted && !state.error && <Alert tone="success">{t("accountDeleted")}</Alert>}
         <ErrorMessage code={state.error ?? initialError} />
         <Field label={t("email")} htmlFor="email">
           <Input id="email" name="email" type="email" autoComplete="email" inputMode="email"

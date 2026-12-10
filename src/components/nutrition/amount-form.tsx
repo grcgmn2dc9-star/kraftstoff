@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { fmtNum, toInput } from "@/lib/num";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
@@ -22,9 +23,10 @@ type Props = {
 export function AmountForm({ foodId, per100, servingG, servingLabel, initialAmount, meal, date }: Props) {
   const t = useTranslations("nutrition");
   const tm = useTranslations("meals");
+  const L = useLocale();
   const [state, action, pending] = useActionState(addEntry, {});
   const [unit, setUnit] = useState<"g" | "serving">("g");
-  const [value, setValue] = useState(String(initialAmount).replace(".", ","));
+  const [value, setValue] = useState(toInput(initialAmount, L, 1));
 
   const n = parseDecimal(value);
   const grams = n && n > 0 ? (unit === "serving" && servingG ? n * servingG : n) : null;
@@ -82,12 +84,12 @@ export function AmountForm({ foodId, per100, servingG, servingLabel, initialAmou
 
       <div className="tabular grid grid-cols-4 gap-2 rounded-xl bg-surface-2 p-3 text-center text-xs text-muted">
         <span><b className="block text-lg text-text">{m ? Math.round(m.kcal) : "–"}</b>kcal</span>
-        <span><b className="block text-lg text-text">{m ? m.protein.toLocaleString("de-DE") : "–"}</b>{t("proteinShort")}</span>
-        <span><b className="block text-lg text-text">{m ? m.carbs.toLocaleString("de-DE") : "–"}</b>{t("carbsShort")}</span>
-        <span><b className="block text-lg text-text">{m ? m.fat.toLocaleString("de-DE") : "–"}</b>{t("fatShort")}</span>
+        <span><b className="block text-lg text-text">{m ? fmtNum(m.protein, L, 1) : "–"}</b>{t("proteinShort")}</span>
+        <span><b className="block text-lg text-text">{m ? fmtNum(m.carbs, L, 1) : "–"}</b>{t("carbsShort")}</span>
+        <span><b className="block text-lg text-text">{m ? fmtNum(m.fat, L, 1) : "–"}</b>{t("fatShort")}</span>
       </div>
       {unit === "serving" && grams && (
-        <p className="-mt-2 text-center text-xs text-muted">= {grams.toLocaleString("de-DE")} g</p>
+        <p className="-mt-2 text-center text-xs text-muted">= {fmtNum(grams, L, 1)} g</p>
       )}
 
       {state.error && <Alert>{t(`errors.${state.error}`)}</Alert>}

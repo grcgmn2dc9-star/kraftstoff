@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { toInput } from "@/lib/num";
 import { PartyPopper, Trash2, Trophy } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
@@ -13,10 +13,10 @@ import { kgToUnit } from "@/lib/nutrition/calc";
 import { formatDuration, rirToDisplay } from "@/lib/training/constants";
 import { estimate1rm, getPreviousBests, getWorkoutFull, summarize } from "@/lib/training/data";
 import { deleteWorkout } from "../../actions";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = pageTitle("training");
 
-const num = (n: number, d = 1) => String(Math.round(n * 10 ** d) / 10 ** d).replace(".", ",");
 
 export default async function WorkoutSummaryPage({ params, searchParams }: PageProps<"/training/verlauf/[id]">) {
   const { id } = await params;
@@ -34,6 +34,8 @@ export default async function WorkoutSummaryPage({ params, searchParams }: PageP
   if (!workout.finished_at) redirect(`/training/session/${id}`);
 
   const unit = profile?.weight_unit ?? "kg";
+  const locale = await getLocale();
+  const num = (n: number, d = 1) => toInput(n, locale, d);
   const scale = profile?.effort_scale ?? "rir";
   const stats = summarize(workout, bodyWeight);
   const duration = (new Date(workout.finished_at).getTime() - new Date(workout.started_at).getTime()) / 1000;

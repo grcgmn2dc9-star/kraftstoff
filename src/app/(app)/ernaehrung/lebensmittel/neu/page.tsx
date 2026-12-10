@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { Alert } from "@/components/ui/alert";
@@ -6,8 +5,9 @@ import { FoodForm, type FoodFormValues } from "@/components/nutrition/food-form"
 import { OffAttribution } from "@/components/nutrition/off-attribution";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { fetchOffProduct, isValidBarcode } from "@/lib/nutrition/off";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Neues Lebensmittel" };
+export const generateMetadata = pageTitle("newFood");
 
 export default async function NewFoodPage({ searchParams }: PageProps<"/ernaehrung/lebensmittel/neu">) {
   const sp = await searchParams;

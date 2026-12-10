@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { COOKIE, parseMode, parseTheme } from "@/lib/preferences";
 import "./globals.css";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("app");
+  return {
   title: { default: "Kraftstoff", template: "%s · Kraftstoff" },
-  description: "Kalorien, Makros und Training an einem Ort.",
+  description: t("description"),
   applicationName: "Kraftstoff",
   appleWebApp: { capable: true, title: "Kraftstoff", statusBarStyle: "default" },
   icons: {
     icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
     apple: "/icons/apple-touch-icon.png",
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

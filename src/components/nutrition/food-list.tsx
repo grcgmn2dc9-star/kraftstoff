@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Food } from "@/lib/nutrition/data";
+import { fmtNum } from "@/lib/num";
 
 export function FoodList({
   foods,
   hrefFor,
   empty,
+  locale,
 }: {
   foods: Array<Food & { last_amount_g?: number }>;
   hrefFor: (f: Food) => string;
   empty: string;
+  locale: string;
 }) {
   if (foods.length === 0) {
     return <p className="py-8 text-center text-sm text-muted">{empty}</p>;
@@ -22,7 +25,7 @@ export function FoodList({
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">{f.name}</span>
               <span className="block truncate text-xs text-muted">
-                {[f.brand, f.last_amount_g ? `${f.last_amount_g.toLocaleString("de-DE")} g` : null]
+                {[f.brand, f.last_amount_g ? `${fmtNum(f.last_amount_g, locale, 1)} g` : null]
                   .filter(Boolean)
                   .join(" · ")}
               </span>

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ChevronRight, Plus } from "lucide-react";
@@ -9,8 +8,9 @@ import { Field, Input } from "@/components/ui/input";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { getRecipes } from "@/lib/nutrition/recipes";
 import { createRecipe } from "./actions";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Rezepte" };
+export const generateMetadata = pageTitle("recipes");
 
 export default async function RecipesPage({ searchParams }: PageProps<"/ernaehrung/rezepte">) {
   const params = await searchParams;

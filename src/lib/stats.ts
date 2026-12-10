@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "next-intl/server";
 import type { Equipment, ExerciseType, Muscle } from "@/lib/training/constants";
 
 const n = (v: unknown) => (v == null ? null : Number(v));
@@ -21,9 +22,21 @@ export type PersonalRecord = {
 
 export async function getPersonalRecords(): Promise<PersonalRecord[]> {
   const supabase = await createClient();
-  const { data } = await supabase.rpc("personal_records");
-  return ((data ?? []) as PersonalRecord[]).map((r) => ({
+  const [{ data }, locale] = await Promise.all([supabase.rpc("personal_records"), getLocale()]);
+  const rows = (data ?? []) as PersonalRecord[];
+  // Standardübungen auf Englisch benennen (die SQL-Funktion liefert nur den deutschen Namen)
+  const en = new Map<string, string>();
+  if (locale === "en" && rows.length) {
+    const { data: names } = await supabase
+      .from("exercises")
+      .select("id, name_en")
+      .in("id", rows.map((r) => r.exercise_id))
+      .not("name_en", "is", null);
+    for (const x of names ?? []) en.set(x.id, x.name_en as string);
+  }
+  return rows.map((r) => ({
     ...r,
+    name: en.get(r.exercise_id) ?? r.name,
     max_weight: n(r.max_weight),
     best_e1rm: n(r.best_e1rm),
   }));

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { ExerciseForm } from "@/components/training/exercise-form";
 import { getExercise } from "@/lib/training/data";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Übung" };
+export const generateMetadata = pageTitle("exercise");
 
 export default async function ExercisePage({ params }: PageProps<"/training/uebungen/[id]">) {
   const { id } = await params;

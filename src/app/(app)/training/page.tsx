@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ChevronRight, Dumbbell, ListChecks, Play, Plus, Timer } from "lucide-react";
@@ -11,8 +10,9 @@ import { getHistory, getNextSuggestion, getPlans, getRunningWorkout } from "@/li
 import { getCurrentUser } from "@/lib/auth/session";
 import { kgToUnit } from "@/lib/nutrition/calc";
 import { startWorkout } from "./actions";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Training" };
+export const generateMetadata = pageTitle("training");
 
 export default async function TrainingPage() {
   const [{ profile }, t, format, running, suggestion, plans, bodyWeight] = await Promise.all([

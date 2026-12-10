@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { toInput } from "@/lib/num";
 import { Check, MessageSquare, Plus, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -36,23 +37,22 @@ type Unit = "kg" | "lbs";
 /* Formatierung                                                        */
 /* ------------------------------------------------------------------ */
 
-const fmt = (n: number | null | undefined, digits = 2) =>
-  n == null ? "" : String(Math.round(n * 10 ** digits) / 10 ** digits).replace(".", ",");
+const fmt = (n: number | null | undefined, digits: number, L: string) => toInput(n, L, digits);
 
-const weightText = (kg: number | null, unit: Unit) => (kg == null ? "" : fmt(kgToUnit(kg, unit), 2));
-const effortText = (rir: number | null, scale: EffortScale) => fmt(rirToDisplay(rir, scale), 1);
+const weightText = (kg: number | null, unit: Unit, L: string) => (kg == null ? "" : fmt(kgToUnit(kg, unit), 2, L));
+const effortText = (rir: number | null, scale: EffortScale, L: string) => fmt(rirToDisplay(rir, scale), 1, L);
 
-function lastText(s: LastSet | undefined, cardio: boolean, unit: Unit) {
+function lastText(s: LastSet | undefined, cardio: boolean, unit: Unit, L: string, repsLabel: string) {
   if (!s) return "–";
   if (cardio) {
     const parts = [];
-    if (s.duration_s) parts.push(`${fmt(s.duration_s / 60, 1)} min`);
-    if (s.distance_m) parts.push(`${fmt(s.distance_m / 1000, 2)} km`);
+    if (s.duration_s) parts.push(`${fmt(s.duration_s / 60, 1, L)} min`);
+    if (s.distance_m) parts.push(`${fmt(s.distance_m / 1000, 2, L)} km`);
     return parts.join(" · ") || "–";
   }
-  const w = s.weight_kg != null ? weightText(s.weight_kg, unit) : null;
+  const w = s.weight_kg != null ? weightText(s.weight_kg, unit, L) : null;
   if (w && s.reps != null) return `${w} × ${s.reps}`;
-  if (s.reps != null) return `${s.reps} Wdh.`;
+  if (s.reps != null) return `${s.reps} ${repsLabel}`;
   return w ? `${w} ${unit}` : "–";
 }
 
@@ -411,12 +411,13 @@ function SetRow({
 }) {
   const t = useTranslations("training.session");
   const tt = useTranslations("training");
+  const L = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [weight, setWeight] = useState(weightText(set.weight_kg, unit));
+  const [weight, setWeight] = useState(weightText(set.weight_kg, unit, L));
   const [reps, setReps] = useState(set.reps == null ? "" : String(set.reps));
-  const [effort, setEffort] = useState(effortText(set.rir, scale));
-  const [minutes, setMinutes] = useState(set.duration_s == null ? "" : fmt(set.duration_s / 60, 1));
-  const [km, setKm] = useState(set.distance_m == null ? "" : fmt(set.distance_m / 1000, 2));
+  const [effort, setEffort] = useState(effortText(set.rir, scale, L));
+  const [minutes, setMinutes] = useState(set.duration_s == null ? "" : fmt(set.duration_s / 60, 1, L));
+  const [km, setKm] = useState(set.distance_m == null ? "" : fmt(set.distance_m / 1000, 2, L));
 
   /** Aktuelle Eingaben → Datenbankwerte */
   const values = () => {
@@ -485,7 +486,7 @@ function SetRow({
         {label}
         {set.set_type === "failure" && <sup className="ml-px text-[0.6rem]">{tt("setTypesShort.failure")}</sup>}
       </button>
-      <span className="truncate text-left text-xs text-muted">{lastText(last, cardio, unit)}</span>
+      <span className="truncate text-left text-xs text-muted">{lastText(last, cardio, unit, L, t("reps"))}</span>
       {cardio ? (
         <>
           <input className={cn(cell, rowBg)} inputMode="decimal" value={minutes} aria-label={t("duration")}
@@ -496,7 +497,7 @@ function SetRow({
       ) : (
         <>
           <input className={cn(cell, rowBg)} inputMode="decimal" value={weight} aria-label={t("weight")}
-            placeholder={last?.weight_kg != null ? weightText(last.weight_kg, unit) : "0"}
+            placeholder={last?.weight_kg != null ? weightText(last.weight_kg, unit, L) : "0"}
             onChange={(e) => setWeight(e.target.value)} onBlur={saveField} enterKeyHint="next" />
           <input className={cn(cell, rowBg)} inputMode="numeric" value={reps} aria-label={t("reps")}
             placeholder={last?.reps != null ? String(last.reps) : "0"}

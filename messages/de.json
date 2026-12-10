@@ -1,14 +1,16 @@
 {
   "app": {
     "name": "Kraftstoff",
-    "tagline": "Ernährung & Training an einem Ort"
+    "tagline": "Ernährung & Training an einem Ort",
+    "description": "Kalorien, Makros und Training an einem Ort."
   },
   "nav": {
     "home": "Start",
     "nutrition": "Ernährung",
     "training": "Training",
     "stats": "Statistik",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "main": "Hauptnavigation"
   },
   "auth": {
     "email": "E-Mail",
@@ -45,7 +47,8 @@
       "invalid_input": "Bitte prüfe deine Eingaben.",
       "link": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
       "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
-    }
+    },
+    "accountDeleted": "Dein Konto und alle Daten wurden gelöscht."
   },
   "home": {
     "greeting": "Hallo {name}!",
@@ -106,7 +109,19 @@
     },
     "effortScaleHint": "RIR = Wiederholungen im Tank (0 = Versagen). RPE = Anstrengung von 1–10 (10 = Versagen).",
     "exercisesLink": "Übungen",
-    "exercisesLinkHint": "Übungsliste durchsuchen und eigene Übungen anlegen"
+    "exercisesLinkHint": "Übungsliste durchsuchen und eigene Übungen anlegen",
+    "data": "Deine Daten",
+    "export": "Daten exportieren (JSON)",
+    "exportHint": "Lädt alle deine Einträge als JSON-Datei herunter: Profil, Ziele, Tagebuch, eigene Lebensmittel, Rezepte, Pläne, Trainings, Gewicht und Maße.",
+    "deleteAccount": "Konto löschen",
+    "deleteHint": "Löscht dein Konto und alle Daten endgültig. Das kann nicht rückgängig gemacht werden.",
+    "deleteTitle": "Konto endgültig löschen?",
+    "deleteText": "Alle deine Daten werden sofort und unwiderruflich gelöscht. Lade sie vorher herunter, wenn du sie behalten willst. Zur Sicherheit: Gib dein Passwort ein.",
+    "deletePassword": "Passwort",
+    "deleteConfirm": "Löschen",
+    "deleteWrongPassword": "Das Passwort ist falsch.",
+    "deleteFailed": "Löschen fehlgeschlagen. Bitte versuch es erneut.",
+    "cancel": "Abbrechen"
   },
   "common": {
     "back": "Zurück"
@@ -495,7 +510,9 @@
       "deleteConfirm": "Dieses Training endgültig löschen?",
       "toTraining": "Zur Übersicht",
       "notes": "Notiz"
-    }
+    },
+    "freeWorkoutName": "Freies Training",
+    "copySuffix": "(Kopie)"
   },
   "recipes": {
     "title": "Rezepte & Vorlagen",
@@ -646,5 +663,32 @@
       "reps": "Wdh.",
       "volume": "Volumen"
     }
+  },
+  "titles": {
+    "forgotPassword": "Passwort vergessen",
+    "register": "Registrieren",
+    "login": "Anmelden",
+    "goals": "Ziele",
+    "settings": "Einstellungen",
+    "newPassword": "Neues Passwort",
+    "training": "Training",
+    "exercise": "Übung",
+    "exercises": "Übungen",
+    "newExercise": "Eigene Übung",
+    "plan": "Plan",
+    "newPlan": "Neuer Plan",
+    "session": "Training läuft",
+    "progress": "Fortschritt",
+    "stats": "Statistik",
+    "body": "Körper",
+    "nutrition": "Ernährung",
+    "recipe": "Rezept",
+    "editRecipe": "Rezept bearbeiten",
+    "recipes": "Rezepte",
+    "food": "Lebensmittel",
+    "editFood": "Lebensmittel bearbeiten",
+    "newFood": "Neues Lebensmittel",
+    "scan": "Barcode scannen",
+    "add": "Hinzufügen"
   }
 }

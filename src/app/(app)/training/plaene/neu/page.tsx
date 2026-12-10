@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
@@ -6,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { SCHEDULE_MODES } from "@/lib/training/constants";
 import { createPlan } from "../../actions";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Neuer Plan" };
+export const generateMetadata = pageTitle("newPlan");
 
 export default async function NewPlanPage() {
   const [t, tp] = await Promise.all([getTranslations("training"), getTranslations("training.plan")]);

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { LoginForm } from "../auth-forms";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Anmelden" };
+export const generateMetadata = pageTitle("login");
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const { fehler } = await searchParams;
-  return <LoginForm initialError={fehler === "link" ? "link" : undefined} />;
+  const { fehler, geloescht } = await searchParams;
+  return <LoginForm initialError={fehler === "link" ? "link" : undefined} deleted={geloescht === "1"} />;
 }

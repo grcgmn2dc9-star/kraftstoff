@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { toInput } from "@/lib/num";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { LineChart } from "@/components/charts/line-chart";
@@ -9,8 +9,9 @@ import { cn } from "@/lib/cn";
 import { getCurrentUser } from "@/lib/auth/session";
 import { kgToUnit, todayISO } from "@/lib/nutrition/calc";
 import { MEASURES, RANGES, getMeasurements, getWeights, sinceFor, type Measure, type RangeKey } from "@/lib/body";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Körper" };
+export const generateMetadata = pageTitle("body");
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -87,7 +88,7 @@ export default async function BodyPage({ searchParams }: PageProps<"/koerper">) 
           )}
         </Card>
         <Card>
-          <WeightForm today={today} unit={unit} last={current ? String(current.value).replace(".", ",") : ""} />
+          <WeightForm today={today} unit={unit} last={current ? toInput(current.value, await getLocale(), 1) : ""} />
         </Card>
         {series.length > 0 && (
           <details className="px-1">

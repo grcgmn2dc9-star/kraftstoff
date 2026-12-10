@@ -150,3 +150,11 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - **Statistik**: Arbeitssätze pro Woche (8 Wochen, Woche wählbar) und pro Muskelgruppe (Hauptmuskel 1, Nebenmuskeln ½). Persönliche Rekorde je Übung (geschätztes 1RM nach Epley aus 1–12 Wdh., höchstes Gewicht, bei Körpergewicht meiste Wdh.), „Neu“-Markierung für Rekorde der letzten 7 Tage. Fortschrittsgraph je Übung (1RM, Gewicht, Wdh., Volumen).
 - **Graphen**: eigene SVG-Komponente ohne Bibliothek – eine Datenreihe, Fadenkreuz + Tooltip (Touch, Maus, Pfeiltasten), Tabellenansicht, Farben aus dem aktiven Theme (hell/dunkel).
 - Auswertungen laufen als Postgres-Funktionen mit `security invoker` → RLS gilt, jede Person sieht nur ihre Daten.
+
+## Umsetzungsnotizen Etappe 4 (Englisch, Export, Konto löschen)
+
+- **Englisch:** alle Texte in `messages/en.json` (gleiche Schlüssel wie `de.json`, fehlende Schlüssel fallen auf Deutsch zurück). Zahlen, Daten und Seitentitel richten sich nach der Sprache (`85,5` ↔ `85.5`, `9. Dez.` ↔ `Dec 9`). Die 70 Standardübungen haben englische Namen (`exercises.name_en`); die Suche findet beide Sprachen. Eigene Übungen, Pläne und Lebensmittel bleiben, wie sie angelegt wurden.
+- **Datenexport** (`/einstellungen/export`): eine JSON-Datei mit allen eigenen Daten (Profil, Ziele, Tagebuch, eigene Lebensmittel, Favoriten, Rezepte, Übungen, Pläne, Trainings mit Sätzen, Gewicht, Maße). Einheiten: kg, cm, m, s.
+- **Konto löschen:** nur mit Passwort. Die Server-Action meldet sich damit neu an; die Datenbankfunktion `delete_my_account()` prüft, dass die Passwort-Anmeldung höchstens 5 Minuten alt ist, und löscht dann den Nutzer – alle Daten fallen per Kaskade mit. Danach Weiterleitung zur Anmeldung mit Bestätigung.
+- **Bewusste Advisor-Warnung:** `delete_my_account()` ist `security definer` und für angemeldete Nutzer aufrufbar (Supabase meldet das als WARN). Das ist gewollt: So braucht der Server auf Hostinger keinen Service-Role-Schlüssel, und die Funktion löscht ausschließlich das eigene Konto nach frischer Passwortprüfung.
+- Fremdschlüssel `workout_exercises → exercises` und `recipe_items → foods` stehen auf NO ACTION statt RESTRICT, damit die Kaskade beim Konto-Löschen durchläuft. Eine benutzte Übung oder ein Lebensmittel im Rezept lässt sich weiterhin nicht einzeln löschen.

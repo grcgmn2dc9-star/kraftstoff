@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ChevronLeft, ChevronRight, Scale, Trophy } from "lucide-react";
@@ -10,8 +9,9 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { kgToUnit, todayISO } from "@/lib/nutrition/calc";
 import { getWeights, sinceFor } from "@/lib/body";
 import { getMuscleSetsByWeek, getPersonalRecords, lastWeekStarts } from "@/lib/stats";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Statistik" };
+export const generateMetadata = pageTitle("stats");
 
 const WEEKS = 8;
 type DateOpts = { day?: "numeric"; month?: "short" | "long" | "numeric"; year?: "numeric" };

@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronRight, PlusCircle, ScanBarcode, Search } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
@@ -10,8 +9,9 @@ import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { getFavoriteFoods, getOwnFoods, getRecentFoods, searchFoods } from "@/lib/nutrition/data";
 import { getRecipes } from "@/lib/nutrition/recipes";
 import { cn } from "@/lib/cn";
+import { pageTitle } from "@/lib/page-title";
 
-export const metadata: Metadata = { title: "Hinzufügen" };
+export const generateMetadata = pageTitle("add");
 
 const TABS = ["zuletzt", "favoriten", "meine", "rezepte"] as const;
 
@@ -104,7 +104,7 @@ export default async function AddPage({ searchParams }: PageProps<"/ernaehrung/h
             </Link>
           </>
         ) : (
-          <FoodList foods={foods} hrefFor={detailHref} empty={q ? t("noResults") : t(`empty.${tab}`)} />
+          <FoodList foods={foods} hrefFor={detailHref} locale={await getLocale()} empty={q ? t("noResults") : t(`empty.${tab}`)} />
         )}
       </Card>
       {q && <p className="px-1 text-xs text-muted">{t("searchHint")}</p>}
