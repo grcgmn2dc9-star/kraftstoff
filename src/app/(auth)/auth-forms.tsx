@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Alert } from "@/components/ui/alert";
+import { SIGNUP_OPEN } from "@/lib/auth/config";
 import {
   requestPasswordReset,
   signIn,
@@ -43,10 +44,25 @@ export function LoginForm({ initialError, deleted }: { initialError?: string; de
         </Link>
         <Button type="submit" disabled={pending}>{t("loginSubmit")}</Button>
       </form>
-      <p className="text-center text-sm text-muted">
-        {t("noAccount")}{" "}
-        <Link href="/registrieren" className="font-medium text-primary">{t("toRegister")}</Link>
-      </p>
+      {SIGNUP_OPEN ? (
+        <p className="text-center text-sm text-muted">
+          {t("noAccount")}{" "}
+          <Link href="/registrieren" className="font-medium text-primary">{t("toRegister")}</Link>
+        </p>
+      ) : (
+        <p className="text-center text-sm text-muted">{t("inviteOnlyShort")}</p>
+      )}
+    </Card>
+  );
+}
+
+export function InviteOnly() {
+  const t = useTranslations("auth");
+  return (
+    <Card className="flex flex-col gap-4">
+      <h1 className="text-xl font-semibold">{t("inviteOnlyTitle")}</h1>
+      <p className="text-sm text-muted">{t("inviteOnlyText")}</p>
+      <Link href="/login" className="font-medium text-primary">{t("toLogin")}</Link>
     </Card>
   );
 }
@@ -116,14 +132,22 @@ export function ForgotPasswordForm() {
   );
 }
 
-export function NewPasswordForm() {
+export function NewPasswordForm({ welcome = false }: { welcome?: boolean }) {
   const t = useTranslations("auth");
   const [state, action, pending] = useActionState(updatePassword, initial);
   return (
     <Card className="flex flex-col gap-5">
-      <h1 className="text-xl font-semibold">{t("resetTitle")}</h1>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-semibold">{t(welcome ? "welcomeTitle" : "resetTitle")}</h1>
+        {welcome && <p className="text-sm text-muted">{t("welcomeText")}</p>}
+      </div>
       <form action={action} className="flex flex-col gap-4">
         <ErrorMessage code={state.error} />
+        {welcome && (
+          <Field label={t("displayName")} htmlFor="displayName">
+            <Input id="displayName" name="displayName" autoComplete="given-name" required maxLength={60} />
+          </Field>
+        )}
         <Field label={t("newPassword")} htmlFor="password" hint={t("passwordHint")}>
           <Input id="password" name="password" type="password" autoComplete="new-password"
             required minLength={8} maxLength={72} />

@@ -46,9 +46,15 @@
       "same_password": "The new password must be different from the old one.",
       "invalid_input": "Please check your input.",
       "link": "The link is invalid or has expired. Please request a new one.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "signup_disabled": "Sign-up is currently closed. Kraftstoff is invite-only."
     },
-    "accountDeleted": "Your account and all data have been deleted."
+    "accountDeleted": "Your account and all data have been deleted.",
+    "inviteOnlyShort": "Kraftstoff is currently invite-only.",
+    "inviteOnlyTitle": "Invite only",
+    "inviteOnlyText": "Kraftstoff is currently only open to a small group. If you were invited, you'll find the link in your email.",
+    "welcomeTitle": "Welcome to Kraftstoff!",
+    "welcomeText": "You've been invited. Choose your name and a password to get started."
   },
   "home": {
     "greeting": "Hi {name}!",

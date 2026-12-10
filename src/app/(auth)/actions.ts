@@ -6,6 +6,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { syncPreferenceCookies } from "@/lib/auth/profile-cookies";
 import { authErrorKey } from "@/lib/auth/errors";
+import { SIGNUP_OPEN } from "@/lib/auth/config";
 
 export type FormState = { error?: string; success?: boolean; email?: string };
 
@@ -32,6 +33,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
 }
 
 export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!SIGNUP_OPEN) return { error: "signup_disabled" };
   const parsed = z
     .object({ email, password, displayName: z.string().trim().min(1).max(60) })
     .safeParse(Object.fromEntries(formData));
@@ -73,12 +75,21 @@ export async function requestPasswordReset(
 }
 
 export async function updatePassword(_prev: FormState, formData: FormData): Promise<FormState> {
-  const parsed = z.object({ password }).safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { error: "weak_password" };
+  const parsed = z
+    .object({ password, displayName: z.string().trim().max(60).optional() })
+    .safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    const pwIssue = parsed.error.issues.some((i) => i.path[0] === "password");
+    return { error: pwIssue ? "weak_password" : "invalid_input" };
+  }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  const { data, error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return { error: authErrorKey(error) };
+  // Eingeladene Personen geben beim ersten Passwort auch ihren Namen an
+  if (parsed.data.displayName) {
+    await supabase.from("profiles").update({ display_name: parsed.data.displayName }).eq("id", data.user.id);
+  }
   redirect("/");
 }
 

@@ -8,6 +8,7 @@ const KNOWN = new Set([
   "same_password",
   "invalid_input",
   "link",
+  "signup_disabled",
 ]);
 
 /** Liefert einen Übersetzungsschlüssel unter auth.errors.* */

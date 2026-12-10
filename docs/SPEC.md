@@ -158,3 +158,9 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - **Konto löschen:** nur mit Passwort. Die Server-Action meldet sich damit neu an; die Datenbankfunktion `delete_my_account()` prüft, dass die Passwort-Anmeldung höchstens 5 Minuten alt ist, und löscht dann den Nutzer – alle Daten fallen per Kaskade mit. Danach Weiterleitung zur Anmeldung mit Bestätigung.
 - **Bewusste Advisor-Warnung:** `delete_my_account()` ist `security definer` und für angemeldete Nutzer aufrufbar (Supabase meldet das als WARN). Das ist gewollt: So braucht der Server auf Hostinger keinen Service-Role-Schlüssel, und die Funktion löscht ausschließlich das eigene Konto nach frischer Passwortprüfung.
 - Fremdschlüssel `workout_exercises → exercises` und `recipe_items → foods` stehen auf NO ACTION statt RESTRICT, damit die Kaskade beim Konto-Löschen durchläuft. Eine benutzte Übung oder ein Lebensmittel im Rezept lässt sich weiterhin nicht einzeln löschen.
+
+## Nur auf Einladung (vor dem Start)
+
+- Registrierung geschlossen (`SIGNUP_OPEN = false`); `/registrieren` zeigt „Nur auf Einladung“, die Login-Seite hat keinen Registrieren-Link mehr.
+- Einladung über das Supabase-Dashboard; der Link führt über `/auth/confirm` auf `/passwort-neu?willkommen=1`, wo Name und Passwort festgelegt werden.
+- Einrichtung und Mailvorlagen: `docs/EINLADUNGEN.md`.

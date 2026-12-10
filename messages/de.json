@@ -46,9 +46,15 @@
       "same_password": "Das neue Passwort muss sich vom alten unterscheiden.",
       "invalid_input": "Bitte prüfe deine Eingaben.",
       "link": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
-      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "signup_disabled": "Registrierung ist gerade geschlossen. Kraftstoff ist nur auf Einladung nutzbar."
     },
-    "accountDeleted": "Dein Konto und alle Daten wurden gelöscht."
+    "accountDeleted": "Dein Konto und alle Daten wurden gelöscht.",
+    "inviteOnlyShort": "Kraftstoff ist gerade nur auf Einladung nutzbar.",
+    "inviteOnlyTitle": "Nur auf Einladung",
+    "inviteOnlyText": "Kraftstoff ist gerade nur für einen kleinen Kreis geöffnet. Wenn du eingeladen wurdest, findest du den Link in deiner E-Mail.",
+    "welcomeTitle": "Willkommen bei Kraftstoff!",
+    "welcomeText": "Du wurdest eingeladen. Leg noch deinen Namen und ein Passwort fest, dann geht’s los."
   },
   "home": {
     "greeting": "Hallo {name}!",
