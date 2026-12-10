@@ -13,12 +13,14 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
   const t = useTranslations("nutrition");
   const tm = useTranslations("meals");
   const dialog = useRef<HTMLDialogElement>(null);
-  const [amount, setAmount] = useState(String(entry.amount_g).replace(".", ","));
+  const isRecipe = entry.servings != null;
+  const base = isRecipe ? entry.servings! : entry.amount_g;
+  const [amount, setAmount] = useState(String(base).replace(".", ","));
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
 
   const newAmount = parseDecimal(amount);
-  const factor = newAmount && newAmount > 0 ? newAmount / entry.amount_g : null;
+  const factor = newAmount && newAmount > 0 ? newAmount / base : null;
 
   const close = () => dialog.current?.close();
 
@@ -32,7 +34,12 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
         <span className="min-w-0">
           <span className="block truncate font-medium">{entry.name}</span>
           <span className="block truncate text-xs text-muted">
-            {[entry.brand, `${entry.amount_g.toLocaleString("de-DE")} g`].filter(Boolean).join(" · ")}
+            {[
+              entry.brand,
+              isRecipe
+                ? t("servingsCount", { count: entry.servings! })
+                : `${entry.amount_g.toLocaleString("de-DE")} g`,
+            ].filter(Boolean).join(" · ")}
           </span>
         </span>
         <span className="tabular shrink-0 text-sm font-semibold">{Math.round(entry.kcal)} kcal</span>
@@ -59,8 +66,8 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
             {entry.brand && <p className="text-sm text-muted">{entry.brand}</p>}
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field label={t("amountG")} htmlFor={`amount-${entry.id}`}>
-              <Input id={`amount-${entry.id}`} name="amount_g" inputMode="decimal" value={amount}
+            <Field label={isRecipe ? t("servings") : t("amountG")} htmlFor={`amount-${entry.id}`}>
+              <Input id={`amount-${entry.id}`} name={isRecipe ? "servings" : "amount_g"} inputMode="decimal" value={amount}
                 onChange={(e) => setAmount(e.target.value)} required />
             </Field>
             <Field label={t("meal")} htmlFor={`meal-${entry.id}`}>

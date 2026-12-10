@@ -1,0 +1,73 @@
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
+import type { Equipment, ExerciseType, Muscle } from "@/lib/training/constants";
+
+const n = (v: unknown) => (v == null ? null : Number(v));
+
+export type PersonalRecord = {
+  exercise_id: string;
+  name: string;
+  equipment: Equipment;
+  type: ExerciseType;
+  max_weight: number | null;
+  max_weight_day: string | null;
+  best_e1rm: number | null;
+  best_e1rm_day: string | null;
+  max_reps: number | null;
+  max_reps_day: string | null;
+  workouts: number;
+  last_day: string;
+};
+
+export async function getPersonalRecords(): Promise<PersonalRecord[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("personal_records");
+  return ((data ?? []) as PersonalRecord[]).map((r) => ({
+    ...r,
+    max_weight: n(r.max_weight),
+    best_e1rm: n(r.best_e1rm),
+  }));
+}
+
+export type ProgressPoint = {
+  workout_id: string;
+  day: string;
+  max_weight: number | null;
+  best_e1rm: number | null;
+  max_reps: number | null;
+  volume: number;
+  sets: number;
+};
+
+export async function getExerciseProgress(exerciseId: string): Promise<ProgressPoint[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("exercise_progress", { p_exercise_id: exerciseId });
+  return ((data ?? []) as ProgressPoint[]).map((r) => ({
+    ...r,
+    max_weight: n(r.max_weight),
+    best_e1rm: n(r.best_e1rm),
+    volume: Number(r.volume),
+  }));
+}
+
+export type WeekMuscle = { week_start: string; muscle: Muscle; sets: number };
+
+export async function getMuscleSetsByWeek(weeks = 8): Promise<WeekMuscle[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("muscle_sets_by_week", { p_weeks: weeks });
+  return ((data ?? []) as WeekMuscle[]).map((r) => ({ ...r, sets: Number(r.sets) }));
+}
+
+/** Montage der letzten `weeks` Wochen (Europe/Berlin), älteste zuerst. */
+export function lastWeekStarts(today: string, weeks = 8): string[] {
+  const d = new Date(`${today}T12:00:00Z`);
+  const dow = (d.getUTCDay() + 6) % 7; // 0 = Montag
+  d.setUTCDate(d.getUTCDate() - dow);
+  const out: string[] = [];
+  for (let i = weeks - 1; i >= 0; i--) {
+    const w = new Date(d);
+    w.setUTCDate(d.getUTCDate() - i * 7);
+    out.push(w.toISOString().slice(0, 10));
+  }
+  return out;
+}

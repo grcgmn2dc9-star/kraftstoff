@@ -55,19 +55,37 @@ export async function addEntry(
  *  Kopie skaliert – unabhängig davon, ob das Lebensmittel inzwischen geändert wurde. */
 export async function updateEntry(formData: FormData): Promise<{ ok: boolean }> {
   const parsed = z
-    .object({ entryId: uuid, amount_g: amount, meal: z.enum(MEALS) })
+    .object({
+      entryId: uuid,
+      amount_g: amount.optional(),
+      servings: z.preprocess((v) => (v == null || v === "" ? undefined : parseDecimal(v as string)),
+        z.number().gt(0).max(100).optional()),
+      meal: z.enum(MEALS),
+    })
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { ok: false };
 
   const entry = await getEntry(parsed.data.entryId);
   if (!entry) return { ok: false };
 
-  const f = parsed.data.amount_g / entry.amount_g;
+  // Rezept-Einträge werden in Portionen geändert, alles andere in Gramm
+  let f: number;
+  let servings = entry.servings;
+  if (entry.servings != null && parsed.data.servings != null) {
+    f = parsed.data.servings / entry.servings;
+    servings = parsed.data.servings;
+  } else if (parsed.data.amount_g != null) {
+    f = parsed.data.amount_g / entry.amount_g;
+    if (servings != null) servings = round(servings * f, 2);
+  } else {
+    return { ok: false };
+  }
   const supabase = await createClient();
   const { error } = await supabase
     .from("diary_entries")
     .update({
-      amount_g: round(parsed.data.amount_g, 1),
+      amount_g: round(Math.min(entry.amount_g * f, 10000), 1),
+      servings,
       meal: parsed.data.meal,
       kcal: round(entry.kcal * f, 2),
       protein: round(entry.protein * f, 2),
@@ -248,11 +266,13 @@ export async function saveFood(_prev: FoodFormState, formData: FormData): Promis
   redirect(`/ernaehrung/lebensmittel/${savedId}${qs.size ? `?${qs}` : ""}`);
 }
 
-export async function deleteFood(foodId: string, back: string) {
+export async function deleteFood(foodId: string, back: string): Promise<{ error?: string } | void> {
   if (!uuid.safeParse(foodId).success) return;
   const { id } = await getCurrentUser();
   const supabase = await createClient();
-  await supabase.from("foods").delete().eq("id", foodId).eq("owner_id", id);
+  const { error } = await supabase.from("foods").delete().eq("id", foodId).eq("owner_id", id);
+  // 23503: steckt noch in einem Rezept
+  if (error?.code === "23503") return { error: "inRecipe" };
   revalidatePath("/ernaehrung", "layout");
   redirect(back.startsWith("/") && !back.startsWith("//") ? back : "/ernaehrung");
 }

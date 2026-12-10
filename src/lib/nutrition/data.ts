@@ -34,6 +34,8 @@ export type DiaryEntry = {
   protein: number;
   carbs: number;
   fat: number;
+  recipe_id: string | null;
+  servings: number | null;
 };
 
 export type BodyProfile = {
@@ -46,7 +48,7 @@ export type BodyProfile = {
 
 const FOOD_COLUMNS =
   "id, owner_id, barcode, name, brand, source, kcal, protein, carbs, fat, sugar, fiber, salt, serving_g, serving_label, image_url";
-const ENTRY_COLUMNS = "id, date, meal, food_id, amount_g, name, brand, kcal, protein, carbs, fat";
+const ENTRY_COLUMNS = "id, date, meal, food_id, amount_g, name, brand, kcal, protein, carbs, fat, recipe_id, servings";
 
 /** Postgres-numeric kommt als String – in Zahlen umwandeln. */
 function toNumbers<T extends Record<string, unknown>>(row: T, keys: (keyof T)[]): T {
@@ -61,7 +63,7 @@ function toNumbers<T extends Record<string, unknown>>(row: T, keys: (keyof T)[])
 const FOOD_NUMS: (keyof Food)[] = [
   "kcal", "protein", "carbs", "fat", "sugar", "fiber", "salt", "serving_g",
 ];
-const ENTRY_NUMS: (keyof DiaryEntry)[] = ["amount_g", "kcal", "protein", "carbs", "fat"];
+const ENTRY_NUMS: (keyof DiaryEntry)[] = ["amount_g", "kcal", "protein", "carbs", "fat", "servings"];
 
 const asFood = (r: Food) => toNumbers(r, FOOD_NUMS);
 const asEntry = (r: DiaryEntry) => toNumbers(r, ENTRY_NUMS);

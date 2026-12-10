@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PlusCircle, ScanBarcode, Search } from "lucide-react";
+import { ChevronRight, PlusCircle, ScanBarcode, Search } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { FoodList } from "@/components/nutrition/food-list";
 import { contextQuery, parseAddContext } from "@/lib/nutrition/context";
 import { getFavoriteFoods, getOwnFoods, getRecentFoods, searchFoods } from "@/lib/nutrition/data";
+import { getRecipes } from "@/lib/nutrition/recipes";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Hinzufügen" };
 
-const TABS = ["zuletzt", "favoriten", "meine"] as const;
+const TABS = ["zuletzt", "favoriten", "meine", "rezepte"] as const;
 
 export default async function AddPage({ searchParams }: PageProps<"/ernaehrung/hinzufuegen">) {
   const params = await searchParams;
   const ctx = parseAddContext(params);
   const q = typeof params.q === "string" ? params.q.trim() : "";
   const tab = TABS.find((x) => x === params.tab) ?? "zuletzt";
-  const [t, tm] = await Promise.all([getTranslations("add"), getTranslations("meals")]);
+  const [t, tm, tr] = await Promise.all([getTranslations("add"), getTranslations("meals"), getTranslations("recipes")]);
+  const showRecipes = !q && tab === "rezepte";
+  const recipes = showRecipes ? await getRecipes() : [];
 
-  const foods = q
+  const foods = showRecipes
+    ? []
+    : q
     ? await searchFoods(q)
     : tab === "favoriten"
       ? await getFavoriteFoods()
@@ -60,7 +65,7 @@ export default async function AddPage({ searchParams }: PageProps<"/ernaehrung/h
         {q ? (
           <p className="pt-2 text-xs font-semibold uppercase tracking-wider text-muted">{t("results", { q })}</p>
         ) : (
-          <nav className="flex gap-1 border-b border-border pb-2 pt-1" aria-label={t("lists")}>
+          <nav className="-mx-1 flex gap-1 overflow-x-auto border-b border-border px-1 pb-2 pt-1" aria-label={t("lists")}>
             {TABS.map((x) => (
               <Link key={x} href={`/ernaehrung/hinzufuegen?${contextQuery(ctx, { tab: x })}`}
                 aria-current={tab === x ? "page" : undefined}
@@ -71,7 +76,36 @@ export default async function AddPage({ searchParams }: PageProps<"/ernaehrung/h
             ))}
           </nav>
         )}
-        <FoodList foods={foods} hrefFor={detailHref} empty={q ? t("noResults") : t(`empty.${tab}`)} />
+        {showRecipes ? (
+          <>
+            {recipes.length === 0 ? (
+              <p className="py-8 text-center text-sm text-muted">{t("empty.rezepte")}</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {recipes.map((r) => (
+                  <li key={r.id}>
+                    <Link href={`/ernaehrung/rezepte/${r.id}?${contextQuery(ctx)}`} className="flex items-center gap-3 py-3">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-medium">{r.name}</span>
+                        <span className="block truncate text-xs text-muted">{tr("ingredientCount", { count: r.items.length })}</span>
+                      </span>
+                      <span className="tabular shrink-0 text-right text-xs text-muted">
+                        <b className="block text-sm text-text">{Math.round(r.perServing.kcal)}</b>{tr("kcalPerServing")}
+                      </span>
+                      <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link href={`/ernaehrung/rezepte?${contextQuery(ctx)}`}
+              className="block border-t border-border py-3 text-center text-sm font-semibold text-primary">
+              {tr("manage")}
+            </Link>
+          </>
+        ) : (
+          <FoodList foods={foods} hrefFor={detailHref} empty={q ? t("noResults") : t(`empty.${tab}`)} />
+        )}
       </Card>
       {q && <p className="px-1 text-xs text-muted">{t("searchHint")}</p>}
     </div>

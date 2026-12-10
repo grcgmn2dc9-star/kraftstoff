@@ -1,6 +1,6 @@
 # Kraftstoff – Spezifikation V1
 
-> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0, 1 und 2 umgesetzt
+> Arbeitstitel: **Kraftstoff** · Stand: 10.12.2026 · Status: **Freigegeben** – Etappe 0 bis 3 umgesetzt
 
 ## 1. Rahmen
 
@@ -117,7 +117,7 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 | **0 – Fundament** ✅ | Projekt-Setup, Supabase-Anbindung, Migrationen, Auth, Layout, Tab-Navigation, Theme-System, i18n-Struktur, Deployment-Test bei Hostinger | Login funktioniert live auf Hostinger, Theme umschaltbar |
 | **1 – Ernährung** ✅ | Profil + Zielberechnung, Tagebuch, Suche, Barcode-Scan, eigene Lebensmittel, Favoriten (Körpergewicht-Tabelle vorgezogen, da für die Zielberechnung nötig) | Produkt scannen → steht mit Makros im Tagebuch |
 | **2 – Training** ✅ | Übungsdatenbank, Pläne, Trainingslog, letzte Werte, Pausen-Timer, Supersätze, Cardio | Komplettes Training aus Plan dokumentierbar |
-| **3 – Auswertung & Körper** | Rezepte/Vorlagen, Gewicht, Körpermaße, Fortschrittsgraph, PRs, Volumen | Graphen zeigen echte Daten |
+| **3 – Auswertung & Körper** ✅ | Rezepte/Vorlagen, Gewicht, Körpermaße, Fortschrittsgraph, PRs, Volumen | Graphen zeigen echte Daten |
 | **4 – Abrundung** | Englisch, Datenexport, Account löschen, PWA-Feinschliff | App vollständig zweisprachig, DSGVO-Funktionen da |
 
 ## 7. Hinweise & Risiken
@@ -142,3 +142,11 @@ Gemeinsame Daten (Standardübungen, gecachte Open-Food-Facts-Produkte) sind für
 - **Beenden:** nicht abgehakte Sätze und leere Übungen werden entfernt; Zusammenfassung mit Dauer, Sätzen, Volumen und neuen Bestwerten (höchstes Gewicht bzw. geschätztes 1RM nach Epley, nur ≤ 12 Wdh., erst ab dem zweiten Training einer Übung).
 - **Übungen:** 70 Standardübungen + eigene. Eigene Übungen, die schon trainiert wurden, sind gegen Löschen geschützt (Verlauf bleibt).
 - **Pläne:** mehrere, einer aktiv; duplizieren; Einheiten/Übungen sortieren; Ziele Sätze, Wdh.-Bereich, Pause.
+
+## Umsetzungsnotizen Etappe 3 (Auswertung & Körper)
+
+- **Rezepte/Vorlagen** (`/ernaehrung/rezepte`): Zutaten aus eigenen/gescannten Lebensmitteln, Gesamtportionen, Nährwerte pro Portion live. Eintragen in Portionen (Tab „Rezepte“ beim Hinzufügen); der Tagebucheintrag speichert eine Nährwert-Kopie und lässt sich später in Portionen ändern. Ein Lebensmittel, das in einem Rezept steckt, kann nicht gelöscht werden.
+- **Körper** (`/koerper`, erreichbar über Statistik): Gewicht mit Verlaufsgraph (30 T / 90 T / 1 J / Alle), Körpermaße (Bauch, Brust, Hüfte, Hals, Oberarm, Oberschenkel, Wade, Körperfett %) mit Graph je Maß. Gleiches Datum überschreibt.
+- **Statistik**: Arbeitssätze pro Woche (8 Wochen, Woche wählbar) und pro Muskelgruppe (Hauptmuskel 1, Nebenmuskeln ½). Persönliche Rekorde je Übung (geschätztes 1RM nach Epley aus 1–12 Wdh., höchstes Gewicht, bei Körpergewicht meiste Wdh.), „Neu“-Markierung für Rekorde der letzten 7 Tage. Fortschrittsgraph je Übung (1RM, Gewicht, Wdh., Volumen).
+- **Graphen**: eigene SVG-Komponente ohne Bibliothek – eine Datenreihe, Fadenkreuz + Tooltip (Touch, Maus, Pfeiltasten), Tabellenansicht, Farben aus dem aktiven Theme (hell/dunkel).
+- Auswertungen laufen als Postgres-Funktionen mit `security invoker` → RLS gilt, jede Person sieht nur ihre Daten.

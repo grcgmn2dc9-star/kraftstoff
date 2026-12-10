@@ -208,7 +208,9 @@
       "amount": "Bitte gib eine gültige Menge an.",
       "notFound": "Lebensmittel nicht gefunden.",
       "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
-    }
+    },
+    "servings": "Portionen",
+    "servingsCount": "{count, plural, one {# Portion} other {# Portionen}}"
   },
   "add": {
     "title": "{meal} hinzufügen",
@@ -220,13 +222,15 @@
     "tabs": {
       "zuletzt": "Zuletzt",
       "favoriten": "Favoriten",
-      "meine": "Meine"
+      "meine": "Meine",
+      "rezepte": "Rezepte"
     },
     "noResults": "Nichts gefunden. Scanne den Barcode oder lege das Lebensmittel neu an.",
     "empty": {
       "zuletzt": "Hier erscheinen Lebensmittel, die du schon einmal eingetragen hast.",
       "favoriten": "Markiere Lebensmittel mit dem Stern, um sie hier schnell zu finden.",
-      "meine": "Gescannte und selbst angelegte Lebensmittel erscheinen hier."
+      "meine": "Gescannte und selbst angelegte Lebensmittel erscheinen hier.",
+      "rezepte": "Noch keine Rezepte. Leg dein erstes an!"
     },
     "searchHint": "Die Suche durchsucht deine gescannten und selbst angelegten Lebensmittel."
   },
@@ -268,7 +272,8 @@
       "macrosOver100": "Protein, Kohlenhydrate und Fett ergeben zusammen mehr als 100 g pro 100 g.",
       "barcodeExists": "Du hast bereits ein Lebensmittel mit diesem Barcode.",
       "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
-    }
+    },
+    "inRecipe": "Dieses Lebensmittel steckt in einem Rezept. Entferne es dort zuerst."
   },
   "scan": {
     "title": "Scannen für {meal}",
@@ -490,6 +495,156 @@
       "deleteConfirm": "Dieses Training endgültig löschen?",
       "toTraining": "Zur Übersicht",
       "notes": "Notiz"
+    }
+  },
+  "recipes": {
+    "title": "Rezepte & Vorlagen",
+    "empty": "Noch keine Rezepte. Ein Rezept ist auch eine Vorlage – z. B. „Mein Frühstück“.",
+    "new": "Neues Rezept",
+    "name": "Name",
+    "namePlaceholder": "z. B. Overnight Oats",
+    "servings": "Portionen",
+    "create": "Anlegen",
+    "servingsTotal": "Ergibt Portionen",
+    "perServingHint": "Nährwerte pro Portion",
+    "ingredientCount": "{count, plural, =0 {Keine Zutaten} one {# Zutat} other {# Zutaten}}",
+    "servingsCount": "{count, plural, one {# Portion} other {# Portionen}}",
+    "kcalPerServing": "kcal/Portion",
+    "makes": "{count, plural, one {# Portion} other {# Portionen}} · {grams} g gesamt",
+    "edit": "Bearbeiten",
+    "ingredients": "Zutaten",
+    "noIngredients": "Noch keine Zutaten.",
+    "remove": "Entfernen",
+    "addIngredient": "Zutat hinzufügen",
+    "searchPlaceholder": "Lebensmittel suchen",
+    "recent": "Zuletzt verwendet",
+    "noHits": "Nichts gefunden.",
+    "noRecent": "Noch keine zuletzt verwendeten Lebensmittel – such nach einem Namen.",
+    "missingFood": "Nicht dabei?",
+    "createFood": "Lebensmittel anlegen",
+    "amount": "Menge",
+    "add": "Hinzufügen",
+    "cancel": "Abbrechen",
+    "notes": "Notiz / Zubereitung",
+    "done": "Fertig",
+    "delete": "Rezept löschen",
+    "deleteConfirm": "Rezept „{name}“ löschen? Bereits eingetragene Mahlzeiten bleiben erhalten.",
+    "log": "Zu {meal} hinzufügen",
+    "manage": "Rezepte verwalten",
+    "errors": {
+      "amount": "Bitte eine gültige Portionsanzahl eingeben.",
+      "empty": "Das Rezept hat noch keine Zutaten.",
+      "save": "Speichern fehlgeschlagen."
+    }
+  },
+  "body": {
+    "title": "Körper",
+    "weight": "Körpergewicht",
+    "current": "Aktuell",
+    "date": "Datum",
+    "weightIn": "Gewicht ({unit})",
+    "saveWeight": "Gewicht speichern",
+    "saved": "Gespeichert",
+    "range": "Zeitraum",
+    "ranges": {
+      "30": "30 T",
+      "90": "90 T",
+      "365": "1 J",
+      "alle": "Alle"
+    },
+    "rangeSince": {
+      "30": "in 30 Tagen",
+      "90": "in 90 Tagen",
+      "365": "in einem Jahr",
+      "alle": "seit Beginn"
+    },
+    "noWeights": "Noch keine Einträge in diesem Zeitraum.",
+    "showTable": "Als Tabelle anzeigen",
+    "manageEntries": "Einträge verwalten",
+    "deleteEntry": "Eintrag löschen",
+    "measurements": "Körpermaße",
+    "addMeasurements": "Maße eintragen",
+    "saveMeasurements": "Maße speichern",
+    "measureHint": "Nur ausfüllen, was du gemessen hast. Gleiches Datum überschreibt den Eintrag.",
+    "measures": {
+      "waist_cm": "Bauch",
+      "chest_cm": "Brust",
+      "hips_cm": "Hüfte",
+      "neck_cm": "Hals",
+      "arm_cm": "Oberarm",
+      "thigh_cm": "Oberschenkel",
+      "calf_cm": "Wade",
+      "body_fat_pct": "Körperfett (%)"
+    },
+    "measuresShort": {
+      "waist_cm": "Bauch",
+      "chest_cm": "Brust",
+      "hips_cm": "Hüfte",
+      "neck_cm": "Hals",
+      "arm_cm": "Arm",
+      "thigh_cm": "Bein",
+      "calf_cm": "Wade",
+      "body_fat_pct": "KF %"
+    },
+    "errors": {
+      "date": "Bitte ein gültiges Datum (nicht in der Zukunft) wählen.",
+      "weight": "Bitte ein realistisches Gewicht eingeben.",
+      "range": "Ein Wert liegt außerhalb des realistischen Bereichs.",
+      "empty": "Bitte mindestens einen Wert eintragen.",
+      "save": "Speichern fehlgeschlagen."
+    }
+  },
+  "stats": {
+    "title": "Statistik",
+    "body": "Körper",
+    "bodyLatest": "{weight} am {date} · Gewicht & Maße",
+    "bodyEmpty": "Gewicht & Maße erfassen",
+    "volumeTitle": "Wochenvolumen pro Muskelgruppe",
+    "setsPerWeek": "Arbeitssätze pro Woche",
+    "weekAria": "Woche ab {date}: {sets} Sätze",
+    "prevWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "thisWeek": "Diese Woche",
+    "weekOf": "Woche ab {date}",
+    "noVolume": "In dieser Woche keine Krafttrainings.",
+    "setsUnit": "Sätze",
+    "volumeHint": "Gezählt werden abgehakte Arbeitssätze ohne Aufwärmen. Hauptmuskel = 1 Satz, mittrainierte Muskeln = ½ Satz.",
+    "records": "Persönliche Rekorde",
+    "noRecords": "Noch keine abgeschlossenen Trainings.",
+    "newRecord": "Neu",
+    "maxReps": "{reps} Wdh.",
+    "e1rmValue": "1RM ≈ {value}",
+    "maxWeightShort": "max. {value}",
+    "trainedTimes": "{count, plural, one {# Training} other {# Trainings}}",
+    "noProgress": "Noch keine Daten für diese Übung.",
+    "metric": "Kennzahl",
+    "metrics": {
+      "e1rm": "1RM geschätzt",
+      "weight": "Max. Gewicht",
+      "reps": "Max. Wdh.",
+      "volume": "Volumen"
+    },
+    "chartTitle": {
+      "e1rm": "Geschätztes 1RM pro Training",
+      "weight": "Höchstes Gewicht pro Training",
+      "reps": "Meiste Wiederholungen pro Training",
+      "volume": "Volumen pro Training (Gewicht × Wdh.)"
+    },
+    "best": {
+      "e1rm": "Bestes 1RM (geschätzt)",
+      "weight": "Höchstes Gewicht",
+      "reps": "Meiste Wdh."
+    },
+    "repsUnit": "Wdh.",
+    "e1rmHint": "Geschätzt nach Epley aus Sätzen mit 1–12 Wiederholungen.",
+    "sessions": "Trainings",
+    "showTable": "Als Tabelle anzeigen",
+    "date": "Datum",
+    "metricTabs": {
+      "e1rm": "1RM",
+      "weight": "Gewicht",
+      "reps": "Wdh.",
+      "volume": "Volumen"
     }
   }
 }
