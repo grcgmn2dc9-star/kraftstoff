@@ -262,7 +262,7 @@
     "title": "{meal} hinzufügen",
     "scan": "Scannen",
     "create": "Neu anlegen",
-    "searchPlaceholder": "Lebensmittel suchen …",
+    "searchPlaceholder": "Suchen, z. B. Karotte, Reis, Hähnchen …",
     "results": "Ergebnisse für „{q}“",
     "lists": "Listen",
     "tabs": {
@@ -273,12 +273,12 @@
     },
     "noResults": "Nichts gefunden. Scanne den Barcode oder lege das Lebensmittel neu an.",
     "empty": {
-      "zuletzt": "Hier erscheinen Lebensmittel, die du schon einmal eingetragen hast.",
+      "zuletzt": "Hier erscheinen Lebensmittel, die du schon einmal eingetragen hast. Tipp: Oben nach Zutaten wie „Haferflocken“ oder „Hähnchenbrust“ suchen.",
       "favoriten": "Markiere Lebensmittel mit dem Stern, um sie hier schnell zu finden.",
       "meine": "Gescannte und selbst angelegte Lebensmittel erscheinen hier.",
       "rezepte": "Noch keine Rezepte. Leg dein erstes an!"
     },
-    "searchHint": "Die Suche durchsucht deine gescannten und selbst angelegten Lebensmittel.",
+    "searchHint": "Die Suche durchsucht über 300 Grundnahrungsmittel (z. B. „Karotte“, „Reis gekocht“) sowie deine gescannten und selbst angelegten Lebensmittel.",
     "quick": "Nur Kalorien eintragen"
   },
   "food": {
@@ -320,7 +320,9 @@
       "barcodeExists": "Du hast bereits ein Lebensmittel mit diesem Barcode.",
       "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
     },
-    "inRecipe": "Dieses Lebensmittel steckt in einem Rezept. Entferne es dort zuerst."
+    "inRecipe": "Dieses Lebensmittel steckt in einem Rezept. Entferne es dort zuerst.",
+    "basicFood": "Grundnahrungsmittel · Werte je 100 g",
+    "usdaAttribution": "Nährwerte: USDA FoodData Central (SR Legacy), gemeinfrei. Durchschnittswerte – einzelne Produkte können abweichen."
   },
   "scan": {
     "title": "Scannen für {meal}",

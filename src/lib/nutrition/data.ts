@@ -9,7 +9,7 @@ export type Food = {
   barcode: string | null;
   name: string;
   brand: string | null;
-  source: "off" | "custom";
+  source: "off" | "custom" | "usda";
   kcal: number;
   protein: number;
   carbs: number;
@@ -156,7 +156,8 @@ export async function findFoodByBarcode(barcode: string): Promise<Food | null> {
   return data ? asFood(data as Food) : null;
 }
 
-/** Sucht in eigenen (inkl. gescannten) Lebensmitteln nach Name oder Marke. */
+/** Sucht in eigenen (inkl. gescannten) Lebensmitteln und der Grundnahrungsmittel-Liste
+ *  nach Name (deutsch oder englisch) oder Marke. Eigene Treffer zuerst. */
 export async function searchFoods(query: string): Promise<Food[]> {
   const q = query.trim().slice(0, 60);
   if (!q) return [];
@@ -168,10 +169,14 @@ export async function searchFoods(query: string): Promise<Food[]> {
   const { data } = await supabase
     .from("foods")
     .select(FOOD_COLUMNS)
-    .or(`name.ilike.${pattern},brand.ilike.${pattern},barcode.eq.${/^\d+$/.test(safe) ? safe : "0"}`)
+    .or(`name.ilike.${pattern},name_en.ilike.${pattern},brand.ilike.${pattern},barcode.eq.${/^\d+$/.test(safe) ? safe : "0"}`)
     .order("name")
-    .limit(40);
-  return (data ?? []).map((r) => asFood(r as Food));
+    .limit(60);
+  const foods = (data ?? []).map((r) => asFood(r as Food));
+  // Eigene zuerst, dann Treffer, deren Name mit dem Suchwort beginnt
+  const first = safe.split(/\s+/)[0].toLowerCase();
+  const rank = (f: Food) => (f.owner_id ? 0 : 2) + (f.name.toLowerCase().startsWith(first) ? 0 : 1);
+  return foods.sort((a, b) => rank(a) - rank(b)).slice(0, 40);
 }
 
 export async function getOwnFoods(): Promise<Food[]> {

@@ -262,7 +262,7 @@
     "title": "Add to {meal}",
     "scan": "Scan",
     "create": "Create new",
-    "searchPlaceholder": "Search foods …",
+    "searchPlaceholder": "Search, e.g. carrot, rice, chicken …",
     "results": "Results for “{q}”",
     "lists": "Lists",
     "tabs": {
@@ -273,12 +273,12 @@
     },
     "noResults": "Nothing found. Scan the barcode or create the food.",
     "empty": {
-      "zuletzt": "Foods you have logged before appear here.",
+      "zuletzt": "Foods you have logged before show up here. Tip: search above for ingredients like “oats” or “chicken breast”.",
       "favoriten": "Mark foods with the star to find them here quickly.",
       "meine": "Scanned and self-created foods appear here.",
       "rezepte": "No recipes yet. Create your first one!"
     },
-    "searchHint": "Search covers your scanned and self-created foods.",
+    "searchHint": "Search covers 300+ basic foods (e.g. “carrot”, “rice cooked”) plus your scanned and self-created foods.",
     "quick": "Just log calories"
   },
   "food": {
@@ -320,7 +320,9 @@
       "barcodeExists": "You already have a food with this barcode.",
       "save": "Saving failed. Please try again."
     },
-    "inRecipe": "This food is used in a recipe. Remove it there first."
+    "inRecipe": "This food is used in a recipe. Remove it there first.",
+    "basicFood": "Basic food · values per 100 g",
+    "usdaAttribution": "Nutrition data: USDA FoodData Central (SR Legacy), public domain. Average values – individual products may differ."
   },
   "scan": {
     "title": "Scan for {meal}",

@@ -1,0 +1,333 @@
+# Gemüse
+Karotte, roh|Carrots, raw
+Karotte, gekocht|Carrots, cooked, boiled, drained, without salt
+Tomate, roh|Tomatoes, red, ripe, raw, year round average
+Gurke, roh|Cucumber, with peel, raw
+Paprika, rot|Peppers, sweet, red, raw
+Paprika, grün|Peppers, sweet, green, raw
+Paprika, gelb|Peppers, sweet, yellow, raw
+Zwiebel, roh|Onions, raw
+Frühlingszwiebel|Onions, spring or scallions (includes tops and bulb), raw
+Knoblauch|Garlic, raw
+Brokkoli, roh|Broccoli, raw
+Brokkoli, gekocht|Broccoli, cooked, boiled, drained, without salt
+Blumenkohl, roh|Cauliflower, raw
+Blumenkohl, gekocht|Cauliflower, cooked, boiled, drained, without salt
+Zucchini, roh|Squash, summer, zucchini, includes skin, raw
+Aubergine, roh|Eggplant, raw
+Spinat, roh|Spinach, raw
+Spinat, gekocht|Spinach, cooked, boiled, drained, without salt
+Blattspinat, TK|Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)
+Kopfsalat|Lettuce, green leaf, raw
+Eisbergsalat|Lettuce, iceberg (includes crisphead types), raw
+Romanasalat|Lettuce, cos or romaine, raw
+Rucola|Arugula, raw
+Weißkohl, roh|Cabbage, raw
+Rotkohl, roh|Cabbage, red, raw
+Rosenkohl, gekocht|Brussels sprouts, cooked, boiled, drained, without salt
+Grünkohl, roh|Kale, raw
+Champignons, roh|Mushrooms, white, raw
+Champignons, gebraten|Mushrooms, white, stir-fried
+Kartoffel, roh|Potatoes, flesh and skin, raw
+Kartoffel, gekocht (ohne Schale)|Potatoes, boiled, cooked without skin, flesh, without salt
+Kartoffel, gebacken mit Schale|Potatoes, baked, flesh and skin, without salt
+Süßkartoffel, roh|Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+Süßkartoffel, gebacken|Sweet potato, cooked, baked in skin, flesh, without salt
+Pommes frites (Backofen)|Potatoes, french fried, all types, salt not added in processing, frozen, oven-heated
+Mais, Dose (abgetropft)|Corn, sweet, yellow, canned, whole kernel, drained solids
+Maiskolben, gekocht|Corn, sweet, yellow, cooked, boiled, drained, without salt
+Erbsen, TK|Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)
+Erbsen, gekocht|Peas, green, frozen, cooked, boiled, drained, without salt
+Grüne Bohnen, roh|Beans, snap, green, raw
+Grüne Bohnen, gekocht|Beans, snap, green, cooked, boiled, drained, without salt
+Sellerie (Stangen)|Celery, raw
+Knollensellerie|Celeriac, raw
+Lauch / Porree|Leeks, (bulb and lower leaf-portion), raw
+Rote Bete, gekocht|Beets, cooked, boiled, drained
+Radieschen|Radishes, raw
+Spargel, grün, roh|Asparagus, raw
+Spargel, gekocht|Asparagus, cooked, boiled, drained
+Butternusskürbis|Squash, winter, butternut, raw
+Fenchel|Fennel, bulb, raw
+Pak Choi|Cabbage, chinese (pak-choi), raw
+Chinakohl|Cabbage, chinese (pe-tsai), raw
+Sauerkraut|Sauerkraut, canned, solids and liquids
+Avocado|Avocados, raw, all commercial varieties
+Oliven, grün|Olives, pickled, canned or bottled, green
+Oliven, schwarz|Olives, ripe, canned (small-extra large)
+Tomatenmark|Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+Passierte Tomaten|Tomato products, canned, puree, without salt added
+Gehackte Tomaten, Dose|Tomatoes, red, ripe, canned, packed in tomato juice
+Chili, rot|Peppers, hot chili, red, raw
+Ingwer|Ginger root, raw
+Petersilie|Parsley, fresh
+Basilikum, frisch|Basil, fresh
+Edamame|Edamame, frozen, prepared
+Gemüsemischung, TK|Vegetables, mixed, frozen, unprepared
+# Obst
+Apfel|Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+Banane|Bananas, raw
+Birne|Pears, raw
+Orange|Oranges, raw, all commercial varieties
+Mandarine|Tangerines, (mandarin oranges), raw
+Zitrone|Lemons, raw, without peel
+Limette|Limes, raw
+Grapefruit|Grapefruit, raw, pink and red, all areas
+Erdbeeren|Strawberries, raw
+Himbeeren|Raspberries, raw
+Heidelbeeren|Blueberries, raw
+Brombeeren|Blackberries, raw
+Weintrauben|Grapes, red or green (European type, such as Thompson seedless), raw
+Kiwi|Kiwifruit, green, raw
+Ananas|Pineapple, raw, all varieties
+Mango|Mangos, raw
+Wassermelone|Watermelon, raw
+Honigmelone|Melons, honeydew, raw
+Pfirsich|Peaches, yellow, raw
+Nektarine|Nectarines, raw
+Pflaume|Plums, raw
+Kirschen|Cherries, sweet, raw
+Aprikose|Apricots, raw
+Granatapfel|Pomegranates, raw
+Datteln, getrocknet|Dates, medjool
+Rosinen|Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)
+Feigen, getrocknet|Figs, dried, uncooked
+Aprikosen, getrocknet|Apricots, dried, sulfured, uncooked
+Apfelmus, ungesüßt|Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)
+Papaya|Papayas, raw
+Cranberries, getrocknet|Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)
+# Getreide, Brot, Nudeln
+Reis, weiß, roh|Rice, white, long-grain, regular, raw, enriched
+Reis, weiß, gekocht|Rice, white, long-grain, regular, enriched, cooked
+Vollkornreis, roh|Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+Vollkornreis, gekocht|Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)
+Milchreis (Rundkornreis), roh|Rice, white, short-grain, raw, unenriched
+Nudeln, roh|Pasta, dry, enriched
+Nudeln, gekocht|Pasta, cooked, enriched, without added salt
+Vollkornnudeln, roh|Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)
+Vollkornnudeln, gekocht|Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)
+Eiernudeln, roh|Noodles, egg, dry, enriched
+Reisnudeln, gekocht|Rice noodles, cooked
+Haferflocken|Cereals, oats, regular and quick, not fortified, dry
+Haferbrei (mit Wasser)|Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt
+Cornflakes|Cereals ready-to-eat, RALSTON Corn Flakes
+Weizenmehl (Type 405)|Wheat flour, white, all-purpose, enriched, bleached
+Vollkornmehl|Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)
+Couscous, roh|Couscous, dry
+Couscous, gekocht|Couscous, cooked
+Bulgur, roh|Bulgur, dry
+Bulgur, gekocht|Bulgur, cooked
+Quinoa, roh|Quinoa, uncooked
+Quinoa, gekocht|Quinoa, cooked
+Hirse, roh|Millet, raw
+Buchweizen, roh|Buckwheat
+Grieß (Hartweizen)|Semolina, enriched
+Weißbrot / Toastbrot|Bread, white, commercially prepared (includes soft bread crumbs)
+Vollkorntoast|Bread, whole-wheat, commercially prepared
+Roggenbrot|Bread, rye
+Mischbrot|Bread, multi-grain (includes whole-grain)
+Pumpernickel|Bread, pumpernickel
+Brötchen (Weizen)|Rolls, hard (includes kaiser)
+Vollkornbrötchen|Rolls, dinner, whole-wheat
+Baguette|Bread, french or vienna (includes sourdough)
+Laugenbrezel|Pretzels, soft
+Tortilla (Weizen)|Tortillas, ready-to-bake or -fry, flour, refrigerated
+Tortilla (Mais)|Tortillas, ready-to-bake or -fry, corn
+Fladenbrot / Pita|Bread, pita, white, enriched
+Knäckebrot|Crackers, rye, wafers, plain
+Reiswaffeln|Snacks, rice cakes, brown rice, plain, unsalted
+Zwieback / Melba-Toast|Crackers, melba toast, plain
+Croissant|Croissants, butter
+Bagel|Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+Paniermehl|Bread, crumbs, dry, grated, plain
+Popcorn (ohne Fett)|Snacks, popcorn, air-popped
+Speisestärke|Cornstarch
+# Hülsenfrüchte, Soja
+Linsen, rot, roh|Lentils, pink or red, raw
+Linsen, roh|Lentils, raw
+Linsen, gekocht|Lentils, mature seeds, cooked, boiled, without salt
+Kichererbsen, roh|Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+Kichererbsen, Dose (abgetropft)|Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids
+Kidneybohnen, Dose (abgetropft)|Beans, kidney, red, mature seeds, canned, drained solids
+Kidneybohnen, gekocht|Beans, kidney, all types, mature seeds, cooked, boiled, without salt
+Schwarze Bohnen, gekocht|Beans, black, mature seeds, cooked, boiled, without salt
+Weiße Bohnen, gekocht|Beans, white, mature seeds, cooked, boiled, without salt
+Weiße Bohnen in Tomatensauce|Beans, baked, canned, plain or vegetarian
+Tofu, natur|Tofu, raw, firm, prepared with calcium sulfate
+Seidentofu|Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)
+Tempeh|Tempeh
+Sojamilch, ungesüßt|Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D
+Hummus|Hummus, commercial
+Sojasauce|Soy sauce made from soy (tamari)
+# Fleisch
+Hähnchenbrust, roh|Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+Hähnchenbrust, gebraten|Chicken, broilers or fryers, breast, meat only, cooked, roasted
+Hähnchenschenkel, roh (ohne Haut)|Chicken, broilers or fryers, dark meat, thigh, meat only, raw
+Hähnchenschenkel, gebraten (ohne Haut)|Chicken, broilers or fryers, thigh, meat only, cooked, roasted
+Hähnchenflügel, gebraten|Chicken, broilers or fryers, wing, meat and skin, cooked, roasted
+Ganzes Hähnchen, gebraten (mit Haut)|Chicken, broilers or fryers, meat and skin, cooked, roasted
+Putenbrust, roh|Turkey, whole, breast, meat only, raw
+Putenbrust, gebraten|Turkey, whole, breast, meat only, cooked, roasted
+Putenhack, roh|Turkey, Ground, raw
+Rinderhack, roh (20 % Fett)|Beef, ground, 80% lean meat / 20% fat, raw
+Rinderhack, roh (10 % Fett)|Beef, ground, 90% lean meat / 10% fat, raw
+Rinderhack, roh (5 % Fett)|Beef, ground, 95% lean meat / 5% fat, raw
+Rinderhack, gebraten (20 % Fett)|Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned
+Rinderhack, gebraten (10 % Fett)|Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned
+Rindersteak (Hüfte), roh|Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, choice, raw
+Rindersteak (Hüfte), gebraten|Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, choice, cooked, broiled
+Rinderfilet, roh|Beef, tenderloin, steak, separable lean only, trimmed to 1/8" fat, choice, raw
+Rumpsteak, roh|Beef, short loin, top loin, steak, separable lean only, trimmed to 1/8" fat, choice, raw
+Schweinefilet, roh|Pork, fresh, loin, tenderloin, separable lean only, raw
+Schweinefilet, gebraten|Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted
+Schweinekotelett, roh|Pork, fresh, loin, center loin (chops), bone-in, separable lean only, raw
+Schweinehack, roh|Pork, fresh, ground, raw
+Schweinebauch, roh|Pork, fresh, belly, raw
+Speck / Bacon, gebraten|Pork, cured, bacon, pre-sliced, cooked, pan-fried
+Kochschinken|Ham, sliced, regular (approximately 11% fat)
+Lammfleisch, roh|Lamb, cubed for stew or kabob (leg and shoulder), separable lean only, trimmed to 1/4" fat, raw
+Kalbfleisch, roh|Veal, leg (top round), separable lean only, raw
+Rinderleber, roh|Beef, variety meats and by-products, liver, raw
+Salami|Salami, Italian, pork
+Wiener Würstchen|Frankfurter, beef, unheated
+Bratwurst, gebraten|Bratwurst, pork, cooked
+Chorizo|Sausage, pork, chorizo, link or ground, raw
+Hähnchenaufschnitt|Chicken breast, deli, rotisserie seasoned, sliced, prepackaged
+Putenaufschnitt|Turkey breast, sliced, prepackaged
+Leberwurst|Liverwurst spread
+Corned Beef|Beef, cured, corned beef, canned
+Rinderbrühe|Soup, beef broth or bouillon canned, ready-to-serve
+Hühnerbrühe|Soup, chicken broth, ready-to-serve
+Gemüsebrühe|Soup, vegetable broth, ready to serve
+# Fisch
+Lachs (Zucht), roh|Fish, salmon, Atlantic, farmed, raw
+Lachs (Zucht), gebraten|Fish, salmon, Atlantic, farmed, cooked, dry heat
+Räucherlachs|Fish, salmon, chinook, smoked
+Thunfisch, Dose in Wasser|Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+Thunfisch, Dose in Öl|Fish, tuna, light, canned in oil, drained solids
+Thunfisch, roh|Fish, tuna, fresh, yellowfin, raw
+Kabeljau, roh|Fish, cod, Atlantic, raw
+Kabeljau, gegart|Fish, cod, Atlantic, cooked, dry heat
+Seelachs (Alaska), roh|Fish, pollock, Alaska, raw (may contain additives to retain moisture)
+Forelle, roh|Fish, trout, rainbow, farmed, raw
+Makrele, roh|Fish, mackerel, Atlantic, raw
+Hering, roh|Fish, herring, Atlantic, raw
+Hering, eingelegt|Fish, herring, Atlantic, pickled
+Sardinen, Dose in Öl|Fish, sardine, Atlantic, canned in oil, drained solids with bone
+Tilapia, roh|Fish, tilapia, raw
+Garnelen, roh|Crustaceans, shrimp, raw
+Garnelen, gegart|Crustaceans, shrimp, cooked
+Miesmuscheln, gegart|Mollusks, mussel, blue, cooked, moist heat
+Tintenfisch, roh|Mollusks, squid, mixed species, raw
+Fischstäbchen, gebacken|Fish, fish sticks, frozen, prepared
+# Eier & Milch
+Ei (Hühnerei), roh|Egg, whole, raw, fresh
+Ei, gekocht|Egg, whole, cooked, hard-boiled
+Rührei|Egg, whole, cooked, scrambled
+Spiegelei|Egg, whole, cooked, fried
+Eiweiß, roh|Egg, white, raw, fresh
+Eigelb, roh|Egg, yolk, raw, fresh
+Vollmilch (3,3 %)|Milk, whole, 3.25% milkfat, with added vitamin D
+Milch, fettarm (2 %)|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D
+Magermilch (0,1 %)|Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)
+Buttermilch|Milk, buttermilk, fluid, cultured, lowfat
+Joghurt natur (Vollmilch)|Yogurt, plain, whole milk
+Joghurt natur (fettarm)|Yogurt, plain, low fat
+Magerjoghurt|Yogurt, plain, skim milk
+Griechischer Joghurt (natur)|Yogurt, Greek, plain, whole milk
+Griechischer Joghurt (0,2 %)|Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)
+Hüttenkäse|Cheese, cottage, lowfat, 2% milkfat
+Hüttenkäse (Rahmstufe)|Cheese, cottage, creamed, large or small curd
+Frischkäse|Cheese, cream
+Frischkäse (leicht)|Cheese, cream, low fat
+Ricotta|Cheese, ricotta, whole milk
+Mozzarella|Cheese, mozzarella, whole milk
+Mozzarella (light)|Cheese, mozzarella, part skim milk
+Gouda|Cheese, gouda
+Emmentaler|Cheese, swiss
+Cheddar|Cheese, cheddar (Includes foods for USDA's Food Distribution Program)
+Parmesan|Cheese, parmesan, hard
+Feta|Cheese, feta
+Camembert|Cheese, camembert
+Brie|Cheese, brie
+Edamer|Cheese, edam
+Gruyère|Cheese, gruyere
+Ziegenkäse|Cheese, goat, soft type
+Schmelzkäse (Scheiben)|Cheese, pasteurized process, American, fortified with vitamin D
+Butter|Butter, without salt
+Schlagsahne|Cream, fluid, heavy whipping
+Saure Sahne|Cream, sour, cultured
+Kondensmilch (ungezuckert)|Milk, canned, evaporated, with added vitamin D and without added vitamin A
+Molkenprotein (Pulver)|Beverages, Whey protein powder isolate
+Kokosmilch (Dose)|Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+Mandelmilch, ungesüßt|Beverages, almond milk, unsweetened, shelf stable
+# Nüsse, Samen
+Mandeln|Nuts, almonds
+Walnüsse|Nuts, walnuts, english
+Haselnüsse|Nuts, hazelnuts or filberts
+Cashewkerne|Nuts, cashew nuts, raw
+Erdnüsse, geröstet|Peanuts, all types, dry-roasted, without salt
+Erdnussbutter|Peanut butter, smooth style, without salt
+Mandelmus|Nuts, almond butter, plain, without salt added
+Pistazien|Nuts, pistachio nuts, raw
+Paranüsse|Nuts, brazilnuts, dried, unblanched
+Macadamia|Nuts, macadamia nuts, raw
+Pekannüsse|Nuts, pecans
+Kokosraspeln|Nuts, coconut meat, dried (desiccated), not sweetened
+Sonnenblumenkerne|Seeds, sunflower seed kernels, dried
+Kürbiskerne|Seeds, pumpkin and squash seed kernels, dried
+Chiasamen|Seeds, chia seeds, dried
+Leinsamen|Seeds, flaxseed
+Sesam|Seeds, sesame seeds, whole, dried
+Tahini|Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)
+Hanfsamen|Seeds, hemp seed, hulled
+# Fette, Öle, Saucen
+Olivenöl|Oil, olive, salad or cooking
+Rapsöl|Oil, canola
+Sonnenblumenöl|Oil, sunflower, linoleic, (approx. 65%)
+Kokosöl|Oil, coconut
+Leinöl|Oil, flaxseed, cold pressed
+Margarine|Margarine, regular, 80% fat, composite, stick, with salt
+Mayonnaise|Salad dressing, mayonnaise, regular
+Ketchup|Catsup
+Senf|Mustard, prepared, yellow
+Pesto (Basilikum)|Sauce, pesto, ready-to-serve, refrigerated
+Tomatensauce (Pasta)|Sauce, pasta, spaghetti/marinara, ready-to-serve
+BBQ-Sauce|Sauce, barbecue
+Essig (Balsamico)|Vinegar, balsamic
+Salatdressing (Vinaigrette)|Salad dressing, italian dressing, commercial, regular
+Salz|Salt, table
+# Süßes, Snacks
+Zucker|Sugars, granulated
+Honig|Honey
+Ahornsirup|Syrups, maple
+Marmelade|Jams and preserves
+Nuss-Nougat-Creme|Chocolate-flavored hazelnut spread
+Zartbitterschokolade (70–85 %)|Chocolate, dark, 70-85% cacao solids
+Vollmilchschokolade|Candies, milk chocolate
+Kakaopulver (ungesüßt)|Cocoa, dry powder, unsweetened
+Fruchtgummi|Candies, gumdrops, starch jelly pieces
+Kartoffelchips|Snacks, potato chips, plain, salted
+Salzstangen / Brezeln|Snacks, pretzels, hard, plain, salted
+Butterkekse|Cookies, butter, commercially prepared, enriched
+Vanilleeis|Ice creams, vanilla
+Müsliriegel|Snacks, granola bars, hard, plain
+Pfannkuchen (amerikanisch)|Pancakes, plain, prepared from recipe
+Waffeln|Waffles, plain, prepared from recipe
+# Getränke
+Orangensaft|Orange juice, raw (Includes foods for USDA's Food Distribution Program)
+Apfelsaft|Apple juice, canned or bottled, unsweetened, without added ascorbic acid
+Cola|Beverages, carbonated, cola, regular
+Bier|Alcoholic beverage, beer, regular, all
+Rotwein|Alcoholic beverage, wine, table, red
+Weißwein|Alcoholic beverage, wine, table, white
+Kaffee, schwarz|Beverages, coffee, brewed, prepared with tap water
+Schwarzer Tee, ungesüßt|Beverages, tea, black, brewed, prepared with tap water
+# Fertiges & Sonstiges
+Pizza mit Käse (TK, gebacken)|Pizza, cheese topping, regular crust, frozen, cooked
+Lasagne|Lasagna, cheese, frozen, prepared
+Burgerbrötchen|Rolls, hamburger or hotdog, plain
+Kartoffelpüree|Potatoes, mashed, home-prepared, whole milk and butter added
+Hefe (trocken)|Leavening agents, yeast, baker's, active dry
+Spalterbsen, gekocht|Peas, split, mature seeds, cooked, boiled, without salt
+Erdbeeren, TK|Strawberries, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)

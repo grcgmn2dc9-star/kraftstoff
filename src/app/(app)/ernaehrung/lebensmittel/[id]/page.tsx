@@ -53,7 +53,7 @@ export default async function FoodPage({ params, searchParams }: PageProps<"/ern
         <div className="min-w-0 flex-1">
           <h1 className="text-xl font-bold leading-tight tracking-tight">{food.name}</h1>
           <p className="text-sm text-muted">
-            {[food.brand, food.barcode].filter(Boolean).join(" · ")}
+            {food.source === "usda" ? t("basicFood") : [food.brand, food.barcode].filter(Boolean).join(" · ")}
           </p>
         </div>
         <FavoriteButton foodId={food.id} initial={fav} />
@@ -92,6 +92,7 @@ export default async function FoodPage({ params, searchParams }: PageProps<"/ern
         </Link>
       )}
       {food.source === "off" && <OffAttribution />}
+      {food.source === "usda" && <p className="px-1 text-xs text-muted">{t("usdaAttribution")}</p>}
     </div>
   );
 }
