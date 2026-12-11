@@ -9,6 +9,18 @@ const nextConfig: NextConfig = {
   // Wir aktivieren es bei Bedarf später gezielt.
   cacheComponents: false,
   poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        // Service Worker nie aus dem Cache – sonst kommen Änderungen nicht an
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+    ];
+  },
   experimental: {
     // Loader (Tailwind/PostCSS) in Worker-Threads statt Kindprozessen ausführen.
     // Die Kindprozesse sprechen über eine lokale TCP-Verbindung (127.0.0.1) mit

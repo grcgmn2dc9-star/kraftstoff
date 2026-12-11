@@ -17,6 +17,8 @@ import {
   WaterGoalPicker,
 } from "./settings-controls";
 import { pageTitle } from "@/lib/page-title";
+import { getReminderSettings } from "@/lib/reminders";
+import { ReminderSettings } from "./reminder-settings";
 
 export const generateMetadata = pageTitle("settings");
 
@@ -39,10 +41,11 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 export default async function SettingsPage() {
-  const [{ email, profile }, t, tAuth] = await Promise.all([
+  const [{ email, profile }, t, tAuth, reminders] = await Promise.all([
     getCurrentUser(),
     getTranslations("settings"),
     getTranslations("auth"),
+    getReminderSettings(),
   ]);
 
   return (
@@ -86,6 +89,10 @@ export default async function SettingsPage() {
           </span>
           <ChevronRight size={18} className="text-muted" aria-hidden />
         </Link>
+      </Section>
+
+      <Section title={t("reminders")}>
+        <ReminderSettings initial={reminders} />
       </Section>
 
       <Section title={t("appearance")}>

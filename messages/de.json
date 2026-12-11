@@ -135,7 +135,8 @@
     "deleteWrongPassword": "Das Passwort ist falsch.",
     "deleteFailed": "Löschen fehlgeschlagen. Bitte versuch es erneut.",
     "cancel": "Abbrechen",
-    "waterGoal": "Trinkziel pro Tag"
+    "waterGoal": "Trinkziel pro Tag",
+    "reminders": "Erinnerungen"
   },
   "common": {
     "back": "Zurück"
@@ -837,5 +838,34 @@
     "homeWeeks": "{count, plural, one {# Woche} other {# Wochen}} Training",
     "homeEmpty": "Starte heute eine Serie – trink dein Wasserziel oder trag dein Essen ein.",
     "homeKeep": "Heute noch dranbleiben!"
+  },
+  "reminders": {
+    "enable": "Erinnerungen auf diesem Gerät aktivieren",
+    "disable": "Ausschalten",
+    "enabled": "Erinnerungen sind aktiv. Wähle unten, woran du erinnert werden möchtest.",
+    "enableError": "Aktivieren hat nicht geklappt. Bitte versuche es erneut.",
+    "saveError": "Speichern fehlgeschlagen.",
+    "test": "Test senden",
+    "testSent": "Testbenachrichtigung verschickt – sie sollte gleich erscheinen.",
+    "testError": "Test konnte nicht verschickt werden.",
+    "timeFor": "Uhrzeit für {what}",
+    "timing": "Erinnerungen kommen frühestens zur gewählten Uhrzeit (auf ±15 Minuten genau) und nur, wenn es noch nötig ist – höchstens einmal pro Tag.",
+    "iosHint": "Auf dem iPhone funktionieren Erinnerungen nur, wenn Kraftstoff als App installiert ist: In Safari auf „Teilen“ tippen → „Zum Home-Bildschirm“. Dann die App vom Home-Bildschirm öffnen und hier aktivieren (iOS 16.4 oder neuer).",
+    "unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
+    "denied": "Benachrichtigungen sind für Kraftstoff blockiert. Erlaube sie in den Browser- bzw. Systemeinstellungen und lade die Seite neu.",
+    "kinds": {
+      "water": {
+        "title": "Wasser trinken",
+        "hint": "Wenn dein Trinkziel noch nicht erreicht ist"
+      },
+      "log": {
+        "title": "Essen eintragen",
+        "hint": "Wenn heute noch nichts eingetragen ist"
+      },
+      "training": {
+        "title": "Training",
+        "hint": "An Trainingstagen deines Plans, falls noch nicht trainiert"
+      }
+    }
   }
 }

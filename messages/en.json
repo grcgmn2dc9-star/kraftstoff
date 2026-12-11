@@ -135,7 +135,8 @@
     "deleteWrongPassword": "The password is incorrect.",
     "deleteFailed": "Deleting failed. Please try again.",
     "cancel": "Cancel",
-    "waterGoal": "Daily water goal"
+    "waterGoal": "Daily water goal",
+    "reminders": "Reminders"
   },
   "common": {
     "back": "Back"
@@ -837,5 +838,34 @@
     "homeWeeks": "{count, plural, one {# week} other {# weeks}} training",
     "homeEmpty": "Start a streak today – hit your water goal or log your food.",
     "homeKeep": "Keep it going today!"
+  },
+  "reminders": {
+    "enable": "Turn on reminders on this device",
+    "disable": "Turn off",
+    "enabled": "Reminders are on. Choose below what you want to be reminded of.",
+    "enableError": "Could not turn on reminders. Please try again.",
+    "saveError": "Saving failed.",
+    "test": "Send test",
+    "testSent": "Test notification sent – it should appear shortly.",
+    "testError": "Could not send the test.",
+    "timeFor": "Time for {what}",
+    "timing": "Reminders arrive at the chosen time (within about 15 minutes) and only if still needed – at most once a day.",
+    "iosHint": "On iPhone, reminders only work when Kraftstoff is installed as an app: in Safari tap “Share” → “Add to Home Screen”. Then open the app from the home screen and turn them on here (iOS 16.4 or later).",
+    "unsupported": "This browser does not support notifications.",
+    "denied": "Notifications are blocked for Kraftstoff. Allow them in your browser or system settings and reload the page.",
+    "kinds": {
+      "water": {
+        "title": "Drink water",
+        "hint": "If you haven’t reached your water goal"
+      },
+      "log": {
+        "title": "Log food",
+        "hint": "If nothing is logged yet today"
+      },
+      "training": {
+        "title": "Training",
+        "hint": "On your plan’s training days, if not done yet"
+      }
+    }
   }
 }
