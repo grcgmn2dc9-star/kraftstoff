@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale } from "next-intl/server";
 import type { Equipment, ExerciseType, Muscle } from "@/lib/training/constants";
+import { EMPTY_STATS, type AchievementStats } from "@/lib/achievements";
 
 const n = (v: unknown) => (v == null ? null : Number(v));
 
@@ -83,4 +84,40 @@ export function lastWeekStarts(today: string, weeks = 8): string[] {
     out.push(w.toISOString().slice(0, 10));
   }
   return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Ernährung pro Tag + Serien/Erfolge                                  */
+/* ------------------------------------------------------------------ */
+
+export type DayNutrition = {
+  date: string;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  entries: number;
+  goal_kcal: number | null;
+  goal_protein: number | null;
+};
+
+export async function getDailyNutrition(from: string, to: string): Promise<DayNutrition[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("daily_nutrition", { p_from: from, p_to: to });
+  return ((data ?? []) as DayNutrition[]).map((r) => ({
+    date: r.date,
+    kcal: Number(r.kcal),
+    protein: Number(r.protein),
+    carbs: Number(r.carbs),
+    fat: Number(r.fat),
+    entries: Number(r.entries),
+    goal_kcal: n(r.goal_kcal),
+    goal_protein: n(r.goal_protein),
+  }));
+}
+
+export async function getAchievementStats(today: string): Promise<AchievementStats> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("achievement_stats", { p_today: today });
+  return { ...EMPTY_STATS, ...((data ?? {}) as Partial<AchievementStats>) };
 }

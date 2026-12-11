@@ -721,6 +721,28 @@
       "weight": "Gewicht",
       "reps": "Wdh.",
       "volume": "Volumen"
+    },
+    "streaksTitle": "Serien & Erfolge",
+    "nutrition": {
+      "title": "Ernährung",
+      "chartTitle": "Kalorien pro Tag",
+      "range": "Zeitraum",
+      "days": "{count} Tage",
+      "empty": "In diesem Zeitraum noch nichts eingetragen.",
+      "avgKcal": "Ø kcal pro Tag",
+      "avgProtein": "Ø Protein pro Tag",
+      "inGoal": "Im Ziel (±10 %)",
+      "logged": "Tage eingetragen",
+      "ofDays": "{n} von {total}",
+      "hint": "Durchschnitte zählen nur Tage, an denen du etwas eingetragen hast. Gestrichelte Linie = dein Tagesziel.",
+      "noEntries": "Nichts eingetragen",
+      "proteinShort": "{g} g Protein",
+      "dayAria": "{date}: {kcal} kcal, Ziel {goal}",
+      "goalLabel": "Ziel {kcal}",
+      "showTable": "Als Tabelle anzeigen",
+      "date": "Tag",
+      "goal": "Ziel",
+      "protein": "Protein"
     }
   },
   "titles": {
@@ -778,5 +800,40 @@
       "invalid": "Bitte gib gültige Werte ein (kcal bis 10.000, Makros bis 1.000 g).",
       "save": "Speichern fehlgeschlagen. Bitte versuche es erneut."
     }
+  },
+  "achievements": {
+    "streaks": {
+      "water": "Wasserziel",
+      "log": "Eingetragen",
+      "weeks": "Training"
+    },
+    "units": {
+      "days": "{count, plural, one {Tag in Folge} other {Tage in Folge}}",
+      "weeks": "{count, plural, one {Woche in Folge} other {Wochen in Folge}}"
+    },
+    "best": "Rekord: {count}",
+    "kinds": {
+      "workouts": "{count, plural, one {Erstes Training} other {# Trainings}}",
+      "weeks": "{count} Wochen am Stück trainiert",
+      "log": "{count} Tage am Stück eingetragen",
+      "water": "{count} Tage Wasserziel in Folge",
+      "kcal": "{count} Tage im Kalorienziel"
+    },
+    "locked": {
+      "workouts": "Erstes Training",
+      "weeks": "Trainingswochen am Stück",
+      "log": "Ernährung am Stück eintragen",
+      "water": "Wasserziel in Folge",
+      "kcal": "Im Kalorienziel"
+    },
+    "next": "{value} / {target} – nächstes Ziel: {goal}",
+    "allDone": "Alle Stufen geschafft!",
+    "levelsAria": "{done} von {total} Stufen",
+    "homeTitle": "Deine Serien",
+    "homeWater": "{count, plural, one {# Tag} other {# Tage}} Wasserziel",
+    "homeLog": "{count, plural, one {# Tag} other {# Tage}} eingetragen",
+    "homeWeeks": "{count, plural, one {# Woche} other {# Wochen}} Training",
+    "homeEmpty": "Starte heute eine Serie – trink dein Wasserziel oder trag dein Essen ein.",
+    "homeKeep": "Heute noch dranbleiben!"
   }
 }

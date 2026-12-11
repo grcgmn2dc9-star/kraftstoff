@@ -721,6 +721,28 @@
       "weight": "Weight",
       "reps": "Reps",
       "volume": "Volume"
+    },
+    "streaksTitle": "Streaks & achievements",
+    "nutrition": {
+      "title": "Nutrition",
+      "chartTitle": "Calories per day",
+      "range": "Range",
+      "days": "{count} days",
+      "empty": "Nothing logged in this period yet.",
+      "avgKcal": "Avg. kcal per day",
+      "avgProtein": "Avg. protein per day",
+      "inGoal": "On target (±10%)",
+      "logged": "Days logged",
+      "ofDays": "{n} of {total}",
+      "hint": "Averages only count days with entries. Dashed line = your daily target.",
+      "noEntries": "Nothing logged",
+      "proteinShort": "{g} g protein",
+      "dayAria": "{date}: {kcal} kcal, target {goal}",
+      "goalLabel": "Target {kcal}",
+      "showTable": "Show as table",
+      "date": "Day",
+      "goal": "Target",
+      "protein": "Protein"
     }
   },
   "titles": {
@@ -778,5 +800,40 @@
       "invalid": "Please enter valid values (kcal up to 10,000, macros up to 1,000 g).",
       "save": "Saving failed. Please try again."
     }
+  },
+  "achievements": {
+    "streaks": {
+      "water": "Water goal",
+      "log": "Logged",
+      "weeks": "Training"
+    },
+    "units": {
+      "days": "{count, plural, one {day in a row} other {days in a row}}",
+      "weeks": "{count, plural, one {week in a row} other {weeks in a row}}"
+    },
+    "best": "Best: {count}",
+    "kinds": {
+      "workouts": "{count, plural, one {First workout} other {# workouts}}",
+      "weeks": "Trained {count} weeks in a row",
+      "log": "Logged {count} days in a row",
+      "water": "Water goal {count} days in a row",
+      "kcal": "{count} days on calorie target"
+    },
+    "locked": {
+      "workouts": "First workout",
+      "weeks": "Training weeks in a row",
+      "log": "Log food days in a row",
+      "water": "Water goal in a row",
+      "kcal": "On calorie target"
+    },
+    "next": "{value} / {target} – next: {goal}",
+    "allDone": "All levels done!",
+    "levelsAria": "{done} of {total} levels",
+    "homeTitle": "Your streaks",
+    "homeWater": "{count, plural, one {# day} other {# days}} water goal",
+    "homeLog": "{count, plural, one {# day} other {# days}} logged",
+    "homeWeeks": "{count, plural, one {# week} other {# weeks}} training",
+    "homeEmpty": "Start a streak today – hit your water goal or log your food.",
+    "homeKeep": "Keep it going today!"
   }
 }

@@ -8,7 +8,10 @@ import { cn } from "@/lib/cn";
 import { getCurrentUser } from "@/lib/auth/session";
 import { kgToUnit, todayISO } from "@/lib/nutrition/calc";
 import { getWeights, sinceFor } from "@/lib/body";
-import { getMuscleSetsByWeek, getPersonalRecords, lastWeekStarts } from "@/lib/stats";
+import { getAchievementStats, getDailyNutrition, getMuscleSetsByWeek, getPersonalRecords, lastWeekStarts } from "@/lib/stats";
+import { addDays } from "@/lib/nutrition/calc";
+import { NutritionChart } from "@/components/charts/nutrition-chart";
+import { AchievementList, StreakTiles } from "@/components/stats/achievements";
 import { pageTitle } from "@/lib/page-title";
 
 export const generateMetadata = pageTitle("stats");
@@ -20,8 +23,9 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
   const params = await searchParams;
   const today = todayISO();
   const weeks = lastWeekStarts(today, WEEKS);
+  const range = params.tage === "30" ? 30 : 7;
   const week = typeof params.woche === "string" && weeks.includes(params.woche) ? params.woche : weeks[weeks.length - 1];
-  const [{ profile }, t, tt, format, records, muscleWeeks, weights] = await Promise.all([
+  const [{ profile }, t, tt, format, records, muscleWeeks, weights, nutrition, achievementStats] = await Promise.all([
     getCurrentUser(),
     getTranslations("stats"),
     getTranslations("training"),
@@ -29,7 +33,20 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
     getPersonalRecords(),
     getMuscleSetsByWeek(WEEKS),
     getWeights(sinceFor("30", today)),
+    getDailyNutrition(addDays(today, -(range - 1)), today),
+    getAchievementStats(today),
   ]);
+
+  // Ernährung: Durchschnitte nur über Tage mit Einträgen
+  const logged = nutrition.filter((d) => d.entries > 0);
+  const avg = (f: (d: (typeof logged)[number]) => number) =>
+    logged.length ? logged.reduce((s, d) => s + f(d), 0) / logged.length : null;
+  const avgKcal = avg((d) => d.kcal);
+  const avgProtein = avg((d) => d.protein);
+  const withGoal = logged.filter((d) => d.goal_kcal);
+  const inGoal = withGoal.filter((d) => Math.abs(d.kcal - d.goal_kcal!) <= d.goal_kcal! * 0.1).length;
+  const proteinGoal = [...nutrition].reverse().find((d) => d.goal_protein)?.goal_protein ?? null;
+  const kcalGoal = [...nutrition].reverse().find((d) => d.goal_kcal)?.goal_kcal ?? null;
   const unit = profile?.weight_unit ?? "kg";
   const w = (kg: number) => `${format.number(kgToUnit(kg, unit), { maximumFractionDigits: 2 })} ${unit}`;
   const day = (d: string, opts: DateOpts = { day: "numeric", month: "short" }) =>
@@ -70,6 +87,58 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
         </Card>
       </Link>
 
+      <Section title={t("nutrition.title")}>
+        <Card className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm text-muted">{t("nutrition.chartTitle")}</p>
+            <div className="flex rounded-lg bg-surface-2 p-0.5 text-xs font-semibold" role="group" aria-label={t("nutrition.range")}>
+              {[7, 30].map((r) => (
+                <Link key={r} href={`/statistik?tage=${r}${params.woche ? `&woche=${week}` : ""}`} scroll={false}
+                  aria-current={range === r ? "true" : undefined}
+                  className={cn("rounded-md px-2.5 py-1", range === r ? "bg-surface shadow-sm" : "text-muted")}>
+                  {t("nutrition.days", { count: r })}
+                </Link>
+              ))}
+            </div>
+          </div>
+          {logged.length === 0 ? (
+            <p className="py-4 text-center text-sm text-muted">{t("nutrition.empty")}</p>
+          ) : (
+            <NutritionChart days={nutrition.map((d) => ({
+              date: d.date, kcal: d.kcal, protein: d.protein, entries: d.entries, goal: d.goal_kcal, goalProtein: d.goal_protein,
+            }))} />
+          )}
+          <dl className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl bg-surface-2 p-3">
+              <dt className="text-xs text-muted">{t("nutrition.avgKcal")}</dt>
+              <dd className="tabular text-lg font-bold">{avgKcal != null ? format.number(Math.round(avgKcal)) : "–"}
+                {kcalGoal != null && <span className="text-xs font-normal text-muted"> / {format.number(kcalGoal)}</span>}</dd>
+            </div>
+            <div className="rounded-xl bg-surface-2 p-3">
+              <dt className="text-xs text-muted">{t("nutrition.avgProtein")}</dt>
+              <dd className="tabular text-lg font-bold">{avgProtein != null ? `${format.number(Math.round(avgProtein))} g` : "–"}
+                {proteinGoal != null && <span className="text-xs font-normal text-muted"> / {format.number(proteinGoal)} g</span>}</dd>
+            </div>
+            <div className="rounded-xl bg-surface-2 p-3">
+              <dt className="text-xs text-muted">{t("nutrition.inGoal")}</dt>
+              <dd className="tabular text-lg font-bold">{withGoal.length ? t("nutrition.ofDays", { n: inGoal, total: withGoal.length }) : "–"}</dd>
+            </div>
+            <div className="rounded-xl bg-surface-2 p-3">
+              <dt className="text-xs text-muted">{t("nutrition.logged")}</dt>
+              <dd className="tabular text-lg font-bold">{t("nutrition.ofDays", { n: logged.length, total: range })}</dd>
+            </div>
+          </dl>
+          <p className="text-xs text-muted">{t("nutrition.hint")}</p>
+        </Card>
+      </Section>
+
+      <Section title={t("streaksTitle")}>
+        <div id="erfolge" className="flex scroll-mt-4 flex-col gap-3">
+          <StreakTiles stats={achievementStats} />
+          <AchievementList stats={achievementStats} />
+        </div>
+      </Section>
+
       <Section title={t("volumeTitle")}>
         <Card className="flex flex-col gap-5">
           {/* Wochenwahl als Säulen: Arbeitssätze pro Woche */}
@@ -80,7 +149,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
                 const selected = x.week === week;
                 const label = t("weekAria", { date: day(x.week), sets: sets(x.sets) });
                 return (
-                  <Link key={x.week} href={`/statistik?woche=${x.week}`} scroll={false} role="listitem"
+                  <Link key={x.week} href={`/statistik?woche=${x.week}&tage=${range}`} scroll={false} role="listitem"
                     aria-label={label} title={label} aria-current={selected ? "true" : undefined}
                     className="group flex h-full flex-1 flex-col items-center justify-end gap-1">
                     {selected && <span className="tabular text-xs font-semibold">{sets(x.sets)}</span>}
@@ -103,7 +172,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <Link href={idx > 0 ? `/statistik?woche=${weeks[idx - 1]}` : "#"} scroll={false} aria-label={t("prevWeek")}
+            <Link href={idx > 0 ? `/statistik?woche=${weeks[idx - 1]}&tage=${range}` : "#"} scroll={false} aria-label={t("prevWeek")}
               aria-disabled={idx === 0}
               className={cn("flex h-9 w-9 items-center justify-center rounded-lg bg-surface-2", idx === 0 && "pointer-events-none opacity-30")}>
               <ChevronLeft size={18} />
@@ -111,7 +180,7 @@ export default async function StatsPage({ searchParams }: PageProps<"/statistik"
             <p className="text-center text-sm font-semibold">
               {idx === weeks.length - 1 ? t("thisWeek") : t("weekOf", { date: day(week, { day: "numeric", month: "long" }) })}
             </p>
-            <Link href={idx < weeks.length - 1 ? `/statistik?woche=${weeks[idx + 1]}` : "#"} scroll={false} aria-label={t("nextWeek")}
+            <Link href={idx < weeks.length - 1 ? `/statistik?woche=${weeks[idx + 1]}&tage=${range}` : "#"} scroll={false} aria-label={t("nextWeek")}
               aria-disabled={idx === weeks.length - 1}
               className={cn("flex h-9 w-9 items-center justify-center rounded-lg bg-surface-2", idx === weeks.length - 1 && "pointer-events-none opacity-30")}>
               <ChevronRight size={18} />

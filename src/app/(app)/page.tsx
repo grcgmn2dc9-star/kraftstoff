@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { ChevronRight, Dumbbell, Quote, Scale, Utensils } from "lucide-react";
+import { ChevronRight, Dumbbell, Flame, Quote, Scale, Utensils } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { WaterCard } from "@/components/nutrition/water-card";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -11,6 +11,7 @@ import { getWeights, sinceFor } from "@/lib/body";
 import { getWaterMl } from "@/lib/water";
 import { quoteOfTheDay } from "@/lib/quotes";
 import { cn } from "@/lib/cn";
+import { getAchievementStats } from "@/lib/stats";
 
 function Bar({ value, max, className }: { value: number; max: number; className?: string }) {
   const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0;
@@ -32,7 +33,7 @@ function IconBadge({ children }: { children: React.ReactNode }) {
 
 export default async function HomePage() {
   const today = todayISO();
-  const [{ profile }, t, tt, tn, format, locale, entries, goals, running, next, weekCount, weights, water] =
+  const [{ profile }, t, tt, tn, format, locale, entries, goals, running, next, weekCount, weights, water, streaks, ta] =
     await Promise.all([
       getCurrentUser(),
       getTranslations("home"),
@@ -47,7 +48,16 @@ export default async function HomePage() {
       getWorkoutsThisWeek(today),
       getWeights(sinceFor("30", today)),
       getWaterMl(today),
+      getAchievementStats(today),
+      getTranslations("achievements"),
     ]);
+  const streakParts = [
+    streaks.water_current > 0 && ta("homeWater", { count: streaks.water_current }),
+    streaks.log_current > 0 && ta("homeLog", { count: streaks.log_current }),
+    streaks.week_current > 0 && ta("homeWeeks", { count: streaks.week_current }),
+  ].filter(Boolean) as string[];
+  // Serie läuft, ist heute aber noch nicht verlängert
+  const keepGoing = (streaks.water_current > 0 && !streaks.water_today) || (streaks.log_current > 0 && !streaks.log_today);
   const totals = sumMacros(entries);
   const eaten = Math.round(totals.kcal);
   const name = profile?.display_name;
@@ -140,6 +150,20 @@ export default async function HomePage() {
 
       {/* Wasser */}
       <WaterCard date={today} ml={water} goal={profile?.water_goal_ml ?? 2500} />
+
+      <Link href="/statistik#erfolge" className="block">
+        <Card className="flex items-center gap-4">
+          <IconBadge><Flame size={22} aria-hidden /></IconBadge>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{ta("homeTitle")}</span>
+            <span className="block text-sm text-muted">
+              {streakParts.length ? streakParts.join(" · ") : ta("homeEmpty")}
+            </span>
+            {keepGoing && <span className="block text-xs font-semibold text-primary">{ta("homeKeep")}</span>}
+          </span>
+          <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden />
+        </Card>
+      </Link>
 
       {/* Training */}
       <Link href={running ? `/training/session/${running.id}` : "/training"} className="block">
