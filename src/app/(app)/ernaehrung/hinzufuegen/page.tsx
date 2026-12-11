@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronRight, PlusCircle, ScanBarcode, Search } from "lucide-react";
+import { ChevronRight, PlusCircle, ScanBarcode, Search, Zap } from "lucide-react";
 import { BackLink } from "@/components/back-link";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -50,6 +50,10 @@ export default async function AddPage({ searchParams }: PageProps<"/ernaehrung/h
         <Link href={`/ernaehrung/lebensmittel/neu?${contextQuery(ctx)}`}
           className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 font-semibold">
           <PlusCircle size={20} aria-hidden /> {t("create")}
+        </Link>
+        <Link href={`/ernaehrung/schnell?${contextQuery(ctx)}`}
+          className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-border font-medium text-muted hover:text-text">
+          <Zap size={18} aria-hidden /> {t("quick")}
         </Link>
       </div>
 

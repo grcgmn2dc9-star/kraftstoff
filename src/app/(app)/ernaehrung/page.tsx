@@ -6,11 +6,12 @@ import { PageHeader } from "@/components/page-header";
 import { DateNav } from "@/components/nutrition/date-nav";
 import { MacroSummary } from "@/components/nutrition/macro-summary";
 import { EntryRow } from "@/components/nutrition/entry-row";
-import { MEALS, parseISODate, sumMacros, todayISO, type Meal } from "@/lib/nutrition/calc";
+import { MEALS, addDays, parseISODate, sumMacros, todayISO, type Meal } from "@/lib/nutrition/calc";
 import { getDiary, getGoalsFor } from "@/lib/nutrition/data";
 import { getWaterMl } from "@/lib/water";
 import { getCurrentUser } from "@/lib/auth/session";
 import { WaterCard } from "@/components/nutrition/water-card";
+import { CopyMealButton } from "@/components/nutrition/copy-meal-button";
 import { pageTitle } from "@/lib/page-title";
 
 export const generateMetadata = pageTitle("nutrition");
@@ -27,8 +28,9 @@ function mealForNow(): Meal {
 export default async function NutritionPage({ searchParams }: PageProps<"/ernaehrung">) {
   const { datum } = await searchParams;
   const date = parseISODate(datum) ?? todayISO();
-  const [entries, goals, t, tm, water, { profile }] = await Promise.all([
+  const [entries, yesterday, goals, t, tm, water, { profile }] = await Promise.all([
     getDiary(date),
+    getDiary(addDays(date, -1)),
     getGoalsFor(date),
     getTranslations("nutrition"),
     getTranslations("meals"),
@@ -56,6 +58,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/ernaeh
       {MEALS.map((meal) => {
         const items = entries.filter((e) => e.meal === meal);
         const kcal = Math.round(sumMacros(items).kcal);
+        const prev = items.length === 0 ? yesterday.filter((e) => e.meal === meal) : [];
         return (
           <Card key={meal} className="py-3">
             <div className="flex items-center justify-between gap-3">
@@ -75,6 +78,9 @@ export default async function NutritionPage({ searchParams }: PageProps<"/ernaeh
               <ul className="mt-1 divide-y divide-border border-t border-border">
                 {items.map((e) => <EntryRow key={e.id} entry={e} />)}
               </ul>
+            )}
+            {prev.length > 0 && (
+              <CopyMealButton date={date} meal={meal} count={prev.length} kcal={Math.round(sumMacros(prev).kcal)} />
             )}
           </Card>
         );

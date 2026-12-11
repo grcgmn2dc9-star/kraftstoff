@@ -7,7 +7,7 @@ import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
 import { MEALS, parseDecimal } from "@/lib/nutrition/calc";
-import { deleteEntry, updateEntry } from "@/app/(app)/ernaehrung/actions";
+import { deleteEntry, updateEntry, updateQuickEntry } from "@/app/(app)/ernaehrung/actions";
 import type { DiaryEntry } from "@/lib/nutrition/data";
 
 export function EntryRow({ entry }: { entry: DiaryEntry }) {
@@ -16,6 +16,7 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
   const L = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const isRecipe = entry.servings != null;
+  const isQuick = entry.quick;
   const base = isRecipe ? entry.servings! : entry.amount_g;
   const [amount, setAmount] = useState(toInput(base, L, 2));
   const [pending, start] = useTransition();
@@ -38,9 +39,11 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
           <span className="block truncate text-xs text-muted">
             {[
               entry.brand,
-              isRecipe
-                ? t("servingsCount", { count: entry.servings! })
-                : `${fmtNum(entry.amount_g, L, 1)} g`,
+              isQuick
+                ? t("quickLabel")
+                : isRecipe
+                  ? t("servingsCount", { count: entry.servings! })
+                  : `${fmtNum(entry.amount_g, L, 1)} g`,
             ].filter(Boolean).join(" · ")}
           </span>
         </span>
@@ -56,7 +59,7 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
           className="flex flex-col gap-4 p-5"
           action={(fd) =>
             start(async () => {
-              const res = await updateEntry(fd);
+              const res = await (isQuick ? updateQuickEntry(fd) : updateEntry(fd));
               if (res.ok) close();
               setError(!res.ok);
             })
@@ -67,24 +70,49 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
             <p className="text-lg font-semibold">{entry.name}</p>
             {entry.brand && <p className="text-sm text-muted">{entry.brand}</p>}
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label={isRecipe ? t("servings") : t("amountG")} htmlFor={`amount-${entry.id}`}>
-              <Input id={`amount-${entry.id}`} name={isRecipe ? "servings" : "amount_g"} inputMode="decimal" value={amount}
-                onChange={(e) => setAmount(e.target.value)} required />
-            </Field>
-            <Field label={t("meal")} htmlFor={`meal-${entry.id}`}>
-              <Select id={`meal-${entry.id}`} name="meal" defaultValue={entry.meal}>
-                {MEALS.map((m) => <option key={m} value={m}>{tm(m)}</option>)}
-              </Select>
-            </Field>
-          </div>
-          {factor && (
-            <p className="tabular grid grid-cols-4 gap-2 rounded-xl bg-surface-2 p-3 text-center text-xs">
-              <span><b className="block text-sm">{Math.round(entry.kcal * factor)}</b>kcal</span>
-              <span><b className="block text-sm">{Math.round(entry.protein * factor)}</b>{t("proteinShort")}</span>
-              <span><b className="block text-sm">{Math.round(entry.carbs * factor)}</b>{t("carbsShort")}</span>
-              <span><b className="block text-sm">{Math.round(entry.fat * factor)}</b>{t("fatShort")}</span>
-            </p>
+          {isQuick ? (
+            <>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label={t("name")} htmlFor={`name-${entry.id}`}>
+                  <Input id={`name-${entry.id}`} name="name" defaultValue={entry.name} maxLength={200} />
+                </Field>
+                <Field label={t("meal")} htmlFor={`meal-${entry.id}`}>
+                  <Select id={`meal-${entry.id}`} name="meal" defaultValue={entry.meal}>
+                    {MEALS.map((m) => <option key={m} value={m}>{tm(m)}</option>)}
+                  </Select>
+                </Field>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {(["kcal", "protein", "carbs", "fat"] as const).map((k) => (
+                  <Field key={k} label={k === "kcal" ? "kcal" : t(`${k}Short`)} htmlFor={`${k}-${entry.id}`}>
+                    <Input id={`${k}-${entry.id}`} name={k} inputMode="decimal" className="px-2 text-center"
+                      defaultValue={toInput(entry[k], L, 1)} required={k === "kcal"} />
+                  </Field>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={isRecipe ? t("servings") : t("amountG")} htmlFor={`amount-${entry.id}`}>
+                <Input id={`amount-${entry.id}`} name={isRecipe ? "servings" : "amount_g"} inputMode="decimal" value={amount}
+                  onChange={(e) => setAmount(e.target.value)} required />
+              </Field>
+              <Field label={t("meal")} htmlFor={`meal-${entry.id}`}>
+                <Select id={`meal-${entry.id}`} name="meal" defaultValue={entry.meal}>
+                  {MEALS.map((m) => <option key={m} value={m}>{tm(m)}</option>)}
+                </Select>
+              </Field>
+            </div>
+            {factor && (
+              <p className="tabular grid grid-cols-4 gap-2 rounded-xl bg-surface-2 p-3 text-center text-xs">
+                <span><b className="block text-sm">{Math.round(entry.kcal * factor)}</b>kcal</span>
+                <span><b className="block text-sm">{Math.round(entry.protein * factor)}</b>{t("proteinShort")}</span>
+                <span><b className="block text-sm">{Math.round(entry.carbs * factor)}</b>{t("carbsShort")}</span>
+                <span><b className="block text-sm">{Math.round(entry.fat * factor)}</b>{t("fatShort")}</span>
+              </p>
+            )}
+            </>
           )}
           {error && <p className="text-sm text-danger">{t("saveError")}</p>}
           <div className="flex gap-2">
@@ -97,7 +125,7 @@ export function EntryRow({ entry }: { entry: DiaryEntry }) {
               <Trash2 size={18} />
             </Button>
             <Button type="button" variant="secondary" className="flex-1" onClick={close}>{t("cancel")}</Button>
-            <Button type="submit" className="flex-1" disabled={pending || !factor}>{t("save")}</Button>
+            <Button type="submit" className="flex-1" disabled={pending || (!isQuick && !factor)}>{t("save")}</Button>
           </div>
         </form>
       </dialog>

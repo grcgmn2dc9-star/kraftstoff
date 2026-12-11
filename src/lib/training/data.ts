@@ -410,3 +410,19 @@ export function estimate1rm(weight: number, reps: number) {
   if (reps <= 0 || reps > 12) return 0;
   return reps === 1 ? weight : weight * (1 + reps / 30);
 }
+
+/** Ziel-Wiederholungen je Übung aus dem Plan-Tag (obere Grenze, sonst untere). */
+export async function getPlanDayTargets(planDayId: string | null): Promise<Record<string, number>> {
+  if (!planDayId) return {};
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("plan_exercises")
+    .select("exercise_id, reps_min, reps_max")
+    .eq("plan_day_id", planDayId);
+  const out: Record<string, number> = {};
+  for (const r of data ?? []) {
+    const target = r.reps_max ?? r.reps_min;
+    if (target) out[r.exercise_id] = target;
+  }
+  return out;
+}

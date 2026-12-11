@@ -36,6 +36,8 @@ export type DiaryEntry = {
   fat: number;
   recipe_id: string | null;
   servings: number | null;
+  /** Schnell eingetragen: nur kcal/Makros, Menge ist ein Platzhalter. */
+  quick: boolean;
 };
 
 export type BodyProfile = {
@@ -48,7 +50,7 @@ export type BodyProfile = {
 
 const FOOD_COLUMNS =
   "id, owner_id, barcode, name, brand, source, kcal, protein, carbs, fat, sugar, fiber, salt, serving_g, serving_label, image_url";
-const ENTRY_COLUMNS = "id, date, meal, food_id, amount_g, name, brand, kcal, protein, carbs, fat, recipe_id, servings";
+const ENTRY_COLUMNS = "id, date, meal, food_id, amount_g, name, brand, kcal, protein, carbs, fat, recipe_id, servings, quick";
 
 /** Postgres-numeric kommt als String – in Zahlen umwandeln. */
 function toNumbers<T extends Record<string, unknown>>(row: T, keys: (keyof T)[]): T {

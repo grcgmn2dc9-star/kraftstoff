@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { toInput } from "@/lib/num";
-import { Check, MessageSquare, Plus, Trash2, X } from "lucide-react";
+import { Check, MessageSquare, Plus, Trash2, TrendingUp, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
@@ -13,6 +13,7 @@ import {
   SET_TYPES,
   displayToRir,
   formatDuration,
+  progressionSuggestion,
   rirToDisplay,
   type EffortScale,
   type SetType,
@@ -29,6 +30,7 @@ import {
   updateWorkoutNotes,
 } from "@/app/(app)/training/actions";
 import { ConfirmButton } from "./confirm-button";
+import { PlateCalculator } from "./plate-calculator";
 import { RestTimer, startRest, unlockAudio, useWakeLock, writeRest } from "./rest-timer";
 
 type Unit = "kg" | "lbs";
@@ -63,11 +65,13 @@ function lastText(s: LastSet | undefined, cardio: boolean, unit: Unit, L: string
 export function WorkoutSession({
   workout,
   lastSets,
+  targets = {},
   unit,
   scale,
 }: {
   workout: Workout;
   lastSets: Record<string, LastSet[]>;
+  targets?: Record<string, number>;
   unit: Unit;
   scale: EffortScale;
 }) {
@@ -138,6 +142,7 @@ export function WorkoutSession({
           key={ex.id}
           ex={ex}
           last={lastSets[ex.exercise_id] ?? []}
+          targetReps={targets[ex.exercise_id]}
           supersetLabel={ex.superset_group != null ? supersetLabels.get(ex.superset_group) : undefined}
           unit={unit}
           scale={scale}
@@ -253,10 +258,11 @@ function FinishButton({ workoutId, openSets, doneSets }: { workoutId: string; op
 /* ------------------------------------------------------------------ */
 
 function ExerciseCard({
-  ex, last, supersetLabel, unit, scale, onPatch, persist, onComplete, onSetsChange, onRemove, onError,
+  ex, last, targetReps, supersetLabel, unit, scale, onPatch, persist, onComplete, onSetsChange, onRemove, onError,
 }: {
   ex: WorkoutExercise;
   last: LastSet[];
+  targetReps?: number;
   supersetLabel?: string;
   unit: Unit;
   scale: EffortScale;
@@ -269,8 +275,11 @@ function ExerciseCard({
 }) {
   const t = useTranslations("training.session");
   const tt = useTranslations("training");
+  const L = useLocale();
   const [showNotes, setShowNotes] = useState(!!ex.notes);
   const [adding, startAdding] = useTransition();
+  // Zählt hoch, wenn der Vorschlag übernommen wird → Satzzeilen übernehmen das neue Gewicht
+  const [applied, setApplied] = useState(0);
   const cardio = ex.exercise.type === "cardio";
   const eq = ex.exercise.equipment;
   const firstOpen = ex.sets.find((s) => !s.completed)?.id;
@@ -284,6 +293,20 @@ function ExerciseCard({
   );
 
   const weightHeader = eq === "bodyweight" ? t("weightBw", { unit }) : unit;
+  const progression = cardio ? null : progressionSuggestion(last, targetReps, eq, unit);
+  const isWork = (s: WorkoutSet) => s.set_type === "normal" || s.set_type === "failure";
+  const toRaise = progression
+    ? ex.sets.filter((s) => !s.completed && isWork(s) && (s.weight_kg == null || s.weight_kg < progression.weightKg))
+    : [];
+  const applyProgression = () => {
+    if (!progression) return;
+    for (const s of toRaise) {
+      onPatch(s.id, { weight_kg: progression.weightKg });
+      void persist(s.id, { weight_kg: progression.weightKg });
+    }
+    setApplied((n) => n + 1);
+  };
+  const openWeightKg = ex.sets.find((s) => !s.completed && s.set_type !== "warmup")?.weight_kg ?? null;
 
   return (
     <Card id={`ex-${ex.id}`} className={cn("flex scroll-mt-20 flex-col gap-3 p-4", supersetLabel && "border-l-4 border-l-primary")}>
@@ -297,6 +320,9 @@ function ExerciseCard({
             <p className="text-xs text-muted">{eq === "dumbbell" ? t("perDumbbell") : t("bodyweight")}</p>
           )}
         </div>
+        {eq === "barbell" && !cardio && (
+          <PlateCalculator unit={unit} initialKg={openWeightKg ?? progression?.weightKg ?? last.find((l) => l.set_type !== "warmup")?.weight_kg ?? null} />
+        )}
         <button type="button" onClick={() => setShowNotes((v) => !v)} aria-label={t("notes")} aria-pressed={showNotes}
           className={cn("flex h-9 w-9 items-center justify-center rounded-lg", showNotes || ex.notes ? "text-primary" : "text-muted")}>
           <MessageSquare size={18} />
@@ -307,6 +333,22 @@ function ExerciseCard({
           <X size={18} />
         </ConfirmButton>
       </div>
+
+      {progression && toRaise.length > 0 && (
+        <div className="flex items-center gap-2 rounded-xl bg-primary-soft px-3 py-2 text-sm">
+          <TrendingUp size={18} className="shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <b>{t("progression", { weight: weightText(progression.weightKg, unit, L), unit })}</b>
+            <span className="block text-xs text-muted">
+              {t("progressionWhy", { weight: weightText(progression.fromKg, unit, L), unit, reps: progression.reps })}
+            </span>
+          </span>
+          <button type="button" onClick={applyProgression}
+            className="h-9 shrink-0 rounded-lg bg-primary px-3 text-sm font-semibold text-primary-fg">
+            {t("progressionApply")}
+          </button>
+        </div>
+      )}
 
       {showNotes && (
         <textarea
@@ -341,10 +383,11 @@ function ExerciseCard({
 
         {ex.sets.map((s, i) => (
           <SetRow
-            key={s.id}
+            key={`${s.id}:${applied}`}
             set={s}
             label={labels[i]}
             last={last.find((l) => l.set_position === s.position) ?? last[i]}
+            suggestKg={progression && s.set_type !== "warmup" && s.set_type !== "drop" ? progression.weightKg : null}
             cardio={cardio}
             unit={unit}
             scale={scale}
@@ -395,11 +438,13 @@ const cell =
   "outline-none transition focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20";
 
 function SetRow({
-  set, label, last, cardio, unit, scale, isOpen, onPatch, persist, onComplete, onDelete,
+  set, label, last, suggestKg, cardio, unit, scale, isOpen, onPatch, persist, onComplete, onDelete,
 }: {
   set: WorkoutSet;
   label: string;
   last?: LastSet;
+  /** Vorgeschlagenes Gewicht (Steigerung) – ersetzt den letzten Wert als Platzhalter. */
+  suggestKg?: number | null;
   cardio: boolean;
   unit: Unit;
   scale: EffortScale;
@@ -418,6 +463,7 @@ function SetRow({
   const [effort, setEffort] = useState(effortText(set.rir, scale, L));
   const [minutes, setMinutes] = useState(set.duration_s == null ? "" : fmt(set.duration_s / 60, 1, L));
   const [km, setKm] = useState(set.distance_m == null ? "" : fmt(set.distance_m / 1000, 2, L));
+  const placeholderKg = suggestKg ?? last?.weight_kg ?? null;
 
   /** Aktuelle Eingaben → Datenbankwerte */
   const values = () => {
@@ -453,6 +499,10 @@ function SetRow({
     if (completed && !cardio && v.reps == null && last?.reps != null) {
       v.reps = last.reps;
       setReps(String(last.reps));
+    }
+    if (completed && !cardio && v.weight_kg == null && placeholderKg != null) {
+      v.weight_kg = placeholderKg;
+      setWeight(weightText(placeholderKg, unit, L));
     }
     onPatch({ ...v, completed });
     void persist({ ...v, completed });
@@ -497,7 +547,7 @@ function SetRow({
       ) : (
         <>
           <input className={cn(cell, rowBg)} inputMode="decimal" value={weight} aria-label={t("weight")}
-            placeholder={last?.weight_kg != null ? weightText(last.weight_kg, unit, L) : "0"}
+            placeholder={placeholderKg != null ? weightText(placeholderKg, unit, L) : "0"}
             onChange={(e) => setWeight(e.target.value)} onBlur={saveField} enterKeyHint="next" />
           <input className={cn(cell, rowBg)} inputMode="numeric" value={reps} aria-label={t("reps")}
             placeholder={last?.reps != null ? String(last.reps) : "0"}

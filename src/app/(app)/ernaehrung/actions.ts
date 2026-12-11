@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth/session";
-import { MEALS, parseDecimal, parseISODate, round, scaleMacros } from "@/lib/nutrition/calc";
+import { MEALS, addDays, parseDecimal, parseISODate, round, scaleMacros, todayISO } from "@/lib/nutrition/calc";
 import { findFoodByBarcode, getEntry, getFood } from "@/lib/nutrition/data";
 import { fetchOffProduct, isValidBarcode } from "@/lib/nutrition/off";
 
@@ -105,6 +106,103 @@ export async function deleteEntry(entryId: string): Promise<{ ok: boolean }> {
   if (error) return { ok: false };
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Schnell eintragen                                                   */
+/* ------------------------------------------------------------------ */
+
+const grams = z.preprocess((v) => parseDecimal(v as string) ?? 0, z.number().min(0).max(1000));
+const quickSchema = z.object({
+  name: z.preprocess((v) => (typeof v === "string" ? v.trim() : ""), z.string().max(200)),
+  kcal: z.preprocess((v) => parseDecimal(v as string), z.number().min(0).max(10000)),
+  protein: grams,
+  carbs: grams,
+  fat: grams,
+});
+
+/** Platzhalter-Menge für Schnell-Einträge (Spalte ist Pflicht, wird nicht angezeigt). */
+const QUICK_AMOUNT_G = 100;
+
+export type QuickState = { error?: string };
+
+export async function addQuickEntry(_prev: QuickState, formData: FormData): Promise<QuickState> {
+  const parsed = quickSchema
+    .extend({ date: isoDate, meal: z.enum(MEALS) })
+    .safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: "invalid" };
+  const { name, kcal, protein, carbs, fat, date, meal } = parsed.data;
+  if (kcal === 0 && protein + carbs + fat === 0) return { error: "invalid" };
+
+  const { id } = await getCurrentUser();
+  const supabase = await createClient();
+  const { error } = await supabase.from("diary_entries").insert({
+    user_id: id,
+    date,
+    meal,
+    quick: true,
+    amount_g: QUICK_AMOUNT_G,
+    name: name || (await getTranslations("quick"))("defaultName"),
+    kcal: round(kcal, 1),
+    protein: round(protein, 1),
+    carbs: round(carbs, 1),
+    fat: round(fat, 1),
+  });
+  if (error) return { error: "save" };
+  revalidatePath("/", "layout");
+  redirect(diaryUrl(date));
+}
+
+export async function updateQuickEntry(formData: FormData): Promise<{ ok: boolean }> {
+  const parsed = quickSchema
+    .extend({ entryId: uuid, meal: z.enum(MEALS) })
+    .safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { ok: false };
+  const d = parsed.data;
+  const update: Record<string, unknown> = {
+    meal: d.meal,
+    kcal: round(d.kcal, 1),
+    protein: round(d.protein, 1),
+    carbs: round(d.carbs, 1),
+    fat: round(d.fat, 1),
+  };
+  if (d.name) update.name = d.name;
+  const supabase = await createClient();
+  const { error } = await supabase.from("diary_entries").update(update).eq("id", d.entryId).eq("quick", true);
+  if (error) return { ok: false };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Wie gestern                                                         */
+/* ------------------------------------------------------------------ */
+
+/** Kopiert alle Einträge einer Mahlzeit vom Vortag auf `date`. */
+export async function copyMealFromYesterday(date: string, meal: string): Promise<{ ok: boolean; count?: number }> {
+  const to = parseISODate(date);
+  if (!to || !(MEALS as readonly string[]).includes(meal)) return { ok: false };
+  if (to > addDays(todayISO(), 1)) return { ok: false };
+  const from = addDays(to, -1);
+
+  const { id } = await getCurrentUser();
+  const supabase = await createClient();
+  const { data: src, error: readErr } = await supabase
+    .from("diary_entries")
+    .select("food_id, amount_g, name, brand, kcal, protein, carbs, fat, recipe_id, servings, quick")
+    .eq("user_id", id)
+    .eq("date", from)
+    .eq("meal", meal)
+    .order("created_at")
+    .limit(50);
+  if (readErr || !src?.length) return { ok: false };
+
+  const { error } = await supabase
+    .from("diary_entries")
+    .insert(src.map((e) => ({ ...e, user_id: id, date: to, meal })));
+  if (error) return { ok: false };
+  revalidatePath("/", "layout");
+  return { ok: true, count: src.length };
 }
 
 /* ------------------------------------------------------------------ */
